@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Circle - Social Media App</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles",false)
+</head>
+<body>
+    <header >
+        <nav class="navbar navbar-light bg-light px-4 my-nav gap-5">
+
+            <!-- Logo -->
+            <div class="navbar-brand d-flex align-items-center gap-3">
+                <img src="~/Uploads/images/logo.png" class="my-logo rounded-5" />
+                <h3 class="my-title mb-0 fs-2 ">Circle</h3>
+            </div>
+
+            <!-- Search -->
+            <form class="frm-search flex-grow-1 mx-5 ">
+                <div class="position-relative ">
+                    <i class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                    <input type="text" class="form-control ps-5" placeholder="Search Posts, Friends...">
+                </div>
+            </form>
+
+            <!-- Right side -->
+            <div class="d-flex align-items-center gap-3">
+
+              
+
+                <p>
+                    <div class="notifier new">
+                        <i class="bell fa-solid fa-bell fs-5 "></i>
+                        <div class="badge">９</div>
+                    </div>
+                </p>
+
+                <div class="profile-img">
+                    <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <main role="main" style="width:95vw; margin:20px auto;">
+            @RenderBody()
+        </main>
+    </div>
+
+   
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
