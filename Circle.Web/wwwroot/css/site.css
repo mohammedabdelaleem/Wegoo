@@ -11,6 +11,24 @@ html {
   box-sizing: inherit;
 }
 
+.sticky {
+  position:sticky;
+  top:10px;
+  height:fit-content !important;
+/*  border:2px solid #eee;
+  border-radius:5px;*/
+  padding-bottom:50px;
+  overflow-y:auto
+}
+
+/* Right sidebar container */
+.right-sidebar {
+  position: sticky;
+  top: 10px; /* distance from top */
+  height: calc(100vh - 20px); /* full viewport height */
+  overflow-y: auto; /* enable vertical scroll */
+  padding-right: 5px; /* avoid scrollbar overlap */
+}
 /*
   ======================
    Header
@@ -76,11 +94,17 @@ header {
 .notifier {
   position: relative;
   display: inline-block;
+  width:35px;
+padding:0 0 20px ;
+  margin-top:20px;
+  border: none !important;
+  background-color: transparent;
 }
 
 .bell {
-  font-size: 26px;
+  font-size: 28px;
   color: #4C4F40;
+  padding-top: 20px;
   transition: 0.3s all;
 }
 
@@ -90,7 +114,7 @@ header {
 
 .badge {
   position: absolute;
-  top: -5px;
+  top: 5px;
   left: 22px;
   padding: 0 5px;
   font-size: 16px;
@@ -191,3 +215,82 @@ header {
 .nav-link:hover {
   transform: translateX(3px);
 }
+
+
+/*
+  ======================
+   body.followers right section
+  ======================
+*/
+
+/* Shared widget style */
+.widget {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Titles */
+.widget-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-left: 5px;
+}
+
+/* Follower card */
+.follower-card {
+  border-radius: 10px;
+  padding: 10px;
+  transition: 0.2s ease;
+}
+
+  .follower-card:hover {
+    background: #f8f9fa;
+  }
+
+/* Image */
+.custom-img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Button */
+.follow-btn {
+  background-color: #0d6efd;
+  border: none;
+  color: white;
+  border-radius: 20px;
+  font-weight: 500;
+  padding: 5px 14px;
+  transition: 0.2s ease;
+}
+
+  .follow-btn:hover {
+    background-color: #0b5ed7;
+  }
+
+/* Trends */
+.trend-item {
+  padding: 8px 5px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+  .trend-item:hover {
+    background: #f1f3f5;
+  }
+
+  .trend-item a {
+    display: block;
+    font-weight: 500;
+    text-decoration: none;
+    color: #000;
+  }
+
+  .trend-item small {
+    color: #777;
+  }
+

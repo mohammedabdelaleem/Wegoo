@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Circle - Social Media App</title>
+    <title>@ViewData["Title"] - Wegoo - Social Media App</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
@@ -34,12 +34,27 @@
 
               
 
-                <p>
-                    <div class="notifier new">
-                        <i class="bell fa-solid fa-bell fs-5 "></i>
-                        <div class="badge">９</div>
+                <div class="dropdown">
+                    <button class="notifier new" id="notificationMenu" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                        <i class="bell fa-solid fa-bell "></i>
+                        <span class="badge">９</span>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="notificationMenu">
+                        <h3>Notifications</h3>
+                        <section class="follower-card d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <img class="custom-img" src="~/Uploads/images/profile.jpg" alt="profile img" />
+                                <div class="ms-3">
+                                    <div class="fw-bold">Mohamed Ali</div>
+                                    <small class="text-muted">1.2K Followers</small>
+                                </div>
+                            </div>
+
+                            <button class="follow-btn">Follow</button>
+                        </section>
                     </div>
-                </p>
+                </div>
 
                 <div class="profile-img">
                     <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
