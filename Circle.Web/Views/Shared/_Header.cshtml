@@ -1,0 +1,78 @@
+﻿<header>
+    <nav class="navbar navbar-light bg-light px-4 my-nav gap-5">
+
+        <!-- Logo -->
+        <div class="navbar-brand d-flex align-items-center gap-3">
+            <img src="~/Uploads/images/logo.png" class="my-logo rounded-5" />
+            <h3 class="my-title mb-0 fs-2 ">Wegoo</h3>
+        </div>
+
+        <!-- Search -->
+        <form class="frm-search flex-grow-1 mx-5 ">
+            <div class="position-relative ">
+                <i class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                <input type="text" class="form-control ps-5" placeholder="Search Posts, Friends...">
+            </div>
+        </form>
+
+        <!-- Right side -->
+        <div class="d-flex align-items-center gap-3">
+
+
+
+            <div class="dropdown position-relative">
+                <button class="notifier new" id="notificationMenu" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                    <i class="bell fa-solid fa-bell "></i>
+                    <span class="badge">9 </span>
+                </button>
+
+                <div id="notificationSection" class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="notificationMenu">
+                    <h3>Notifications</h3>
+                    <section class="follower-card d-flex align-items-center justify-content-between">
+                    </section>
+                </div>
+            </div>
+
+            <div class="profile-menu position-relative">
+
+                <div class="profile-img">
+                    <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
+                </div>
+
+                <!-- Dropdown -->
+                <div class="profile-dropdown">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div>
+                            <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
+                        </div>
+
+                        <div>
+                            <div class="fw-bold">Mohammed Abdelaleem</div>
+                            <a href="#" class="text-decoration-none text-primary">mo@gmail.com</a>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <div>
+                        <a href="#" class="dropdown-item d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>My Account</span>
+                        </a>
+
+                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 text-danger">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                            <span>Log out</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </nav>
+</header>

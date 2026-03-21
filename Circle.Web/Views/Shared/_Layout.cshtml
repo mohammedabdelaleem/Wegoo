@@ -8,69 +8,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
 
-    @await RenderSectionAsync("Styles",false)
+
+    @await RenderSectionAsync("Styles", false)
 </head>
 <body>
-    <header >
-        <nav class="navbar navbar-light bg-light px-4 my-nav gap-5">
-
-            <!-- Logo -->
-            <div class="navbar-brand d-flex align-items-center gap-3">
-                <img src="~/Uploads/images/logo.png" class="my-logo rounded-5" />
-                <h3 class="my-title mb-0 fs-2 ">Circle</h3>
-            </div>
-
-            <!-- Search -->
-            <form class="frm-search flex-grow-1 mx-5 ">
-                <div class="position-relative ">
-                    <i class="fa-solid fa-magnifying-glass position-absolute top-50 start-0 translate-middle-y ms-3"></i>
-                    <input type="text" class="form-control ps-5" placeholder="Search Posts, Friends...">
-                </div>
-            </form>
-
-            <!-- Right side -->
-            <div class="d-flex align-items-center gap-3">
-
-              
-
-                <div class="dropdown">
-                    <button class="notifier new" id="notificationMenu" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                        <i class="bell fa-solid fa-bell "></i>
-                        <span class="badge">９</span>
-                    </button>
-
-                    <div class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="notificationMenu">
-                        <h3>Notifications</h3>
-                        <section class="follower-card d-flex align-items-center justify-content-between">
-                            <div class="d-flex align-items-center">
-                                <img class="custom-img" src="~/Uploads/images/profile.jpg" alt="profile img" />
-                                <div class="ms-3">
-                                    <div class="fw-bold">Mohamed Ali</div>
-                                    <small class="text-muted">1.2K Followers</small>
-                                </div>
-                            </div>
-
-                            <button class="follow-btn">Follow</button>
-                        </section>
-                    </div>
-                </div>
-
-                <div class="profile-img">
-                    <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
-                </div>
-            </div>
-
-        </nav>
-    </header>
-
+   
+  <partial name="_Header" />
     <div class="container-fluid">
         <main role="main" style="width:95vw; margin:20px auto;">
             @RenderBody()
         </main>
     </div>
 
-   
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
