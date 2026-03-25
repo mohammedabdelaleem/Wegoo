@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Circle.Web", "Circle.Web", "{91236F36-E27A-A09C-03A4-7C41B9D728DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wegoo.Web", "Circle.Web\Wegoo.Web.csproj", "{9314C5C0-4AEF-498E-995A-6AC773876496}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Debug|x64.Build.0 = Debug|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Debug|x86.Build.0 = Debug|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Release|x64.ActiveCfg = Release|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Release|x64.Build.0 = Release|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Release|x86.ActiveCfg = Release|Any CPU
+		{9314C5C0-4AEF-498E-995A-6AC773876496}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9314C5C0-4AEF-498E-995A-6AC773876496} = {91236F36-E27A-A09C-03A4-7C41B9D728DD}
+	EndGlobalSection
+EndGlobal

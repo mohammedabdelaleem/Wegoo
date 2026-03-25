@@ -1,0 +1,44 @@
+﻿
+
+<div class="modal fade " id="exampleModal" tabindex="-1">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content p-2">
+
+			<div class="modal-header border-0">
+				<h5 class="modal-title fw-bold">Create Story</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+
+
+			<div class="modal-body text-center">
+
+				<!-- Upload Area -->
+				<label for="storyUpload" class="upload-box border border-2 bor">
+					<i class="fa-solid fa-cloud-arrow-up fs-2 mb-2"></i>
+					<strong class="mb-0">Click to upload</strong>
+					<small class="text-muted">Image or Video</small>
+				</label>
+
+				<input type="file" id="storyUpload" hidden />
+
+				<!-- Preview -->
+				<img id="preview" class="img-fluid mt-3 d-none rounded" />
+
+			</div>
+
+			<!-- Footer -->
+			<div class="modal-footer border-0">
+				<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+				<button class="btn btn-primary">Share Story</button>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+@* @section only inside full view *@
+
+@* @{ *@
+@* 	Layout = "_Layout"; *@
+@* } *@
+@* @section ...{} *@

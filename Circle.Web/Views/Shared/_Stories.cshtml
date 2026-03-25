@@ -1,18 +1,23 @@
 ﻿<div class="stories-container">
-
+        
     <!-- Button Left -->
-    <button class="nav-btn prev"><i class="fas fa-angle-double-left  angle"></i></button>
+    <button class="nav-btn prev"><i class="fas fa-angle-double-left angle"></i></button>
 
     <!-- Visible Area -->
     <div class="stories-viewport">
+        
         <div class="stories-track">
-
+            @* class="modal-dialog modal-dialog-centered" *@
+            
             <!-- Add Story -->
-            <div class="story add-story">
-                <img src="~/Uploads/images/myimg.jpg" />
-                <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
-                <span>Add Story</span>
-            </div>
+            <div 
+                class="story add-story " 
+            data-bs-toggle="modal" data-bs-target="#exampleModal"
+                 style="cursor:pointer;">
+                    <img src="~/Uploads/images/myimg.jpg" />
+                    <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+                    <span>Add Story</span>
+                </div>
 
             <!-- Stories -->
             <div class="story">
@@ -81,11 +86,12 @@
             </div>
 
             <div class="story">
-                <img src="~/Uploads/images/p5.jpg" />
+                <img src="~/Uploads/images/myimg.jpg" />
                 <div class="overlay"></div>
                 <span>Lina</span>
             </div>
         </div>
+
     </div>
 
     <!-- Button Right -->
@@ -94,3 +100,4 @@
 </div>
 
 
+<partial name="_CreateStory" />
