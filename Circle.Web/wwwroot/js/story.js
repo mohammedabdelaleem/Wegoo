@@ -11,13 +11,13 @@ function getStoryWidth() {
 }
 
 next.addEventListener("click", () => {
-  const move = getStoryWidth() * 3;
+    const move = getStoryWidth() * 3;
 
-  const maxScroll = track.scrollWidth - track.parentElement.offsetWidth;
+    const maxScroll = track.scrollWidth - track.parentElement.offsetWidth;
 
-  position += move;
+    position += move;
 
-  if (position > maxScroll) position = maxScroll;
+    if (position > maxScroll) position = maxScroll;
 
     track.style.transform = `translateX(-${position}px)`;
 
@@ -31,9 +31,9 @@ next.addEventListener("click", () => {
 prev.addEventListener("click", () => {
     const move = getStoryWidth() * 3;
 
-  position -= move;
+    position -= move;
 
-  if (position < 0) position = 0;
+    if (position < 0) position = 0;
 
     track.style.transform = `translateX(-${position}px)`;
 
@@ -54,3 +54,22 @@ input.addEventListener("change", () => {
         preview.classList.remove("d-none");
     }
 });
+
+/*
+  offsetWidth : Visible width of the element (including padding + border)
+          “What I can SEE on the screen”
+          "what user sees 👀"
+
+  scrollWidth : Total width of ALL content inside (including hidden overflow)
+          “How big the content REALLY is”
+          "what exists behind the scenes 🎬"
+ 
+  Imagine your stories row:
+    [ visible area = 300px ]    ==> offsetWidth  ==> visible viewport
+    [ total content = 900px ]   ==> scrollWidth  ==> full width of all stories
+
+    --clientWidth: offsetWidth but without border
+ 
+*/
+
+
