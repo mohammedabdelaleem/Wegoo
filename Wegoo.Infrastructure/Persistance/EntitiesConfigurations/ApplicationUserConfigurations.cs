@@ -43,5 +43,10 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 
 		);
 
+	builder
+	  .HasMany(x => x.Posts)
+	  .WithOne(x => x.User)
+	  .HasForeignKey(x => x.UserId);
+	  
 	}
 }

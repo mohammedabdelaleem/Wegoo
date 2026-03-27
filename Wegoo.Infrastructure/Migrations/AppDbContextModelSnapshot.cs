@@ -300,6 +300,173 @@ namespace Wegoo.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ImgName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPrivate")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("NrOfReports")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Posts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Content = "Today I finally started working on my social media application using ASP.NET\n        Core and JavaScript, and honestly it feels amazing to see everything coming together step by step after all the\n        planning and learning.🌍",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "1.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Content = "My journey in web development has been full of challenges, but every bug I fix and every feature I build makes me more confident and motivated to keep improving my skills.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "2.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Content = "I spent the whole day debugging an issue in Entity Framework Core, and even though it was frustrating at first, I learned a lot about how relationships and migrations actually work behind the scenes.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "3.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Content = "Nothing beats the feeling of writing clean code, organizing your project structure properly, and seeing your application run smoothly without errors after hours of hard work.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Content = "Working on both frontend and backend at the same time is not easy, but it really helps me understand how everything connects together in a real-world application.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Content = "Sometimes I feel overwhelmed by the amount of things I need to learn as a developer, but I remind myself that consistency and daily practice will eventually lead me to where I want to be.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "4.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Content = "Today I improved the UI of my application and added some animations, and it made a huge difference in how the app feels and how users might interact with it.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "5.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Content = "I really enjoy solving complex problems in programming because it pushes me to think differently and explore new approaches that I wouldn’t normally consider.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "6.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Content = "Building a full-stack application from scratch is one of the most challenging things I have done, but it is also one of the most rewarding experiences in my learning journey.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Content = "I am trying to focus more on writing maintainable and scalable code instead of just making things work, because I know this will make a big difference in real projects.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "7.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        });
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.ApplicationRole", b =>
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
@@ -387,6 +554,22 @@ namespace Wegoo.Infrastructure.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "User")
+                        .WithMany("Posts")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.ApplicationUser", b =>
+                {
+                    b.Navigation("Posts");
                 });
 #pragma warning restore 612, 618
         }

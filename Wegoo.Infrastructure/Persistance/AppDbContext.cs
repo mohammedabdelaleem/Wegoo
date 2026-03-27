@@ -8,7 +8,8 @@ namespace Wegoo.Infrastructure.Persistance
 		{
 		}
 
-	
+        public DbSet<Post> Posts { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
 		{
 			builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
@@ -25,5 +26,7 @@ namespace Wegoo.Infrastructure.Persistance
 
 			base.OnModelCreating(builder);
 		}
+
+	
 	}
 }

@@ -143,8 +143,8 @@ Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 
 			entity.Adapt(entityDb);
 
-			entityDb.UpdatedDate = DateTime.UtcNow;
-			entityDb.UpdatedBy = username;
+	  entityDb.UpdatedDate = DateTime.UtcNow;
+	  entityDb.UpdatedBy = username;
 
 			//dbSet.Update(entityDb);
 		}

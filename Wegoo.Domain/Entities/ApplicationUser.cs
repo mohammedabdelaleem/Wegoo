@@ -1,6 +1,5 @@
 ﻿
 using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
 
 namespace Wegoo.Domain.Entities;
 
@@ -22,4 +21,6 @@ public class ApplicationUser : IdentityUser
 	public bool IsDisabled { get; set; }
 
 	public DateTime CreatedAt { get; set; }
+
+  public ICollection<Post> Posts { get; set; } = [];
 }

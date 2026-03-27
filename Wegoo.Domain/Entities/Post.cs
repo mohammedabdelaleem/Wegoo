@@ -1,0 +1,25 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Wegoo.Domain.Entities
+{
+  public class Post : BaseEntity
+  {
+    // id 
+    // created by 
+    // created at
+    // updated by 
+    // updated at
+
+    public string Content { get; set; }
+    public string? ImgName { get; set; }
+    public int NrOfReports { get; set; }
+    public bool IsPrivate { get; set; }
+    public bool IsDeleted { get; set; }
+
+    [ForeignKey("User")]
+    public string UserId { get; set; }
+    public ApplicationUser User { get; set; }
+
+    
+  }
+}
