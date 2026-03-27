@@ -236,7 +236,8 @@ header {
   ======================
 */
 .sidebar {
-    background-color: #ffffff;
+  background-color: #ffffff;
+  border-radius: 5px ;
 }
 
 .nav-link {
@@ -418,3 +419,122 @@ header {
     .post-icon:hover {
         background: #f0f2f5;
     }
+
+
+/*
+  ======================
+   Posts section
+  ======================
+*/
+
+/* Post Card */
+.post-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+  transition: 0.2s all;
+}
+
+  .post-card:hover {
+    transform: translateY(-2px);
+  }
+
+/* Header */
+.post-header {
+  margin-bottom: 10px;
+}
+
+/* Avatar */
+.header-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Ellipsis */
+.ellipsis {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Text */
+.post-text {
+  margin: 10px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Image */
+.post-image img {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* Actions */
+.post-actions {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+/* Action Item */
+.action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: #555;
+  transition: 0.2s;
+}
+
+  .action:hover {
+    color: #0d6efd;
+  }
+
+  /* Like active */
+  .action.like.active i {
+    color: red;
+    transform: scale(1.2);
+    transition: 0.2s;
+  }
+
+/* Comment Form */
+.comment-form {
+  margin-top: 10px;
+}
+
+
+/* Textarea */
+.comment-input {
+  width: 100%;
+  border: none;
+  background: #f0f2f5;
+  border-radius: 20px;
+  padding: 10px 14px;
+  resize: none;
+  outline: none;
+  font-size: 14px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* Button */
+.comment-btn {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+  .comment-btn:hover {
+    background: #0b5ed7;
+  }
