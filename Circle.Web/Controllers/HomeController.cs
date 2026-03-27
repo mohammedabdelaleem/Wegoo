@@ -8,5 +8,7 @@ namespace Circle.Web.Controllers
         {
             return View();
         }
-    }
+
+    public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
+  }
 }
