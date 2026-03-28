@@ -1,11 +1,11 @@
-﻿namespace Vollo.Infrastructure.Repository;
+﻿namespace Wegoo.Infrastructure.Repository;
 
 public class UnitOfWork : IUnitOfWork
 {
 	private readonly AppDbContext context;
 
 
-	//public IVillaRepository Villa { get; set; }
+	public IPostRepository Post { get; set; }
 	//public IVillaNumberRepository VillaNumber { get; set; }
 	//public IAmenityRepository Amenity { get; set; }
 
@@ -16,7 +16,7 @@ public class UnitOfWork : IUnitOfWork
 	{
 		this.context = context;
 
-		//Villa = new VillaRepository(context);
+    Post = new PostRepository(context);
 		//VillaNumber = new VillaNumberRepository(context);
 		//Amenity = new AmenityRepository(context);
   //      Booking = new BookingRepository(context);

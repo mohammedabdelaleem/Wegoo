@@ -1,4 +1,6 @@
-﻿@{
+﻿@model List<Post>
+
+@{
     ViewData["Title"] = "Home Page";
 }
 
@@ -15,7 +17,7 @@
 
         <partial name="_CreatePost" />
 
-        <partial name="_Posts" />
+        <partial name="_Posts" model="@Model"/>
 
 
 
@@ -39,4 +41,5 @@
     <script src="~/js/sidebar.js"></script>
     <script src="~/js/story.js"></script>
     <script src="~/js/post.js"></script>
+    <script src="~/js/timeago.js"></script>
                  }

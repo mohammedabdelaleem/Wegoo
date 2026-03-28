@@ -1,13 +1,10 @@
-﻿@inject UserManager<ApplicationUser> _userManager
-@inject SignInManager<ApplicationUser> _signInManager
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Purple Admin</title>
+    <title>Wegoo Admin</title>
     <!-- plugins:css -->
     <link rel="stylesheet" href="~/Admin/vendors/mdi/css/materialdesignicons.min.css">
     <link rel="stylesheet" href="~/Admin/vendors/css/vendor.bundle.base.css">
@@ -19,52 +16,20 @@
     <!-- inject:css -->
     <!-- endinject -->
     <!-- Layout styles -->
-
-    <link rel="stylesheet" href="~/Admin/css/demo_2/style.css">
+    <link rel="stylesheet" href="~/Admin/css/demo_1/style.css">
     <!-- End layout styles -->
     <link rel="shortcut icon" href="~/Admin/images/favicon.png" />
 
-    <link href="~/css/toastr.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="/css/Dashboard/apexcharts.css" rel="stylesheet" />
-    @RenderSection("Styles", false)
-    <style>
-        /* FORCE toastr error toast to be solid red, no matter what theme */
-        #toast-container > .toast-error,
-        .toast.toast-error,
-        .toast-error,
-        #toast-container > div.toast-error {
-            background-color: #d63031 !important;
-            border-color: #b71c1c !important;
-            color: #ffffff !important;
-            background-image: none !important;
-        }
-
-            /* Icon fix */
-            .toast.toast-error .toast-message,
-            #toast-container > .toast-error .toast-message {
-                color: #ffffff !important;
-            }
-
-            .logoo {
-                width:30px !important;
-                height:35px !important;
-            }
-
-    </style>
+    @RenderSection("Styles",required:false)
 </head>
 <body>
     <div class="container-scroller">
+     
         <!-- partial:partials/_navbar.html -->
         <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
             <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
-                <a class="navbar-brand brand-logo" asp-area="Admin" asp-controller="Home" asp-action="Index">
-                    <img class="logooo" src="~/Uploads/Website/logo.png" width="35" height="30"  alt="logo" />
-                    </a>
-                <a class="navbar-brand brand-logo-mini" href="/Admin/Home/Index">
-                    <img class="logooo" src="~/Uploads/Website/logo.png" width="35" height="30" alt="logo" />
-                    </a>
+                <a class="navbar-brand brand-logo" href="index.html"><img src="~/Admin/images/logo.svg" alt="logo" /></a>
+                <a class="navbar-brand brand-logo-mini" href="index.html"><img src="~/Admin/images/logo-mini.svg" alt="logo" /></a>
             </div>
             <div class="navbar-menu-wrapper d-flex align-items-stretch">
                 <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -82,40 +47,23 @@
                 </div>
                 <ul class="navbar-nav navbar-nav-right">
                     <li class="nav-item nav-profile dropdown">
-                        <a class="nav-link dropdown-toggle" id="profileDropdown" href="/Admin/Home/Index" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="nav-profile-img">
-                                @{
-                                    ApplicationUser currentAdmin = await @_userManager.FindByEmailAsync(User.Identity.Name);
-
-                                }
-                                <img src="~/Uploads/Users/@currentAdmin!.ImageName" alt="image">
+                                <img src="~/Admin/images/faces/face1.jpg" alt="image">
                                 <span class="availability-status online"></span>
                             </div>
                             <div class="nav-profile-text">
-                                <p class="mb-1">@currentAdmin.FullName</p>
+                                <p class="mb-1 text-black">David Greymaax</p>
                             </div>
                         </a>
                         <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
-                            @if (_signInManager.IsSignedIn(User))
-                            {
-                                <a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Logout">
-                                    <i class="mdi mdi-logout me-2"></i> Signout
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" asp-area="" asp-controller="Order" asp-action="MyOrders">
-                                    <i class="mdi mdi-shopping fs-5 me-2"></i> My Orders
-                                </a>
-                            }
-                            else
-                            {
-                                <a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Register">
-                                    <i class="mdi mdi-account-plus-outline me-2"></i> Register
-                                </a>
-                                <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Login">
-                                    <i class="mdi mdi-login me-2"></i> Login
-                                </a>
-                            }
+                            <a class="dropdown-item" href="#">
+                                <i class="mdi mdi-cached me-2 text-success"></i> Activity Log
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#">
+                                <i class="mdi mdi-logout me-2 text-primary"></i> Signout
+                            </a>
                         </div>
                     </li>
                     <li class="nav-item d-none d-lg-block full-screen-link">
@@ -123,14 +71,104 @@
                             <i class="mdi mdi-fullscreen" id="fullscreen-button"></i>
                         </a>
                     </li>
-
-
-                    @* <li class="nav-item nav-logout d-none d-lg-block"> *@
-                    @* 	<a class="nav-link" href="#"> *@
-                    @* 		<i id="themeToggle" class="bi bi-moon-stars-fill"></i> *@
-                    @* 	</a> *@
-                    @* </li> *@
-                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link count-indicator dropdown-toggle" id="messageDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="mdi mdi-email-outline"></i>
+                            <span class="count-symbol bg-warning"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="messageDropdown">
+                            <h6 class="p-3 mb-0">Messages</h6>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <img src="~/Admin/images/faces/face4.jpg" alt="image" class="profile-pic">
+                                </div>
+                                <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
+                                    <h6 class="preview-subject ellipsis mb-1 font-weight-normal">Mark send you a message</h6>
+                                    <p class="text-gray mb-0"> 1 Minutes ago </p>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <img src="~/Admin/images/faces/face2.jpg" alt="image" class="profile-pic">
+                                </div>
+                                <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
+                                    <h6 class="preview-subject ellipsis mb-1 font-weight-normal">Cregh send you a message</h6>
+                                    <p class="text-gray mb-0"> 15 Minutes ago </p>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <img src="~/Admin/images/faces/face3.jpg" alt="image" class="profile-pic">
+                                </div>
+                                <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
+                                    <h6 class="preview-subject ellipsis mb-1 font-weight-normal">Profile picture updated</h6>
+                                    <p class="text-gray mb-0"> 18 Minutes ago </p>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <h6 class="p-3 mb-0 text-center">4 new messages</h6>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-bs-toggle="dropdown">
+                            <i class="mdi mdi-bell-outline"></i>
+                            <span class="count-symbol bg-danger"></span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list" aria-labelledby="notificationDropdown">
+                            <h6 class="p-3 mb-0">Notifications</h6>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <div class="preview-icon bg-success">
+                                        <i class="mdi mdi-calendar"></i>
+                                    </div>
+                                </div>
+                                <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
+                                    <h6 class="preview-subject font-weight-normal mb-1">Event today</h6>
+                                    <p class="text-gray ellipsis mb-0"> Just a reminder that you have an event today </p>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <div class="preview-icon bg-warning">
+                                        <i class="mdi mdi-cog"></i>
+                                    </div>
+                                </div>
+                                <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
+                                    <h6 class="preview-subject font-weight-normal mb-1">Settings</h6>
+                                    <p class="text-gray ellipsis mb-0"> Update dashboard </p>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item preview-item">
+                                <div class="preview-thumbnail">
+                                    <div class="preview-icon bg-info">
+                                        <i class="mdi mdi-link-variant"></i>
+                                    </div>
+                                </div>
+                                <div class="preview-item-content d-flex align-items-start flex-column justify-content-center">
+                                    <h6 class="preview-subject font-weight-normal mb-1">Launch Admin</h6>
+                                    <p class="text-gray ellipsis mb-0"> New admin wow! </p>
+                                </div>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <h6 class="p-3 mb-0 text-center">See all notifications</h6>
+                        </div>
+                    </li>
+                    <li class="nav-item nav-logout d-none d-lg-block">
+                        <a class="nav-link" href="#">
+                            <i class="mdi mdi-power"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item nav-settings d-none d-lg-block">
+                        <a class="nav-link" href="#">
+                            <i class="mdi mdi-format-line-spacing"></i>
+                        </a>
+                    </li>
                 </ul>
                 <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
                     <span class="mdi mdi-menu"></span>
@@ -138,62 +176,270 @@
             </div>
         </nav>
         <!-- partial -->
-
         <div class="container-fluid page-body-wrapper">
+            <!-- partial:partials/_settings-panel.html -->
+            <div class="right-sidebar-toggler-wrapper">
+                <div class="sidebar-toggler" id="settings-trigger"><i class="mdi mdi-palette"></i></div>
+                <div class="sidebar-toggler" id="layout-toggler"><i class="mdi mdi-settings"></i></div>
+                <div class="sidebar-toggler" id="chat-toggler"><i class="mdi mdi-chat-processing"></i></div>
+                <div class="sidebar-toggler"><a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/docs/documentation.html" target="_blank"><i class="mdi mdi-file-document-outline"></i></a></div>
+                <div class="sidebar-toggler"><a href="https://www.bootstrapdash.com/product/majestic-admin-pro/" target="_blank"><i class="mdi mdi-cart"></i></a></div>
+            </div>
+            <div class="theme-setting-wrapper">
+                <div id="theme-settings" class="settings-panel">
+                    <i class="settings-close mdi mdi-close"></i>
+                    <p class="settings-heading">SIDEBAR SKINS</p>
+                    <div class="sidebar-bg-options selected" id="sidebar-light-theme">
+                        <div class="img-ss rounded-circle bg-light border me-3"></div>Light
+                    </div>
+                    <div class="sidebar-bg-options" id="sidebar-dark-theme">
+                        <div class="img-ss rounded-circle bg-dark border me-3"></div>Dark
+                    </div>
+                    <p class="settings-heading mt-2">HEADER SKINS</p>
+                    <div class="color-tiles mx-0 px-4">
+                        <div class="tiles success"></div>
+                        <div class="tiles warning"></div>
+                        <div class="tiles danger"></div>
+                        <div class="tiles info"></div>
+                        <div class="tiles dark"></div>
+                        <div class="tiles default"></div>
+                    </div>
+                </div>
+                <div id="layout-settings" class="settings-panel">
+                    <i class="settings-close mdi mdi-close"></i>
+                    <div class="d-flex align-items-center justify-content-between border-bottom">
+                        <p class="settings-heading font-weight-bold border-top-0 mb-3 ps-3 pt-0 border-bottom-0 pb-0">Template Demos </p>
+                    </div>
+                    <div class="demo-screen-wrapper">
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-default-light/index.html" class="demo-thumb-image" id="theme-light-switch">
+                            <img src="~/Admin/images/demo/vertical-default.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-default-dark/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/vertical-dark.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/horizontal-default-light/index.html" class="demo-thumb-image" id="theme-dark-switch">
+                            <img src="~/Admin/images/demo/horizontal-menu-light.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/horizontal-default-dark/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/horizontal-menu-dark.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-dark-sidebar/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/dark-sidebar.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-boxed/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/boxed-layout.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-icon-menu/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/icon-menu.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-compact/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/compact-menu.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-fixed/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/fixed-menu.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-hidden-toggle/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/toggle-menu.png" alt="demo image">
+                        </a>
+                        <a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/template/demo/vertical-toggle-overlay/index.html" class="demo-thumb-image">
+                            <img src="~/Admin/images/demo/toggle-overlay-menu.png" alt="demo image">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div id="right-sidebar" class="settings-panel">
+                <i class="settings-close mdi mdi-close"></i>
+                <ul class="nav nav-tabs" id="setting-panel" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="todo-tab" data-bs-toggle="tab" href="#todo-section" role="tab" aria-controls="todo-section" aria-expanded="true">TO DO LIST</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="chats-tab" data-bs-toggle="tab" href="#chats-section" role="tab" aria-controls="chats-section">CHATS</a>
+                    </li>
+                </ul>
+                <div class="tab-content" id="setting-content">
+                    <div class="tab-pane fade show active scroll-wrapper" id="todo-section" role="tabpanel" aria-labelledby="todo-section">
+                        <div class="add-items d-flex px-3 mb-0">
+                            <form class="form w-100">
+                                <div class="form-group d-flex">
+                                    <input type="text" class="form-control todo-list-input" placeholder="Add To-do">
+                                    <button type="submit" class="add btn btn-primary todo-list-add-btn" id="add-task">Add</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="list-wrapper px-3">
+                            <ul class="d-flex flex-column-reverse todo-list">
+                                <li>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input class="checkbox" type="checkbox"> Team review meeting at 3.00 PM
+                                        </label>
+                                    </div>
+                                    <i class="remove mdi mdi-close-circle-outline"></i>
+                                </li>
+                                <li>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input class="checkbox" type="checkbox"> Prepare for presentation
+                                        </label>
+                                    </div>
+                                    <i class="remove mdi mdi-close-circle-outline"></i>
+                                </li>
+                                <li>
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input class="checkbox" type="checkbox"> Resolve all the low priority tickets due today
+                                        </label>
+                                    </div>
+                                    <i class="remove mdi mdi-close-circle-outline"></i>
+                                </li>
+                                <li class="completed">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input class="checkbox" type="checkbox" checked> Schedule meeting for next week
+                                        </label>
+                                    </div>
+                                    <i class="remove mdi mdi-close-circle-outline"></i>
+                                </li>
+                                <li class="completed">
+                                    <div class="form-check">
+                                        <label class="form-check-label">
+                                            <input class="checkbox" type="checkbox" checked> Project review
+                                        </label>
+                                    </div>
+                                    <i class="remove mdi mdi-close-circle-outline"></i>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="events py-4 border-bottom px-3">
+                            <div class="wrapper d-flex mb-2">
+                                <i class="mdi mdi-circle-outline text-primary me-2"></i>
+                                <span>Feb 11 2018</span>
+                            </div>
+                            <p class="mb-0 font-weight-thin text-gray">Creating component page</p>
+                            <p class="text-gray mb-0">build a js based app</p>
+                        </div>
+                        <div class="events pt-4 px-3">
+                            <div class="wrapper d-flex mb-2">
+                                <i class="mdi mdi-circle-outline text-primary me-2"></i>
+                                <span>Feb 7 2018</span>
+                            </div>
+                            <p class="mb-0 font-weight-thin text-gray">Meeting with Alisa</p>
+                            <p class="text-gray mb-0 ">Call Sarah Graves</p>
+                        </div>
+                    </div>
+                    <!-- To do section tab ends -->
+                    <div class="tab-pane fade" id="chats-section" role="tabpanel" aria-labelledby="chats-section">
+                        <div class="d-flex align-items-center justify-content-between border-bottom">
+                            <p class="settings-heading border-top-0 mb-3 ps-3 pt-0 border-bottom-0 pb-0">Friends</p>
+                            <small class="settings-heading border-top-0 mb-3 pt-0 border-bottom-0 pb-0 pe-3 font-weight-normal">See All</small>
+                        </div>
+                        <ul class="chat-list">
+                            <li class="list active">
+                                <div class="profile"><img src="images/faces/face1.jpg" alt="image"><span class="online"></span></div>
+                                <div class="info">
+                                    <p>Thomas Douglas</p>
+                                    <p>Available</p>
+                                </div>
+                                <small class="text-muted my-auto">19 min</small>
+                            </li>
+                            <li class="list">
+                                <div class="profile"><img src="images/faces/face2.jpg" alt="image"><span class="offline"></span></div>
+                                <div class="info">
+                                    <div class="wrapper d-flex">
+                                        <p>Catherine</p>
+                                    </div>
+                                    <p>Away</p>
+                                </div>
+                                <div class="badge badge-success badge-pill my-auto mx-2">4</div>
+                                <small class="text-muted my-auto">23 min</small>
+                            </li>
+                            <li class="list">
+                                <div class="profile"><img src="images/faces/face3.jpg" alt="image"><span class="online"></span></div>
+                                <div class="info">
+                                    <p>Daniel Russell</p>
+                                    <p>Available</p>
+                                </div>
+                                <small class="text-muted my-auto">14 min</small>
+                            </li>
+                            <li class="list">
+                                <div class="profile"><img src="images/faces/face4.jpg" alt="image"><span class="offline"></span></div>
+                                <div class="info">
+                                    <p>James Richardson</p>
+                                    <p>Away</p>
+                                </div>
+                                <small class="text-muted my-auto">2 min</small>
+                            </li>
+                            <li class="list">
+                                <div class="profile"><img src="images/faces/face5.jpg" alt="image"><span class="online"></span></div>
+                                <div class="info">
+                                    <p>Madeline Kennedy</p>
+                                    <p>Available</p>
+                                </div>
+                                <small class="text-muted my-auto">5 min</small>
+                            </li>
+                            <li class="list">
+                                <div class="profile"><img src="images/faces/face6.jpg" alt="image"><span class="online"></span></div>
+                                <div class="info">
+                                    <p>Sarah Graves</p>
+                                    <p>Available</p>
+                                </div>
+                                <small class="text-muted my-auto">47 min</small>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- chat tab ends -->
+                </div>
+            </div>
+            <!-- partial -->
             <!-- partial:partials/_sidebar.html -->
-
             <nav class="sidebar sidebar-offcanvas" id="sidebar">
                 <ul class="nav">
                     <li class="nav-item nav-profile">
                         <a href="#" class="nav-link">
                             <div class="nav-profile-image">
-                                <img src="~/Uploads/Users/@currentAdmin!.ImageName" alt="profile">
+                                <img src="~/Admin/images/faces/face1.jpg" alt="profile">
                                 <span class="login-status online"></span>
                                 <!--change to offline or busy as needed-->
                             </div>
                             <div class="nav-profile-text d-flex flex-column">
-                                <span class="font-weight-bold mb-2">@currentAdmin.FullName</span>
-                                <span class="text-secondary text-small">Administrator</span>
+                                <span class="font-weight-bold mb-2">David Grey. H</span>
+                                <span class="text-secondary text-small">Project Manager</span>
                             </div>
                             <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>
                         </a>
                     </li>
+
+
                     <li class="nav-item">
-                        <a class="nav-link" href="/Home/Index">
+                        <a class="nav-link" href="/">
                             <span class="menu-title">Website</span>
                             <i class="mdi mdi-home menu-icon"></i>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/Admin/Home/Index">
-                            <span class="menu-title">Admin Management</span>
+                        <a class="nav-link" href="/admin">
+                            <span class="menu-title">Dashboard</span>
                             <i class="mdi mdi-home menu-icon"></i>
                         </a>
                     </li>
+
                     <li class="nav-item">
                         <a class="nav-link" data-bs-toggle="collapse" href="#page-layouts" aria-expanded="false" aria-controls="page-layouts">
-                            <span class="menu-title">Dashboard</span>
+                            <span class="menu-title">Management</span>
                             <i class="menu-arrow"></i>
                             <i class="mdi mdi-apps menu-icon"></i>
                         </a>
                         <div class="collapse" id="page-layouts">
                             <ul class="nav flex-column sub-menu">
-                                <li class="nav-item"> <a class="nav-link" href="/Admin/User/Index">Users</a></li>
-                                <li class="nav-item"> <a class="nav-link" href="/Admin/Role/Index">Roles</a></li>
-                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="Villa" asp-action="Index">Villas</a></li>
-                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="VillaNumber" asp-action="Index">VillaNumbers</a></li>
-                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="Amenity" asp-action="Index">Amenity</a></li>
-                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="Booking" asp-action="Index" asp-route-status="@SharedData.Status.Approved">Booking</a></li>
-
+                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="Post" asp-action="Index">Posts</a></li>
                             </ul>
                         </div>
                     </li>
 
-                </ul>
+
+ </ul>
             </nav>
-
-
-
             <!-- partial -->
             <div class="main-panel">
                 <div class="content-wrapper">
@@ -201,7 +447,7 @@
                         <h3 class="page-title">
                             <span class="page-title-icon bg-gradient-primary text-white me-2">
                                 <i class="mdi mdi-home"></i>
-                            </span> @(TempData[SharedData.MainTitle] ?? SharedData.MainTitle)
+                            </span> Dashboard
                         </h3>
                         <nav aria-label="breadcrumb">
                             <ul class="breadcrumb">
@@ -211,15 +457,17 @@
                             </ul>
                         </nav>
                     </div>
-
+                   
                     @RenderBody()
+
+
 
                 </div>
                 <!-- content-wrapper ends -->
                 <!-- partial:partials/_footer.html -->
                 <footer class="footer">
                     <div class="d-sm-flex justify-content-center justify-content-sm-between">
-                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © @DateTime.UtcNow.Year.ToString() <a href="https://www.bootstrapdash.com/" target="_blank">BootstrapDash</a>. All rights reserved.</span>
+                        <span class="text-muted text-center text-sm-left d-block d-sm-inline-block">Copyright © 2021 <a href="https://www.bootstrapdash.com/" target="_blank">BootstrapDash</a>. All rights reserved.</span>
                         <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Hand-crafted & made with <i class="mdi mdi-heart text-danger"></i></span>
                     </div>
                 </footer>
@@ -229,7 +477,6 @@
         </div>
         <!-- page-body-wrapper ends -->
     </div>
-    
     <!-- container-scroller -->
     <!-- plugins:js -->
     <script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
@@ -246,18 +493,10 @@
     <script src="~/Admin/js/todolist.js"></script>
     <script src="~/Admin/js/jquery.cookie.js"></script>
     <!-- endinject -->
-    @* my needed files *@
-    <script src="~/js/toastr.min.js"></script>
-    <partial name="_Toaster" />
-    <script src="~/js/sweetalert.js"></script>
-
-
-
     <!-- Custom js for this page -->
     <script src="~/Admin/js/dashboard.js"></script>
-
-    <script src="/js/Dashboard/apexcharts.js"></script>
     <!-- End custom js for this page -->
-    @RenderSection("Scripts", false)
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

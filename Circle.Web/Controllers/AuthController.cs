@@ -100,7 +100,7 @@ public class AuthController
 			new { userId = user.Id, token },
 			protocol: Request.Scheme);
 
-		var subject = "Confirm your email - Vollo";
+		var subject = "Confirm your email - Wegoo";
 		var body = $"Hi {user.FullName},<br/>" +
 				   $"Please confirm your account by clicking this link: <a href='{confirmationLink}'>Confirm Email</a>";
 

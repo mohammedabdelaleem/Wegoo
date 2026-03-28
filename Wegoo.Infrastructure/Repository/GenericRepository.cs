@@ -1,6 +1,6 @@
 ﻿
 
-namespace Vollo.Infrastructure.Repository;
+namespace Wegoo.Infrastructure.Repository;
 
 public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity // we need id at save
 {

@@ -35,7 +35,7 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 			EmailConfirmed = true, 
 			PasswordHash = DefaultUsers.UserPasswordHash,
 			PhoneNumber = DefaultUsers.UserPhoneNumber,
-			ImageName = "user.png",
+			ImageName = "user.jpg",
 			CreatedAt = new DateTime(2026, 12, 10)
 		}
 

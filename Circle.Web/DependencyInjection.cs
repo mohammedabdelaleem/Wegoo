@@ -4,14 +4,14 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-using Vollo.Infrastructure.Repository;
+using Wegoo.Infrastructure.Repository;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Persistance;
 using Wegoo.Mvc.Services;
 using Wegoo.Utilities.Abstractions.Consts;
 
-namespace Vollo.Mvc;
+namespace Wegoo.Mvc;
 
 public static class DependencyInjection
 {

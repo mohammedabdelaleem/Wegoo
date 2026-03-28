@@ -6,7 +6,7 @@ public interface IUnitOfWork : IDisposable
     {
     
 	
-    //IBookingRepository Booking { get; set; }
+    IPostRepository Post { get; set; }
 
 
 

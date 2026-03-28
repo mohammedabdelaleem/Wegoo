@@ -1,12 +1,19 @@
 
+using System.Threading.Tasks;
+using Wegoo.Application.Interfaces;
+
 namespace Circle.Web.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController(IUnitOfWork unitOfWork) : Controller
     {
-   
-        public IActionResult Index()
+        private readonly IUnitOfWork _unitOfWork = unitOfWork;
+
+        public async Task<IActionResult> Index()
         {
-            return View();
+
+      var posts = await _unitOfWork.Post.GetAllAsync(include:q=>q.Include(x=>x.User));
+     
+            return View(posts);
         }
 
     public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");

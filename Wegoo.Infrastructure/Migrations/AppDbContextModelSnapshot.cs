@@ -286,7 +286,7 @@ namespace Wegoo.Infrastructure.Migrations
                             Email = "user@wegoo.com",
                             EmailConfirmed = true,
                             FullName = "wegoo user",
-                            ImageName = "user.png",
+                            ImageName = "user.jpg",
                             IsDisabled = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@WEGOO.COM",

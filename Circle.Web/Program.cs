@@ -1,5 +1,5 @@
 using Stripe;
-using Vollo.Mvc;
+using Wegoo.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
