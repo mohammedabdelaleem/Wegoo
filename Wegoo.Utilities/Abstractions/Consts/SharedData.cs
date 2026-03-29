@@ -14,6 +14,13 @@ public static class SharedData
 	public const string StateManagementKey = "Cart";
 	public const string MainTitle = "Dashboard_X";
 
+  public const string DefaultImageName = "x.png";
+
+  public enum OrderBy
+  {
+	Assending ,Descending
+  }
+
 	public class Status
 	{
 		public const string Pending = "Pending";

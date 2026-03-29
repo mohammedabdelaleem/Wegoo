@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Wegoo.Domain\Wegoo.Domain.csproj" />
+    <ProjectReference Include="..\Wegoo.Utilities\Wegoo.Utilities.csproj" />
   </ItemGroup>
 
   

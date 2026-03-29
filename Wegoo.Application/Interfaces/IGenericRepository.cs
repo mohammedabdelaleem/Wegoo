@@ -1,4 +1,6 @@
 ﻿
+using Wegoo.Utilities.Abstractions.Consts;
+
 namespace Wegoo.Application.Interfaces;
 
 
@@ -14,7 +16,9 @@ public interface IGenericRepository<T> where T : class
 				Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 				int? size = null,
 				int? skip = null,
-				CancellationToken cancellationToken = default);
+                  Expression<Func<T, object>>? orderByExpression = null,
+                 SharedData.OrderBy orderBy = SharedData.OrderBy.Assending,
+                CancellationToken cancellationToken = default);
 
 
 		Task<IEnumerable<SimpleEntity>> GetAllInShortAsync(

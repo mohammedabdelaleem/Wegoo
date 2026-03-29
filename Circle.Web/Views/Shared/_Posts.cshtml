@@ -57,10 +57,10 @@
                 </div>
 
                 <!-- IMAGE (optional) -->
-                @if(!string.IsNullOrWhiteSpace( post.ImgName))
+                @if(!string.IsNullOrWhiteSpace( post.ImgName)  )
                 {
                      <div class="post-image">
-                    <img src="~/Uploads/images/1.jpg" />
+                        <img src="~/Uploads/Posts/@post.ImgName" />
                 </div>
                 }
                

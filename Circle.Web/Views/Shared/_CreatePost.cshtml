@@ -1,4 +1,6 @@
-﻿
+﻿@using Wegoo.Web.ViewModels
+@model PostVM
+
 <div data-bs-toggle="modal" data-bs-target="#createStatusModal"
      class="create-post d-flex align-items-center p-2 border rounded" style="cursor:pointer; gap:10px;">
 
@@ -14,7 +16,8 @@
 </div>
 
 <!-- Modal -->
-<div class="modal fade" id="createStatusModal" tabindex="-1">
+<div class="modal fade" id="createStatusModal" tabindex="-1" aria-hidden="true">
+
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content p-2">
 
@@ -25,11 +28,11 @@
             </div>
 
             
-            <form id="statusForm">
+            <form id="statusForm" asp-area="" asp-controller="Home" asp-action="CreatePost" method="post" enctype="multipart/form-data">
                 <div class="modal-body text-center">
 
                     <!-- Status Textarea -->
-                    <textarea id="statusText" class="form-control mb-3" rows="3" placeholder="What's on your mind?"></textarea>
+                    <textarea id="statusText" asp-for="Content" class="form-control mb-3" rows="3" placeholder="What's on your mind?"></textarea>
 
                     <!-- Image Upload -->
                     <label for="statusUpload" class="upload-box border border-2 rounded p-2 d-flex flex-column align-items-center justify-content-center cursor-pointer">
@@ -38,7 +41,7 @@
                         <small class="text-muted">Optional</small>
                     </label>
 
-                    <input type="file" id="statusUpload" hidden accept="image/*" />
+                    <input asp-for="Image" type="file" id="statusUpload" hidden accept="image/*" />
 
                     <!-- Preview -->
                     <img id="img-preview" class="img-fluid mt-3 d-none rounded" style="max-height:200px;" />

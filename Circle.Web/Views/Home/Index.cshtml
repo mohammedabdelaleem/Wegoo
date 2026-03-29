@@ -1,4 +1,5 @@
-﻿@model List<Post>
+﻿@using Wegoo.Web.ViewModels
+@model List<Post>
 
 @{
     ViewData["Title"] = "Home Page";
@@ -15,7 +16,7 @@
     <div class="col-md-6" >
         <partial name="_Stories" />
 
-        <partial name="_CreatePost" />
+        <partial name="_CreatePost" model="new PostVM()"/>
 
         <partial name="_Posts" model="@Model"/>
 
