@@ -21,7 +21,8 @@ namespace Circle.Web.Controllers
         public async Task<IActionResult> Index()
         {
 
-         var posts = await _unitOfWork.Post.GetAllAsync(include:q=>q.Include(x=>x.User), orderByExpression:x=>x.CreatedDate,orderBy: SharedData.OrderBy.Descending);
+         var posts = await _unitOfWork.Post.GetAllAsync(include:q=>q.Include(x=>x.User), 
+           orderByExpression:x=>x.CreatedDate,order: SharedData.OrderBy.Descending);
             return View(posts);
         }
 
@@ -36,12 +37,11 @@ namespace Circle.Web.Controllers
       var post = new Post
       {
         Content = postVM.Content,
-        //CreatedDate = DateTime.Now, // ;-2h    at save method
         UserId = userId,
-        //CreatedBy = user.FullName,
-        //ImgName=SharedData.DefaultImageName
       };
+      // CreatedDate , CreatedBy at save method
 
+      // ImgName
       if (postVM.Image != null && postVM.Image.Length > 0)
       {
         if (postVM.Image.ContentType.Contains("image"))
@@ -51,12 +51,9 @@ namespace Circle.Web.Controllers
         }
       }
       await _unitOfWork.Post.SaveAsync(post,userId,cancellationToken);
-      await _unitOfWork.CompleteAsync();
+      await _unitOfWork.CompleteAsync(cancellationToken);
       return RedirectToAction(nameof(Index));
-
-
     }
-
 
     public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }
