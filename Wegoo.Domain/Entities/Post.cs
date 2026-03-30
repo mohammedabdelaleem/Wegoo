@@ -10,7 +10,7 @@ namespace Wegoo.Domain.Entities
     // updated by 
     // updated at
 
-    public string Content { get; set; }
+    public string? Content { get; set; }
     public string? ImgName { get; set; }
     public int NrOfReports { get; set; }
     public bool IsPrivate { get; set; }

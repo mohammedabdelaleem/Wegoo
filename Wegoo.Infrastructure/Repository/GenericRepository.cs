@@ -1,6 +1,4 @@
-﻿
-
-namespace Wegoo.Infrastructure.Repository;
+﻿namespace Wegoo.Infrastructure.Repository;
 
 public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity // we need id at save
 {
@@ -52,7 +50,6 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
           ? query.OrderBy(orderByExpression)
           : query.OrderByDescending(orderByExpression);
     }
-
 
     // Paging (skip + take)
     if (skip.HasValue)

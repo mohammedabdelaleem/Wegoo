@@ -1,6 +1,5 @@
-
+﻿
 using Microsoft.AspNetCore.Authorization;
-using System.Threading.Tasks;
 using Wegoo.Application.Interfaces;
 using Wegoo.Utilities.Extensions;
 using Wegoo.Web.ViewModels;
@@ -30,6 +29,12 @@ namespace Circle.Web.Controllers
     [HttpPost]
     public async Task<IActionResult> CreatePost(PostVM postVM, CancellationToken cancellationToken=default)
     {
+      if(postVM.Content is null && postVM.Image is null)
+      {
+
+        TempData["error"] = "At least provide Content 🤗";
+        return View(nameof(Index));
+      }
 
       var userId = User.GetUserId()!;
       var user = await _userManager.FindByIdAsync(userId)!;

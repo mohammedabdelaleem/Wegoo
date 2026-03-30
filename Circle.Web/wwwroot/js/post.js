@@ -6,30 +6,9 @@
   let lastFile = null;
   let currentUrl = null;
 
-  input.addEventListener("change", () => {
-
-    const file = input.files[0];
-
-    // ❌ If user canceled → restore last file
-    if (!file) {
-      if (lastFile) {
-        restoreLastFile();
-      }
-      return;
-    }
-
-    // ✅ New file selected
-    lastFile = file;
-
-    if (currentUrl) URL.revokeObjectURL(currentUrl);
-
-    currentUrl = URL.createObjectURL(file);
-    preview.src = currentUrl;
-    preview.classList.remove("d-none");
-  });
 
   function restoreLastFile() {
-    // 🔥 Recreate FileList using DataTransfer
+    //  Recreate FileList using DataTransfer
     const dataTransfer = new DataTransfer();
     dataTransfer.items.add(lastFile);
 
@@ -41,5 +20,30 @@
     currentUrl = URL.createObjectURL(lastFile);
     preview.src = currentUrl;
   }
+
+
+  input.addEventListener("change", () => {
+
+    const file = input.files[0];
+
+    //  If user canceled → restore last file
+    if (!file) {
+      if (lastFile) {
+        restoreLastFile();
+      }
+      return;
+    }
+
+    //  New file selected
+    lastFile = file;
+
+    if (currentUrl) URL.revokeObjectURL(currentUrl);
+
+    currentUrl = URL.createObjectURL(file);
+    preview.src = currentUrl;
+    preview.classList.remove("d-none");
+  });
+
+
 
 });

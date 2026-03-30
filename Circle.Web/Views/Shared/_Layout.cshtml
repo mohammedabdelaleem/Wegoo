@@ -7,8 +7,14 @@
     <script type="importmap"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    @* toaster.js *@
+    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+      
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/main.css" asp-append-version="true" />
+
+
 
 
     @RenderSection("Styles", false)
@@ -18,6 +24,8 @@
   <partial name="_Header" />
     <div class="container-fluid">
         <main role="main" style="width:95vw; margin:20px auto;">
+
+            <partial name="_Toaster" />
             @RenderBody()
         </main>
     </div>
@@ -27,6 +35,9 @@
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> 
 
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @* sweetalert *@  
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
