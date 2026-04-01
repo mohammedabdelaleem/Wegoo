@@ -32,8 +32,12 @@ namespace Circle.Web.Controllers
       if(postVM.Content is null && postVM.Image is null)
       {
 
-        TempData["error"] = "At least provide Content 🤗";
-        return View(nameof(Index));
+        TempData["error"] = "At least provide Content 🤚";
+
+        var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+              orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending);
+
+        return View(nameof(Index),posts);
       }
 
       var userId = User.GetUserId()!;
