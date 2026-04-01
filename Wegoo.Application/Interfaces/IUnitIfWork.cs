@@ -7,6 +7,7 @@ public interface IUnitOfWork : IDisposable
     
 	
     IPostRepository Post { get; set; }
+    ILikeRepository Like { get; set; }
 
 
 

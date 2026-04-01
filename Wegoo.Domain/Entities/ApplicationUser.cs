@@ -23,4 +23,6 @@ public class ApplicationUser : IdentityUser
 	public DateTime CreatedAt { get; set; }
 
   public ICollection<Post> Posts { get; set; } = [];
+  public List<Like> Likes { get; set; } = [];
+
 }

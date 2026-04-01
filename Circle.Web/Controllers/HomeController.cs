@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Wegoo.Application.Interfaces;
 using Wegoo.Utilities.Extensions;
 using Wegoo.Web.ViewModels;
@@ -20,7 +19,8 @@ namespace Circle.Web.Controllers
         public async Task<IActionResult> Index()
         {
 
-         var posts = await _unitOfWork.Post.GetAllAsync(include:q=>q.Include(x=>x.User), 
+         var posts = await _unitOfWork.Post.GetAllAsync(
+           include:q=>q.Include(x=>x.User).Include(x=>x.Likes), 
            orderByExpression:x=>x.CreatedDate,order: SharedData.OrderBy.Descending);
             return View(posts);
         }
@@ -37,7 +37,7 @@ namespace Circle.Web.Controllers
         var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
               orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending);
 
-        return View(nameof(Index),posts);
+        return RedirectToAction(nameof(Index),posts);
       }
 
       var userId = User.GetUserId()!;
@@ -63,6 +63,37 @@ namespace Circle.Web.Controllers
       await _unitOfWork.CompleteAsync(cancellationToken);
       return RedirectToAction(nameof(Index));
     }
+
+
+    [HttpPost]
+    public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
+    {
+      var userId = User.GetUserId()!;
+
+      var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userId && l.PostId == postLikeVM.PostId, cancellationToken: cancellationToken);
+
+      if(like is not null)
+      {
+        _unitOfWork.Like.Remove(like);
+      }
+      else
+      {
+
+        var newLike = new Like
+        {
+          PostId = postLikeVM.PostId,
+          UserId = userId,
+
+        };
+
+        await _unitOfWork.Like.SaveAsync(newLike,userId, cancellationToken);
+      }
+
+      await _unitOfWork.CompleteAsync(cancellationToken);
+      return RedirectToAction(nameof(Index));
+
+    }
+
 
     public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }

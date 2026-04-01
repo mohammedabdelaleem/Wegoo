@@ -372,15 +372,19 @@ header {
   ======================
 */
 
+.heart-btn {
+  border:unset;
+  background:unset;
+}
 .create-post {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: white;
-    padding: 12px 15px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    margin: 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 12px 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  margin: 20px 0;
 }
 
 
@@ -498,12 +502,18 @@ header {
   }
 
   /* Like active */
-  .action.like.active i {
+/*  .action.like.active i {
+    color: red;
+    transform: scale(1.2);
+    transition: 0.2s;
+  }*/
+
+
+.active  {
     color: red;
     transform: scale(1.2);
     transition: 0.2s;
   }
-
 /* Comment Form */
 .comment-form {
   margin-top: 10px;

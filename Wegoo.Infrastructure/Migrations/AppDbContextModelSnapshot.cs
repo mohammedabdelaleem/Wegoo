@@ -300,6 +300,44 @@ namespace Wegoo.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.Like", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("UserId", "PostId")
+                        .IsUnique();
+
+                    b.ToTable("Likes");
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
                 {
                     b.Property<int>("Id")
@@ -555,6 +593,25 @@ namespace Wegoo.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.Like", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.Post", "Post")
+                        .WithMany("Likes")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "User")
+                        .WithMany("Likes")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
                 {
                     b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "User")
@@ -568,7 +625,14 @@ namespace Wegoo.Infrastructure.Migrations
 
             modelBuilder.Entity("Wegoo.Domain.Entities.ApplicationUser", b =>
                 {
+                    b.Navigation("Likes");
+
                     b.Navigation("Posts");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
+                {
+                    b.Navigation("Likes");
                 });
 #pragma warning restore 612, 618
         }

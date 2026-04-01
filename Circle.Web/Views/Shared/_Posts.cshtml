@@ -1,7 +1,6 @@
 ﻿@model List<Post>
 
 <section class="posts">
-
     @if(Model.Count == 0 )
     {
         <!-- Empty State -->
@@ -71,8 +70,12 @@
                     <div class="d-flex gap-4">
 
                         <div class="action like">
-                            <i class="fa-regular fa-heart"></i>
-                            <span>5</span>
+                            <form asp-controller="Home" asp-action="TogglePostLike" method="post">
+                              <input type="hidden" name="postId" value="@post.Id" />
+                                <button type="submit" class="heart-btn"><i class="@(post.Likes.Any(x => x.UserId == "01978f6e-267c-7c96-b179-d2e08d73f69b") ? "fa-solid active" : "fa-regular") fa-heart"></i> </button>
+                                <span>@post.Likes.Count()</span>
+                          </form>
+                            
                         </div>
 
                         <div class="action comment">
@@ -108,21 +111,38 @@
         }
     }
 
-
-
-
 </section>
+  @* 
 
+  <script>
+     document.querySelectorAll(".like").forEach(btn => {
+        btn.addEventListener("click", () => {
 
+          const icon = btn.querySelector("i"); // safer
+    
+          const isLiked = icon.classList.contains("fa-solid");
+          alert(isLiked)
+           // debugger;
+          if (isLiked) {
+             btn.classList.add("active");
+          } else {
+              btn.classList.remove("active");
+          }
 
+        });
+      });
+
+  </script> *@
+
+@* 
 <script>
       document.querySelectorAll(".like").forEach(btn => {
       btn.addEventListener("click", () => {
 
         const icon = btn.querySelector("i"); // safer
-        const count = btn.querySelector("span");
+        // const count = btn.querySelector("span");
 
-        let currentCount = parseInt(count.textContent);
+       //  let currentCount = parseInt(count.textContent);
 
         const isLiked = btn.classList.toggle("active");
         console.log(isLiked)
@@ -168,4 +188,4 @@
     document.getElementById("openPostModalBtn").addEventListener("click", () => {
       modal.show();
     });
-</script>
+</script> *@
