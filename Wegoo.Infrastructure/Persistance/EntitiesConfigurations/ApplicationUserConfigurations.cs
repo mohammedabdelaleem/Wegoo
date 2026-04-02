@@ -47,6 +47,11 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 	  .HasMany(x => x.Posts)
 	  .WithOne(x => x.User)
 	  .HasForeignKey(x => x.UserId);
-	  
-	}
+
+    builder.HasMany(x => x.Comments)
+      .WithOne(x => x.User)
+      .HasForeignKey(x => x.UserId)
+      .OnDelete(DeleteBehavior.Cascade);
+
+  }
 }

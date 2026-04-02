@@ -42,6 +42,11 @@ public class PostConfigurations : IEntityTypeConfiguration<Post>
 ]
     );
 
+
+    //builder.HasMany(x=>x.Comments)
+    //  .WithOne(x=>x.Post)
+    //  .HasForeignKey(x=>x.PostId)
+    //  .OnDelete(DeleteBehavior.Cascade);
   }
 
 

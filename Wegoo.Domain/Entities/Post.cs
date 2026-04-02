@@ -22,6 +22,7 @@ namespace Wegoo.Domain.Entities
 
 
     public List<Like> Likes { get; set; } = [];
+    public List<Comment> Comments { get; set; } = [];
     
 
     }
