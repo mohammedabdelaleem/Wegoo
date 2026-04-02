@@ -1,5 +1,6 @@
 ﻿@model List<Post>
 
+  @inject UserManager<ApplicationUser> _userManager
 <section class="posts">
     @if(Model.Count == 0 )
     {
@@ -70,10 +71,8 @@
                     <div class="d-flex gap-4">
 
                         <div class="action like">
-                            <form asp-controller="Home" asp-action="TogglePostLike" method="post">
-                              <input type="hidden" name="postId" value="@post.Id" />
-                                <button type="submit" class="heart-btn"><i class="@(post.Likes.Any(x => x.UserId == "01978f6e-267c-7c96-b179-d2e08d73f69b") ? "fa-solid active" : "fa-regular") fa-heart"></i> </button>
-                                <span>@post.Likes.Count()</span>
+                            <form class="like-form" asp-controller="Home" asp-action="TogglePostLike" method="post">
+                                    <partial name="_LikeAction" model="@post" />
                           </form>
                             
                         </div>
@@ -112,80 +111,3 @@
     }
 
 </section>
-  @* 
-
-  <script>
-     document.querySelectorAll(".like").forEach(btn => {
-        btn.addEventListener("click", () => {
-
-          const icon = btn.querySelector("i"); // safer
-    
-          const isLiked = icon.classList.contains("fa-solid");
-          alert(isLiked)
-           // debugger;
-          if (isLiked) {
-             btn.classList.add("active");
-          } else {
-              btn.classList.remove("active");
-          }
-
-        });
-      });
-
-  </script> *@
-
-@* 
-<script>
-      document.querySelectorAll(".like").forEach(btn => {
-      btn.addEventListener("click", () => {
-
-        const icon = btn.querySelector("i"); // safer
-        // const count = btn.querySelector("span");
-
-       //  let currentCount = parseInt(count.textContent);
-
-        const isLiked = btn.classList.toggle("active");
-        console.log(isLiked)
-
-        if (isLiked) {
-          icon.classList.replace("fa-regular", "fa-solid");
-          count.textContent = currentCount + 1;
-        } else {
-          icon.classList.replace("fa-solid", "fa-regular");
-          count.textContent = currentCount - 1;
-        }
-
-      });
-    });
-
-
-    // AUTO-RESIZE text area comment
-        document.querySelectorAll(".comment-input").forEach(textarea => {
-      textarea.addEventListener("input", () => {
-        textarea.style.height = "auto";
-        textarea.style.height = textarea.scrollHeight + "px";
-      });
-    });
-
-
-        // (Submit on Enter)
-    document.querySelectorAll(".comment-input").forEach(textarea => {
-      textarea.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          alert("Submit comment");
-            
-          textarea.value =''
-        }
-      });
-    });
-
-
-
-
-    const modal = new bootstrap.Modal(document.getElementById('createStatusModal'));
-
-    document.getElementById("openPostModalBtn").addEventListener("click", () => {
-      modal.show();
-    });
-</script> *@
