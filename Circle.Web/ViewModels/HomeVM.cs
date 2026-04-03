@@ -1,0 +1,8 @@
+﻿namespace Wegoo.Web.ViewModels
+{
+    public class HomeVM
+    {
+    public List<Post> Posts { get; set; } = [];
+    public CommentVM CommentVM { get; set; } = new();
+    }
+}

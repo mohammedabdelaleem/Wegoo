@@ -1,5 +1,5 @@
 ﻿
-namespace Wegoo.Mvc.ViewModels;
+namespace Wegoo.Web.ViewModels;
 public class RegisterVm
 {
 	public RegisterRequestVm RegisterReq { get; set; } = new RegisterRequestVm();

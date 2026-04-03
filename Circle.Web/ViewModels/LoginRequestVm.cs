@@ -1,7 +1,7 @@
 ﻿
 using Wegoo.Utilities.Abstractions.RegEx;
 
-namespace Wegoo.Mvc.ViewModels;
+namespace Wegoo.Web.ViewModels;
 
 public class LoginRequestVm
 {

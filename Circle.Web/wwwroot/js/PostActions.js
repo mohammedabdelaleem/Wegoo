@@ -1,0 +1,102 @@
+﻿
+// toggle like
+$(document).on("submit", ".like-form", function (eo) {
+
+  eo.preventDefault(); //stop refresh
+
+  let form = $(this);
+  let postId = form.find("input[name='PostId']").val();
+
+  $.ajax({
+    url: '/Home/TogglePostLike',
+    type: "POST",
+    data: {
+      PostId: postId,
+      __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+    },
+    success: function (data) {
+
+      //  update ONLY this post
+      $("#like-section-" + postId).html(data);
+      //console.log(data)
+    },
+    error: function () {
+      alert("Error occurred");
+    }
+  });
+
+});
+
+
+///////////////////////////////////////comment///////////////////////////////////////////////////////
+
+
+// submit comment
+$(document).on("submit", ".comment-form", function (e) {
+  e.preventDefault();
+
+  let form = $(this);
+  let postId = form.find("input[name='PostId']").val();
+  let content = form.find("textarea").val().trim();
+  if (!content) return;
+
+  let submitBtn = form.find(".comment-btn");
+  submitBtn.prop("disabled", true);
+
+  $.post("/Home/AddComment", form.serialize(), function (result) {
+    let container = $("#comments-container-" + postId);
+    let commentsList = container.find(".comments-list");
+
+    // if .no-comments exists, remove it
+    container.find(".no-comments").remove();
+
+    // append new comment
+    commentsList.append(result);
+
+    // limit to 3 comments visible
+    let comments = commentsList.find(".single-comment");
+    if (comments.length > 3) comments.first().remove();
+
+    // clear textarea
+    form.find("textarea").val("").css("height", "40px");
+
+    // update count
+    let countDiv = container.find(".comments-count");
+    let currentCount = parseInt(countDiv.attr("data-count") || "0");
+    let newCount = currentCount + 1;
+    countDiv.attr("data-count", newCount);
+    countDiv.text(newCount + " comments");
+
+    // scroll to bottom
+    commentsList.scrollTop(commentsList[0].scrollHeight);
+
+  }).always(() => {
+    submitBtn.prop("disabled", false);
+  });
+});
+
+
+
+$(document).on("click", ".view-toggle", function () {
+  let btn = $(this);
+  let postId = btn.data("postid");
+  let container = $("#comments-container-" + postId);
+  let commentsList = container.find(".comments-list");
+  let showingAll = btn.data("showing-all") || false;
+
+  if (!showingAll) {
+    // Show all comments
+    $.get("/Home/GetPostComments", { postId: postId }, function (result) {
+      commentsList.html(result);
+      btn.text("Hide comments");
+      btn.data("showing-all", true);
+    });
+  } else {
+    // Show last 3 comments
+    $.get("/Home/GetRecentComments", { postId: postId }, function (result) {
+      commentsList.html(result);
+      btn.text("View all comments");
+      btn.data("showing-all", false);
+    });
+  }
+});

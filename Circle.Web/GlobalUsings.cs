@@ -8,5 +8,5 @@ global using System.ComponentModel.DataAnnotations;
 global using Microsoft.AspNetCore.Identity;
 global using Microsoft.EntityFrameworkCore;
 global using Wegoo.Mvc.Services;
-global using Wegoo.Mvc.ViewModels;
+global using Wegoo.Web.ViewModels;
 global using Wegoo.Utilities.Abstractions.Consts;

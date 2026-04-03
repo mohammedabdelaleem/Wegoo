@@ -18,7 +18,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
       int? size = null,
       int? skip = null,
         Expression<Func<T, object>>? orderByExpression = null,
-      SharedData.OrderBy order = SharedData.OrderBy.Assending,
+      SharedData.OrderBy order = SharedData.OrderBy.Ascending,
       CancellationToken cancellationToken = default)
   {
     IQueryable<T> query = dbSet.AsQueryable();
@@ -46,7 +46,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
     // Order
     if (orderByExpression != null)
     {
-      query = order == SharedData.OrderBy.Assending
+      query = order == SharedData.OrderBy.Ascending
           ? query.OrderBy(orderByExpression)
           : query.OrderByDescending(orderByExpression);
     }

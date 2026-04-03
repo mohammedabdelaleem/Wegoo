@@ -2,7 +2,7 @@
 
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
-namespace Wegoo.Mvc.ViewModels;
+namespace Wegoo.Web.ViewModels;
 public class RoleVm
 {
 	[ValidateNever]

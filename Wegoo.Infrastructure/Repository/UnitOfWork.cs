@@ -6,6 +6,7 @@ public class UnitOfWork : IUnitOfWork
 
   public IPostRepository Post { get; set; }
   public ILikeRepository Like { get; set; }
+  public ICommentRepository Comment { get; set; }
 
   public UnitOfWork(AppDbContext context)
   {
@@ -14,6 +15,7 @@ public class UnitOfWork : IUnitOfWork
 
     Post = new PostRepository(context);
     Like = new LikeRepository(context);
+    Comment = new CommentRepository(context);
   }
 
   public async Task<int> CompleteAsync(CancellationToken cancellationToken = default)

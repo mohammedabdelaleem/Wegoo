@@ -1,7 +1,7 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Wegoo.Mvc.ViewModels;
+using Wegoo.Web.ViewModels;
 
 namespace Wegoo.Mvc.Areas.Admin.Controllers;
 

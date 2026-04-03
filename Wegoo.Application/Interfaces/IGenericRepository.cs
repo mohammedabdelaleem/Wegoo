@@ -17,7 +17,7 @@ public interface IGenericRepository<T> where T : class
 				int? size = null,
 				int? skip = null,
                   Expression<Func<T, object>>? orderByExpression = null,
-                 SharedData.OrderBy order = SharedData.OrderBy.Assending,
+                 SharedData.OrderBy order = SharedData.OrderBy.Ascending,
                 CancellationToken cancellationToken = default);
 
 

@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace Wegoo.Mvc.ViewModels;
+namespace Wegoo.Web.ViewModels;
 
 public class UserRoleRequestVm
 {

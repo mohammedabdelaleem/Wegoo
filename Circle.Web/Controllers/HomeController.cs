@@ -21,9 +21,13 @@ namespace Circle.Web.Controllers
 
          var posts = await _unitOfWork.Post.GetAllAsync(
            include:q=>q.Include(x=>x.User)
-                       .Include(x=>x.Likes), 
+                       .Include(x=>x.Likes)
+                       .Include(x=>x.Comments.OrderByDescending(c => c.CreatedDate))
+                        .ThenInclude(x=>x.User), 
            orderByExpression:x=>x.CreatedDate,order: SharedData.OrderBy.Descending);
-            return View(posts);
+
+      var homeVm = new HomeVM { Posts= posts };
+            return View(homeVm);
         }
 
 
@@ -33,16 +37,17 @@ namespace Circle.Web.Controllers
       if(postVM.Content is null && postVM.Image is null)
       {
 
-        TempData["error"] = "At least provide Content 🤚";
+        TempData["error"] = "At least provide Post Content 🤚";
 
-        var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+        var postss = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
               orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending,cancellationToken:cancellationToken);
+        var homeVmm = new HomeVM { Posts= postss };
 
-        return RedirectToAction(nameof(Index),posts);
+        return RedirectToAction(nameof(Index),homeVmm);
       }
 
       var userId = User.GetUserId()!;
-      //var user = await _userManager.FindByIdAsync(userId)!;
+      var user = await _userManager.FindByIdAsync(userId)!;
 
       var post = new Post
       {
@@ -60,9 +65,15 @@ namespace Circle.Web.Controllers
 
         }
       }
-      await _unitOfWork.Post.SaveAsync(post,userId,cancellationToken);
+      await _unitOfWork.Post.SaveAsync(post,user.FullName,cancellationToken);
       await _unitOfWork.CompleteAsync(cancellationToken);
-      return RedirectToAction(nameof(Index));
+
+
+      var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+                 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
+      var homeVm = new HomeVM { Posts = posts };
+
+      return RedirectToAction(nameof(Index), homeVm);
     }
 
 
@@ -71,6 +82,7 @@ namespace Circle.Web.Controllers
     public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
     {
       var userId = User.GetUserId()!;
+      var user = await _userManager.FindByIdAsync(userId);
 
       var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userId && l.PostId == postLikeVM.PostId, cancellationToken: cancellationToken);
 
@@ -88,7 +100,7 @@ namespace Circle.Web.Controllers
 
         };
 
-        await _unitOfWork.Like.SaveAsync(newLike, userId, cancellationToken);
+        await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
       }
 
       await _unitOfWork.CompleteAsync(cancellationToken);
@@ -101,6 +113,57 @@ namespace Circle.Web.Controllers
     }
 
 
+
+    [HttpPost]
+    public async Task<IActionResult> AddComment(CommentVM commentVM, CancellationToken cancellationToken = default)
+    {
+      if (!ModelState.IsValid)
+        return BadRequest();
+
+      var userId = User.GetUserId()!;
+      var user = await _userManager.FindByIdAsync(userId);
+
+      var comment = new Comment
+      {
+        Content = commentVM.Content,
+        PostId = commentVM.PostId,
+        UserId = userId,
+        User = user,
+        CreatedDate = DateTime.UtcNow
+      };
+
+      await _unitOfWork.Comment.SaveAsync(comment, user.FullName, cancellationToken);
+      await _unitOfWork.CompleteAsync(cancellationToken);
+
+      return PartialView("_SingleComment", comment);
+    }
+
+
+
+
+    public async Task<IActionResult> GetPostComments(int postId, CancellationToken cancellationToken)
+    {
+      var comments = await _unitOfWork.Comment.GetAllAsync(
+           c => c.PostId == postId,
+          include: q => q.Include(x => x.User),
+          orderByExpression: x => x.CreatedDate,
+          order: SharedData.OrderBy.Ascending,
+          cancellationToken: cancellationToken
+      );
+
+      return PartialView("_CommentsList", comments);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetRecentComments(int postId)
+    {
+      var comments = await _unitOfWork.Comment
+          .GetAllAsync(c => c.PostId == postId, include: q => q.Include(x => x.User),
+                       orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending);
+
+      var last3 = comments.Take(3).OrderBy(c => c.CreatedDate); // ascending for display
+      return PartialView("_CommentsList", last3);
+    }
 
     public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }

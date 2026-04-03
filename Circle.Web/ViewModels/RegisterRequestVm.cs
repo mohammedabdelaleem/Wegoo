@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Wegoo.Utilities.Abstractions.RegEx;
 
-namespace Wegoo.Mvc.ViewModels;
+namespace Wegoo.Web.ViewModels;
 
 public class RegisterRequestVm
 {

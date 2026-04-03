@@ -18,7 +18,7 @@ public static class SharedData
 
   public enum OrderBy
   {
-	Assending ,Descending
+    Ascending, Descending
   }
 
 	public class Status

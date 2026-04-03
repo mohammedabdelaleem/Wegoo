@@ -1,8 +1,9 @@
-﻿@model List<Post>
+﻿@model HomeVM
+@inject UserManager<ApplicationUser> _userManager
 
-  @inject UserManager<ApplicationUser> _userManager
+
 <section class="posts">
-    @if(Model.Count == 0 )
+    @if (Model.Posts.Count == 0)
     {
         <!-- Empty State -->
         <div class="empty-posts text-center">
@@ -25,7 +26,7 @@
 
     else
     {
-        foreach (var post in Model)
+        foreach (var post in Model.Posts)
         {
 
             <article class="post-card">
@@ -57,13 +58,13 @@
                 </div>
 
                 <!-- IMAGE (optional) -->
-                @if(!string.IsNullOrWhiteSpace( post.ImgName)  )
+                @if (!string.IsNullOrWhiteSpace(post.ImgName))
                 {
-                     <div class="post-image">
+                    <div class="post-image">
                         <img src="~/Uploads/Posts/@post.ImgName" />
-                </div>
+                    </div>
                 }
-               
+
 
                 <!-- ACTIONS -->
                 <div class="post-actions d-flex justify-content-between align-items-center">
@@ -72,14 +73,15 @@
 
                         <div class="action like">
                             <form class="like-form" asp-controller="Home" asp-action="TogglePostLike" method="post">
-                                    <partial name="_LikeAction" model="@post" />
-                          </form>
-                            
+                                <partial name="_LikeAction" model="@post" />
+                            </form>
+
                         </div>
+
 
                         <div class="action comment">
                             <i class="fa-regular fa-comment-dots"></i>
-                            <span>0</span>
+                            <span>@(post.Comments?.Count ?? 0)</span>
                         </div>
 
                     </div>
@@ -91,20 +93,52 @@
                 </div>
 
                 <!-- COMMENT INPUT -->
-                <form class="comment-form d-flex align-items-end gap-2">
+                <form asp-controller="Home" asp-action="AddComment" method="post"
+                      class="comment-form d-flex align-items-center gap-2">
 
-                    <img class="header-img" src="~/Uploads/Users/@(post.User.ImageName ?? "x.png")" />
-
-                    <div class="flex-grow-1">
-                        <textarea class="comment-input"
-                          placeholder="Write a comment..."
-                          rows="1"></textarea>
-                    </div>
-
-                    <button type="button" class="comment-btn">Post</button>
-
+<partial name="_CommentAction" model="@new CommentVM { 
+    PostId = post.Id, 
+    UserProfileImageName = _userManager.GetUserAsync(User).Result?.ImageName 
+}" />
                 </form>
 
+
+
+<div class="comments-container mt-2" id="comments-container-@post.Id">
+
+    <div class="comments-header">
+        <div class="comments-count text-muted mb-1" data-count="@post.Comments?.Count ?? 0">
+            @(post.Comments?.Count ?? 0) comments
+        </div>
+        @if ((post.Comments?.Count ?? 0) > 3)
+        {
+            <div class="view-toggle text-muted mb-1" data-postid="@post.Id" style="cursor:pointer;">
+                View all comments
+            </div>
+        }
+    </div>
+
+    <div class="comments-list">
+        @if (post.Comments != null && post.Comments.Any())
+        {
+            var recentComments = post.Comments
+                .OrderByDescending(c => c.CreatedDate)
+                .Take(3)
+                .OrderBy(c => c.CreatedDate);
+
+            foreach (var comment in recentComments)
+            {
+                <partial name="_SingleComment" model="comment" />
+            }
+        }
+    </div>
+
+    @if (post.Comments == null || !post.Comments.Any())
+    {
+        <small class="text-muted no-comments">No comments yet</small>
+    }
+
+</div>
             </article>
 
         }

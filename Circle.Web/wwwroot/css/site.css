@@ -572,3 +572,35 @@ header {
 .empty-posts p {
   font-size: 14px;
 }
+
+.comments-container {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 5px;
+  scroll-behavior: smooth;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comments-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.comments-container::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 10px;
+}
+
+.single-comment {
+  align-items: flex-start;
+}
+
+  .single-comment img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }

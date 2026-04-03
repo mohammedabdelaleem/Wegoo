@@ -1,0 +1,15 @@
+﻿@model CommentVM
+
+
+    <input type="hidden" asp-for="@Model.PostId" />
+    <input type="hidden" asp-for="@Model.UserProfileImageName" />
+
+    <img class="header-img" src="~/Uploads/Users/@(@Model.UserProfileImageName ?? "x.png")" />
+
+    <div class="flex-grow-1">
+        <textarea asp-for="@Model.Content" class="comment-input"
+                  placeholder="Write a comment..."
+                  rows="1"></textarea>
+    </div>
+
+    <button type="submit" class="comment-btn">Post</button>

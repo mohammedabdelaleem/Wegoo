@@ -1,0 +1,10 @@
+﻿@model IEnumerable<Comment>
+
+<div class="comments-container">
+
+    @foreach (var comment in Model)
+    {
+        <partial name="_SingleComment" model="comment" />
+    }
+
+</div>

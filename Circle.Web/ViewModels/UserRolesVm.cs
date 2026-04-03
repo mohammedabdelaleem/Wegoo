@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Wegoo.Mvc.ViewModels;
+namespace Wegoo.Web.ViewModels;
 
 public class UserRolesVm
 {

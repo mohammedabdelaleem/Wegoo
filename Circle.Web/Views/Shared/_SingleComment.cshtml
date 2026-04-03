@@ -1,0 +1,10 @@
+﻿@model Comment
+
+<div class="single-comment d-flex gap-2 mt-2">
+    <img class="header-img" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
+
+    <div>
+        <div class="fw-bold">@Model.User.FullName</div>
+        <div>@Model.Content</div>
+    </div>
+</div>
