@@ -584,7 +584,7 @@ header {
 }
 
 .comments-container {
-  max-height: 280px;
+  max-height: 285px;
   overflow-y: auto;
   padding-right: 5px;
   scroll-behavior: smooth;
@@ -610,7 +610,7 @@ header {
 .single-comment {
   align-items: flex-start;
   padding-inline: 5px;
-  padding-block:5px;
+  padding:6px 0px 8px 6px;
 /*  border: 1px solid #CECECE;*/
   border-radius: 15px;
   background: #f0f2f5;
@@ -634,10 +634,10 @@ header {
 }
 
 
-.comment-time-age {
-  position:absolute;
-  top:6px;
-  right:20px;
+.comment-righ {
+  position: absolute;
+  top: 6px;
+  right: 20px;
 }
 
 
@@ -679,4 +679,22 @@ header {
   display:block;
   text-decoration:none;
   color:black;
+}
+
+.remove-comment {
+  border:none;
+  background-color:transparent;
+    
+}
+
+
+.remove-comment i{
+  font-size:18px;
+  font-weight:bold;
+  margin-right:20px;
+
+}
+
+.frm-remove-comment{
+  text-align:end
 }

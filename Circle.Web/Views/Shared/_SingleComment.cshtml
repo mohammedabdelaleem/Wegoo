@@ -17,11 +17,19 @@
     </div>
 
 
-    <small class="text-muted post-time comment-time-age" data-time="@Model.CreatedDate.ToString("o")"></small>
-    @*  "o" = ISO 8601 format
+    <div class="comment-righ d-flex flex-column">
+        <small class="text-muted post-time mb-2"  data-time="@Model.CreatedDate.ToString("o")"></small>
+        @*  "o" = ISO 8601 format
                             2026-03-28T18:30:00.0000000Z *@
 
 
+        <form asp-controller="Home" asp-action="RemovePostComment" method="post" class="frm-remove-comment">
+            <input type="hidden" name="commentId" value="@Model.Id" />
+            <button type="submit" title="remove a comment" class="text-danger remove-comment">
+                <i class="fa-solid fa-trash-can text-center"></i>
+            </button>
+        </form>
+    </div>
 </div>
 
 
