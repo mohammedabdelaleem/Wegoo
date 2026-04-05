@@ -165,6 +165,7 @@ namespace Circle.Web.Controllers
       return PartialView("_CommentsList", last3);
     }
 
+
     public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }
 }

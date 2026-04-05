@@ -32,8 +32,8 @@ $(document).on("submit", ".like-form", function (eo) {
 
 
 // submit comment
-$(document).on("submit", ".comment-form", function (e) {
-  e.preventDefault();
+$(document).on("submit", ".comment-form", function (eo) {
+  eo.preventDefault();
 
   let form = $(this);
   let postId = form.find("input[name='PostId']").val();

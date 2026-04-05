@@ -1,10 +1,28 @@
 ﻿@model Comment
 
-<div class="single-comment d-flex gap-2 mt-2">
-    <img class="header-img" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
 
-    <div>
-        <div class="fw-bold">@Model.User.FullName</div>
-        <div>@Model.Content</div>
+<div class="single-comment d-flex position-relative  gap-1 mt-2">
+    <a  href="#" class="a-img-comment">
+        <img class="img-comment" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
+    </a>
+
+
+    <div class="comment-body">
+        <div class="comment-bubble">
+            <div class="fw-bold comment-user  " >
+                <a href="#">@Model.User.FullName</a>
+            </div>
+            <div class="comment-text">@Model.Content</div>
+        </div>
     </div>
+
+
+    <small class="text-muted post-time comment-time-age" data-time="@Model.CreatedDate.ToString("o")"></small>
+    @*  "o" = ISO 8601 format
+                            2026-03-28T18:30:00.0000000Z *@
+
+
 </div>
+
+
+   

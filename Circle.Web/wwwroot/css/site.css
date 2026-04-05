@@ -474,10 +474,20 @@ header {
 }
 
 /* Image */
+
+.post-image {
+/*  border:1px solid;*/
+  display:flex;
+  justify-content:center;
+}
 .post-image img {
-  width: 100%;
+ 
+  width: 90%;
+  height:auto;
+  margin: 0 auto;
   border-radius: 12px;
   margin-top: 10px;
+  object-fit: cover;
 }
 
 /* Actions */
@@ -574,16 +584,18 @@ header {
 }
 
 .comments-container {
-  max-height: 250px;
+  max-height: 280px;
   overflow-y: auto;
   padding-right: 5px;
   scroll-behavior: smooth;
+
+
 }
 
 .comments-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
 }
 
 .comments-container::-webkit-scrollbar {
@@ -597,10 +609,74 @@ header {
 
 .single-comment {
   align-items: flex-start;
+  padding-inline: 5px;
+  padding-block:5px;
+/*  border: 1px solid #CECECE;*/
+  border-radius: 15px;
+  background: #f0f2f5;
+  /*  background-color: #EBEBEB;*/
+  opacity: 0.9;
+  transition: all 0.6s
 }
 
-  .single-comment img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
+.a-img-comment {
+  
+  margin-block: auto;
+  
+}
+
+.img-comment {
+  width: 42px;
+  height: 42px;
+  border: 2px solid #CECECE;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+
+.comment-time-age {
+  position:absolute;
+  top:6px;
+  right:20px;
+}
+
+
+/* Body wrapper */
+.comment-body {
+  flex: 1;
+}
+
+/* Bubble */
+.comment-bubble {
+  padding: 5px ;
+  border-radius: 16px;
+  max-width: 100%;
+  transition: 0.2s ease;
+}
+
+  /* Hover effect */
+  .single-comment:hover {
+    background: #e4e6eb;
   }
+
+/* Username */
+.comment-user {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* Comment text */
+.comment-text {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.single-comment a {
+  display:block;
+  text-decoration:none;
+  color:black;
+}
