@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Wegoo.Application.Interfaces;
+using Wegoo.Domain.Entities;
 using Wegoo.Utilities.Extensions;
 using Wegoo.Web.ViewModels;
 
@@ -165,6 +166,33 @@ namespace Circle.Web.Controllers
       return PartialView("_CommentsList", last3);
     }
 
+
+
+    [HttpPost]
+    public async Task<IActionResult> RemovePostComment(int commentId, CancellationToken cancellationToken=default)
+    {
+
+      var commentDb = await _unitOfWork.Comment.GetAsync(x => x.Id == commentId, cancellationToken: cancellationToken);
+
+      if (commentDb is not null)
+      {
+        _unitOfWork.Comment.Remove(commentDb);
+        await _unitOfWork.CompleteAsync(cancellationToken);  
+
+        // todo
+        return RedirectToAction(nameof(GetRecentComments),new { postId =commentDb.PostId});
+      }
+      else
+      {
+        var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+                 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
+        var homeVm = new HomeVM { Posts = posts };
+
+        return RedirectToAction(nameof(Index), homeVm);
+      }
+
+
+    }
 
     public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }
