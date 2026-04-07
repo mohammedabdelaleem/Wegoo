@@ -1,4 +1,12 @@
-﻿<header>
+﻿@inject UserManager<ApplicationUser> _userManager
+
+@{
+    var signinUserId = User.GetUserId()!;
+    var signInUser = await _userManager.FindByIdAsync(signinUserId);
+  }
+
+
+<header>
     <nav class="navbar navbar-light bg-light px-4 my-nav gap-5">
 
         <!-- Logo -->
@@ -36,7 +44,7 @@
             <div class="profile-menu position-relative">
 
                 <div class="profile-img">
-                    <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
+                    <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" class="profile rounded-circle" />
                 </div>
 
                 <!-- Dropdown -->
@@ -45,7 +53,7 @@
                     <div class="d-flex align-items-center gap-3">
 
                         <div>
-                            <img src="~/Uploads/images/profile.jpg" class="profile rounded-circle" />
+                            <img src="~/Uploads/Users/@(signInUser.ImageName?? "profile.jpg")" class="profile rounded-circle" />
                         </div>
 
                         <div>

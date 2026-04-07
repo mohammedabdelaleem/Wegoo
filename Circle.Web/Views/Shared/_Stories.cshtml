@@ -1,4 +1,11 @@
-﻿<div class="stories-container">
+﻿@inject UserManager<ApplicationUser> _userManager
+
+@{
+    var signinUserId = User.GetUserId()!;
+    var signInUser = await _userManager.FindByIdAsync(signinUserId);
+}
+
+<div class="stories-container">
         
     <!-- Button Left -->
     <button class="nav-btn prev"><i class="fas fa-angle-double-left angle"></i></button>
@@ -13,7 +20,7 @@
                 class="story add-story " 
             data-bs-toggle="modal" data-bs-target="#createStoryModal"
                  style="cursor:pointer;">
-                    <img src="~/Uploads/images/myimg.jpg" />
+                <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" />
                     <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
                     <span>Add Story</span>
                 </div>
