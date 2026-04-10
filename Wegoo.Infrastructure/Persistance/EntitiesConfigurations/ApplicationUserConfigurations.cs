@@ -310,9 +310,6 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 		}
 
 
-
-
-
 		);
 
 	builder
