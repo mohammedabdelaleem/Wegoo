@@ -168,4 +168,13 @@ public static class DefaultUsers
   public const string UserConcurrencyStamp15 = "b63b1db4-7a34-4c1a-93c1-83f312cd1015";
   public const string UserPasswordHash15 = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==";
 
+
+	// User 16
+	public const string DummyUserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016";
+	public const string DummyUserName = "dummy user";
+	public const string DummyUserEmail = "dummy@wegoo.com";
+	public const string DummyUserPhoneNumber = "01030632216";
+	public const string DummyUserSecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A16";
+	public const string DummyUserConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1016";
+	public const string DummyUserPasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==";
 }

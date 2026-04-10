@@ -1,11 +1,8 @@
 ﻿@using Wegoo.Web.ViewModels
 @model PostVM
 
-@inject UserManager<ApplicationUser> _userManager
-
 @{
-    var signinUserId = User.GetUserId()!;
-    var signInUser = await _userManager.FindByIdAsync(signinUserId);
+    var signInUser = HttpContext.Items["CurrentUser"] as ApplicationUser;
 }
 
 

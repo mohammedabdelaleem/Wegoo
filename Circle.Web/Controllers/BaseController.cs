@@ -1,0 +1,28 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Wegoo.Utilities.Extensions;
+
+namespace Wegoo.Web.Controllers;
+public class BaseController(UserManager<ApplicationUser> userManager) : Controller
+{
+	protected readonly UserManager<ApplicationUser> _userManager = userManager;
+
+	public override async Task OnActionExecutionAsync(
+		ActionExecutingContext context, 
+		ActionExecutionDelegate next)
+	{
+		ApplicationUser user = null;
+		if (User.Identity.IsAuthenticated)
+		{
+			var userId = User.GetUserId();
+			 user = await _userManager.FindByIdAsync(userId);
+			HttpContext.Items["CurrentUser"] = user;
+		}
+		else
+		{
+			 user = await _userManager.FindByIdAsync(DefaultUsers.DummyUserId);
+			HttpContext.Items["CurrentUser"] = user;
+		}
+			await next();
+	}
+}

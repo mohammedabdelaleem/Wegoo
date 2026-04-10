@@ -154,6 +154,86 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
                             RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
                         });
                 });
 
@@ -612,6 +692,27 @@ namespace Wegoo.Infrastructure.Migrations
                             SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A15",
                             TwoFactorEnabled = false,
                             UserName = "user15@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
+                            AccessFailedCount = 0,
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1016",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "dummy@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "dummy user",
+                            ImageName = "profile.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "DUMMY@WEGOO.COM",
+                            NormalizedUserName = "DUMMY@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632216",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A16",
+                            TwoFactorEnabled = false,
+                            UserName = "dummy@wegoo.com"
                         });
                 });
 
@@ -740,7 +841,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            Content = "Today I finally started working on my social media application using ASP.NET\n        Core and JavaScript, and honestly it feels amazing to see everything coming together step by step after all the\n        planning and learning.🌍",
+                            Content = "Today I finally started working on my social media application using ASP.NET\r\n        Core and JavaScript, and honestly it feels amazing to see everything coming together step by step after all the\r\n        planning and learning.🌍",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             ImgName = "1.jpg",

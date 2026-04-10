@@ -2,6 +2,7 @@
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Utilities.Extensions;
+using Wegoo.Web.Controllers;
 using Wegoo.Web.ViewModels;
 
 namespace Circle.Web.Controllers
@@ -11,7 +12,7 @@ namespace Circle.Web.Controllers
     public class HomeController(
     IUnitOfWork unitOfWork,
     UserManager<ApplicationUser> userManager,
-    IFileService fileService) : Controller
+    IFileService fileService) : BaseController(userManager)
     {
         private readonly IUnitOfWork _unitOfWork = unitOfWork;
         private readonly UserManager<ApplicationUser> _userManager = userManager;

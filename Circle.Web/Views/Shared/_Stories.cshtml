@@ -1,8 +1,5 @@
-﻿@inject UserManager<ApplicationUser> _userManager
-
-@{
-    var signinUserId = User.GetUserId()!;
-    var signInUser = await _userManager.FindByIdAsync(signinUserId);
+﻿@{
+    var signInUser = HttpContext.Items["CurrentUser"] as ApplicationUser;
 }
 
 <div class="stories-container">

@@ -15,8 +15,10 @@ public static class SharedData
 	public const string MainTitle = "Dashboard_X";
 
   public const string DefaultImageName = "x.png";
+	public const string ProfileImageName = "profile.jpg";
+	//public const string DummyUserId = "x.png";
 
-  public enum OrderBy
+	public enum OrderBy
   {
     Ascending, Descending
   }

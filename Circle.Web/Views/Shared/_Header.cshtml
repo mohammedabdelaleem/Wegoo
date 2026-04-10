@@ -1,9 +1,7 @@
-﻿@inject UserManager<ApplicationUser> _userManager
-
+﻿
 @{
-    var signinUserId = User.GetUserId()!;
-    var signInUser = await _userManager.FindByIdAsync(signinUserId);
-  }
+    var signInUser = HttpContext.Items["CurrentUser"] as ApplicationUser;
+}
 
 
 <header>
@@ -57,25 +55,28 @@
                         </div>
 
                         <div>
-                            <div class="fw-bold">Mohammed Abdelaleem</div>
-                            <a href="#" class="text-decoration-none text-primary">mo@gmail.com</a>
+                            <div class="fw-bold">@(signInUser.FullName)</div>
+                            <a href="#" class="text-decoration-none text-primary">@(signInUser.Email)</a>
                         </div>
 
                     </div>
 
                     <hr />
 
-                    <div>
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2">
-                            <i class="fa-solid fa-gear"></i>
-                            <span>My Account</span>
-                        </a>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <div>
+                            <a href="#" class="dropdown-item d-flex align-items-center gap-2">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>My Account</span>
+                            </a>
 
-                        <a href="#" class="dropdown-item d-flex align-items-center gap-2 text-danger">
-                            <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                            <span>Log out</span>
-                        </a>
-                    </div>
+                            <a href="#" class="dropdown-item d-flex align-items-center gap-2 text-danger">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                <span>Log out</span>
+                            </a>
+                        </div>
+                    }
 
                 </div>
 

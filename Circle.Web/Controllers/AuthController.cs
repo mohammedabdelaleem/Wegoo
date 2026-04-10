@@ -1,12 +1,13 @@
 ﻿
-namespace Wegoo.Mvc.Controllers;
+
+namespace Wegoo.Web.Controllers;
 
 public class AuthController
 	(UserManager<ApplicationUser> userManager,
 	SignInManager<ApplicationUser> signInManager,
 	RoleManager<ApplicationRole> roleManager,
 	IEmailService emailService,
-	IFileService fileService) : Controller
+	IFileService fileService) : BaseController(userManager)
 {
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 	private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
