@@ -2,30 +2,33 @@
 
 public class UnitOfWork : IUnitOfWork
 {
-  private readonly AppDbContext context;
+	private readonly AppDbContext context;
 
-  public IPostRepository Post { get; set; }
-  public ILikeRepository Like { get; set; }
-  public ICommentRepository Comment { get; set; }
+	public IPostRepository Post { get; set; }
+	public ILikeRepository Like { get; set; }
+	public ICommentRepository Comment { get; set; }
+	public IFavouriteRepository Favourite { get; set; }
 
-  public UnitOfWork(AppDbContext context)
-  {
+	public UnitOfWork(AppDbContext context)
+	{
 
-    this.context = context;
+		this.context = context;
 
-    Post = new PostRepository(context);
-    Like = new LikeRepository(context);
-    Comment = new CommentRepository(context);
-  }
+		Post = new PostRepository(context);
+		Like = new LikeRepository(context);
+		Comment = new CommentRepository(context);
+		Favourite = new FavouriteRepository(context);
 
-  public async Task<int> CompleteAsync(CancellationToken cancellationToken = default)
-  {
-    return await context.SaveChangesAsync(cancellationToken);
-  }
+	}
 
-  public void Dispose()
-  {
-    context.Dispose();
-  }
+	public async Task<int> CompleteAsync(CancellationToken cancellationToken = default)
+	{
+		return await context.SaveChangesAsync(cancellationToken);
+	}
+
+	public void Dispose()
+	{
+		context.Dispose();
+	}
 
 }

@@ -16,13 +16,19 @@ public class BaseController(UserManager<ApplicationUser> userManager) : Controll
 		{
 			var userId = User.GetUserId();
 			 user = await _userManager.FindByIdAsync(userId);
+
+			HttpContext.Items["CurrentUserId"] = user.Id;
 			HttpContext.Items["CurrentUser"] = user;
+
 		}
 		else
 		{
 			 user = await _userManager.FindByIdAsync(DefaultUsers.DummyUserId);
+
+			HttpContext.Items["CurrentUserId"] = user.Id;
 			HttpContext.Items["CurrentUser"] = user;
+
 		}
-			await next();
+		await next();
 	}
 }

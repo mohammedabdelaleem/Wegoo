@@ -1083,6 +1083,354 @@ namespace Wegoo.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.Favourite", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("UserId", "PostId");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("UserId", "PostId")
+                        .IsUnique();
+
+                    b.ToTable("Favourites");
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b",
+                            PostId = 1,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
+                            PostId = 1,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
+                            PostId = 2,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
+                            PostId = 2,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
+                            PostId = 3,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
+                            PostId = 3,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
+                            PostId = 4,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
+                            PostId = 4,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
+                            PostId = 5,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
+                            PostId = 5,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
+                            PostId = 6,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
+                            PostId = 6,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
+                            PostId = 7,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
+                            PostId = 7,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
+                            PostId = 8,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
+                            PostId = 8,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
+                            PostId = 9,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
+                            PostId = 10,
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
+                            PostId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
+                            PostId = 1,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
+                            PostId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
+                            PostId = 2,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
+                            PostId = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
+                            PostId = 3,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
+                            PostId = 4,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
+                            PostId = 4,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
+                            PostId = 5,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
+                            PostId = 5,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
+                            PostId = 6,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
+                            PostId = 6,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
+                            PostId = 7,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
+                            PostId = 7,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
+                            PostId = 8,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b",
+                            PostId = 9,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
+                            PostId = 10,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
+                            PostId = 1001,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
+                            PostId = 1001,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
+                            PostId = 1001,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
+                            PostId = 1001,
+                            CreatedBy = "admin",
+                            CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Id = 0
+                        });
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Like", b =>
                 {
                     b.Property<string>("UserId")
@@ -1705,12 +2053,31 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.Favourite", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.Post", "Post")
+                        .WithMany("Favourites")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "User")
+                        .WithMany("Favourites")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Like", b =>
                 {
                     b.HasOne("Wegoo.Domain.Entities.Post", "Post")
                         .WithMany("Likes")
                         .HasForeignKey("PostId")
-                        .OnDelete(DeleteBehavior.Restrict)
+                        .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "User")
@@ -1739,6 +2106,8 @@ namespace Wegoo.Infrastructure.Migrations
                 {
                     b.Navigation("Comments");
 
+                    b.Navigation("Favourites");
+
                     b.Navigation("Likes");
 
                     b.Navigation("Posts");
@@ -1747,6 +2116,8 @@ namespace Wegoo.Infrastructure.Migrations
             modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
                 {
                     b.Navigation("Comments");
+
+                    b.Navigation("Favourites");
 
                     b.Navigation("Likes");
                 });

@@ -1,147 +1,148 @@
 ﻿@model HomeVM
 @inject UserManager<ApplicationUser> _userManager
 
-
+@{
+	var signinuserId = Context.Items["CurrentUserId"] as string;
+	
+}
 <section class="posts">
-    @if (Model.Posts.Count == 0)
-    {
-        <!-- Empty State -->
-        <div class="empty-posts text-center">
+	@if (Model.Posts.Count == 0)
+	{
+		<!-- Empty State -->
+		<div class="empty-posts text-center">
 
-            <div class="empty-icon">
-                <i class="fa-regular fa-face-smile"></i>
-            </div>
+			<div class="empty-icon">
+				<i class="fa-regular fa-face-smile"></i>
+			</div>
 
-            <h5>No posts yet</h5>
-            <p class="text-muted">
-                Be the first to share something with your friends 🚀
-            </p>
+			<h5>No posts yet</h5>
+			<p class="text-muted">
+				Be the first to share something with your friends 🚀
+			</p>
 
-            <button class="btn btn-primary mt-2" id="openPostModalBtn" data-bs-toggle="modal" data-bs-target="#createStatusModal">
-                Create your first post
-            </button>
+			<button class="btn btn-primary mt-2" id="openPostModalBtn" data-bs-toggle="modal" data-bs-target="#createStatusModal">
+				Create your first post
+			</button>
 
-        </div>
-    }
+		</div>
+	}
 
-    else
-    {
-        foreach (var post in Model.Posts)
-        {
+	else
+	{
+		foreach (var post in Model.Posts)
+		{
 
-            <article class="post-card">
+			<article class="post-card">
 
-                <!-- HEADER -->
-                <div class="post-header d-flex align-items-center justify-content-between">
+				<!-- HEADER -->
+				<div class="post-header d-flex align-items-center justify-content-between">
 
-                    <div class="d-flex align-items-center">
-                        <img class="header-img" src="~/Uploads/Users/@(post.User.ImageName ?? "x.png")" />
+					<div class="d-flex align-items-center">
+						<img class="header-img" src="~/Uploads/Users/@(post.User.ImageName ?? "x.png")" />
 
-                        <div class="ms-3">
+						<div class="ms-3">
 
-                            <div class="fw-bold">@post.User.FullName</div>
-                            <small class="text-muted post-time" data-time="@post.CreatedDate.ToString("o")"></small>
-                            @*  "o" = ISO 8601 format
+							<div class="fw-bold">@post.User.FullName</div>
+							<small class="text-muted post-time" data-time="@post.CreatedDate.ToString("o")"></small>
+							@*  "o" = ISO 8601 format
                             2026-03-28T18:30:00.0000000Z *@
 
-                        </div>
-                    </div>
+						</div>
+					</div>
 
-                    <button class="ellipsis">
-                        <i class="fa-solid fa-ellipsis"></i>
-                    </button>
-                </div>
+					<button class="ellipsis">
+						<i class="fa-solid fa-ellipsis"></i>
+					</button>
+				</div>
 
-                <!-- TEXT -->
-                <div class="post-text">
-                    @Html.Raw(post.Content)
-                </div>
+				<!-- TEXT -->
+				<div class="post-text">
+					@Html.Raw(post.Content)
+				</div>
 
-                <!-- IMAGE (optional) -->
-                @if (!string.IsNullOrWhiteSpace(post.ImgName))
-                {
-                    <div class="post-image">
-                        <img src="~/Uploads/Posts/@post.ImgName" />
-                    </div>
-                }
-
-
-                <!-- ACTIONS -->
-                <div class="post-actions d-flex justify-content-between align-items-center">
-
-                    <div class="d-flex gap-4">
-
-                        <div class="action like">
-                            <form class="like-form" asp-controller="Home" asp-action="TogglePostLike" method="post">
-                                <partial name="_LikeAction" model="@post" />
-                            </form>
-
-                        </div>
+				<!-- IMAGE (optional) -->
+				@if (!string.IsNullOrWhiteSpace(post.ImgName))
+				{
+					<div class="post-image">
+						<img src="~/Uploads/Posts/@post.ImgName" />
+					</div>
+				}
 
 
-                        <div class="action comment">
-                            <i class="fa-regular fa-comment-dots"></i>
-                            <span>@(post.Comments?.Count ?? 0)</span>
-                        </div>
+				<!-- ACTIONS -->
+				<div class="post-actions d-flex justify-content-between align-items-center">
 
-                    </div>
+					<div class="d-flex gap-4">
 
-                    <div class="action save">
-                        <i class="fa-regular fa-bookmark"></i>
-                    </div>
+						<div class="action like">
+							<form class="like-form" asp-controller="Home" asp-action="TogglePostLike" method="post">
+								<partial name="_LikeAction" model="@post" />
+							</form>
 
-                </div>
+						</div>
 
-                <!-- COMMENT INPUT -->
-                <form asp-controller="Home" asp-action="AddComment" method="post"
-                      class="comment-form d-flex align-items-center gap-2">
 
-<partial name="_CommentAction" model="@new CommentVM { 
-    PostId = post.Id, 
-    UserProfileImageName = _userManager.GetUserAsync(User).Result?.ImageName 
-}" />
-                </form>
+						<div class="action comment">
+							<i class="fa-regular fa-comment-dots"></i>
+							<span>@(post.Comments?.Count ?? 0)</span>
+						</div>
+
+					</div>
+
+					<div class="action save">
+						<i class="@(post.Favourites.Any(x=>x.UserId == signinuserId) ? "fa-solid" : "fa-regular") fa-bookmark  fav-btn" id="fav-btn-@post.Id" data-postid="@post.Id"></i>
+					</div>
+
+				</div>
+
+				<!-- COMMENT INPUT -->
+				<form asp-controller="Home" asp-action="AddComment" method="post"
+					  class="comment-form d-flex align-items-center gap-2">
+
+					<partial name="_CommentAction" model="@new CommentVM {
+                            PostId = post.Id, UserProfileImageName = _userManager.GetUserAsync(User).Result?.ImageName}" />
+				</form>
 
 
 
-<div class="comments-container mt-2" id="comments-container-@post.Id">
+				<div class="comments-container mt-2" id="comments-container-@post.Id">
 
-    <div class="comments-header">
-        <div class="comments-count text-muted mb-1" data-count="@post.Comments?.Count ?? 0">
-            @(post.Comments?.Count ?? 0) comments
-        </div>
-        @if ((post.Comments?.Count ?? 0) > 3)
-        {
-            <div class="view-toggle text-muted mb-1" data-postid="@post.Id" style="cursor:pointer;">
-                View all comments
-            </div>
-        }
-    </div>
+					<div class="comments-header">
+						<div class="comments-count text-muted mb-1" data-count="@post.Comments?.Count ?? 0">
+							@(post.Comments?.Count ?? 0) comments
+						</div>
+						@if ((post.Comments?.Count ?? 0) > 3)
+						{
+							<div class="view-toggle text-muted mb-1" data-postid="@post.Id" style="cursor:pointer;">
+								View all comments
+							</div>
+						}
+					</div>
 
-    <div class="comments-list">
-        @if (post.Comments != null && post.Comments.Any())
-        {
-            var recentComments = post.Comments
-                .OrderByDescending(c => c.CreatedDate)
-                .Take(3)
-                .OrderBy(c => c.CreatedDate);
+					<div class="comments-list">
+						@if (post.Comments != null && post.Comments.Any())
+						{
+							var recentComments = post.Comments
+							.OrderByDescending(c => c.CreatedDate)
+							.Take(3)
+							.OrderBy(c => c.CreatedDate);
 
-            foreach (var comment in recentComments)
-            {
-                <partial name="_SingleComment" model="comment" />
-            }
-        }
-    </div>
+							foreach (var comment in recentComments)
+							{
+								<partial name="_SingleComment" model="comment" />
+							}
+						}
+					</div>
 
-    @if (post.Comments == null || !post.Comments.Any())
-    {
-        <small class="text-muted no-comments">No comments yet</small>
-    }
+					@if (post.Comments == null || !post.Comments.Any())
+					{
+						<small class="text-muted no-comments">No comments yet</small>
+					}
 
-</div>
-            </article>
+				</div>
+			</article>
 
-        }
-    }
+		}
+	}
 
 </section>

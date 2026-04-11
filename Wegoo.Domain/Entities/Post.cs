@@ -20,9 +20,11 @@ namespace Wegoo.Domain.Entities
     public string UserId { get; set; }
     public ApplicationUser User { get; set; }
 
+		public List<Comment> Comments { get; set; } = [];
 
-    public List<Like> Likes { get; set; } = [];
-    public List<Comment> Comments { get; set; } = [];
+		public List<Like> Likes { get; set; } = [];
+		public List<Favourite> Favourites { get; set; } = [];
+
     
 
     }

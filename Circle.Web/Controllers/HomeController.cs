@@ -24,6 +24,7 @@ namespace Circle.Web.Controllers
          var posts = await _unitOfWork.Post.GetAllAsync(
            include:q=>q.Include(x=>x.User)
                        .Include(x=>x.Likes)
+                       .Include(x=>x.Favourites)
                        .Include(x=>x.Comments.OrderByDescending(c => c.CreatedDate))
                         .ThenInclude(x=>x.User), 
            orderByExpression:x=>x.CreatedDate,order: SharedData.OrderBy.Descending);
@@ -195,6 +196,35 @@ namespace Circle.Web.Controllers
 
     }
 
-    public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
+        [HttpPost]
+        public async Task<IActionResult> TogglePostFavourite(PostFavouriteVM postFavouriteVM,CancellationToken cancellationToken=default)
+        {
+            var userId = User.GetUserId()!;
+            var user = await _userManager.FindByIdAsync(userId);
+
+            var favouriteRecord = await _unitOfWork.Favourite.GetAsync(
+                x => x.UserId == userId && x.PostId == postFavouriteVM.PostId, cancellationToken: cancellationToken);
+
+            if (favouriteRecord is not null)
+            {
+                _unitOfWork.Favourite.Remove(favouriteRecord);
+            }
+            else{
+
+                var newFavouriteRecord = new Favourite
+                {
+                    UserId = userId,
+                    PostId = postFavouriteVM.PostId,
+
+                };
+
+               await _unitOfWork.Favourite.SaveAsync(newFavouriteRecord,user.FullName,cancellationToken: cancellationToken);
+            }
+			await _unitOfWork.CompleteAsync(cancellationToken);
+            
+            return Ok(new { isFavourite = favouriteRecord == null });
+		}
+
+		public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }
 }

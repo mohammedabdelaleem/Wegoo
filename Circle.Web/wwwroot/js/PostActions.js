@@ -76,7 +76,6 @@ $(document).on("submit", ".comment-form", function (eo) {
 });
 
 
-
 $(document).on("click", ".view-toggle", function () {
   let btn = $(this);
   let postId = btn.data("postid");
@@ -99,4 +98,39 @@ $(document).on("click", ".view-toggle", function () {
       btn.data("showing-all", false);
     });
   }
+});
+
+
+///////////////////////////////////////////////////////////////
+// toggle post favourite
+$(document).on("click", ".fav-btn", function () {
+
+    const icon = $(this)
+    const postId = icon.data("postid")
+    var token = $('input[name="__RequestVerificationToken"]').val();
+
+    icon.toggleClass("fa-regular fa-solid");
+
+    $.ajax({
+        url: "/Home/TogglePostFavourite", 
+        type: "POST",
+        data: {
+            PostId: postId,
+            __RequestVerificationToken: token
+        },
+        success: function (res) {
+
+            if (res.isFavourite) {
+                icon.removeClass("fa-regular").addClass("fa-solid");
+            } else {
+                icon.removeClass("fa-solid").addClass("fa-regular");
+            }
+        },
+        error: function () {
+            console.log("Error toggling favourite");
+            // 🔥 rollback UI
+            icon.toggleClass("fa-regular fa-solid");
+        }
+    });
+
 });

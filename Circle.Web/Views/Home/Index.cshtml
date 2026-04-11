@@ -20,7 +20,9 @@
 
         <partial name="_Posts" model="@Model"/>
 
-
+        @Html.AntiForgeryToken() 
+        @* Required for ANY POST (including AJAX) *@
+        @* ⚠️ Must be manually added in AJAX *@
     </div>
 
 

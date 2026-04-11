@@ -1,36 +1,37 @@
 ﻿
 namespace Wegoo.Infrastructure.Persistance
 {
-  public class AppDbContext : IdentityDbContext<ApplicationUser>
-  {
-    public AppDbContext(DbContextOptions<AppDbContext> options)
-        : base(options)
-    {
-    }
+	public class AppDbContext : IdentityDbContext<ApplicationUser>
+	{
+		public AppDbContext(DbContextOptions<AppDbContext> options)
+			: base(options)
+		{
+		}
 
-    public DbSet<Post> Posts { get; set; }
-    public DbSet<Like> Likes { get; set; }
-    public DbSet<Comment> Comments { get; set; }
+		public DbSet<Post> Posts { get; set; }
+		public DbSet<Like> Likes { get; set; }
+		public DbSet<Comment> Comments { get; set; }
+		public DbSet<Favourite> Favourites { get; set; }
 
-    protected override void OnModelCreating(ModelBuilder builder)
-    {
+		protected override void OnModelCreating(ModelBuilder builder)
+		{
 
-      // change on delete behaviour
-      var cascadeFKs = builder.Model
-          .GetEntityTypes().SelectMany(e => e.GetForeignKeys())
-          .Where(fk => fk.DeleteBehavior == DeleteBehavior.Cascade && !fk.IsOwnership);
+			// change on delete behaviour
+			var cascadeFKs = builder.Model
+				.GetEntityTypes().SelectMany(e => e.GetForeignKeys())
+				.Where(fk => fk.DeleteBehavior == DeleteBehavior.Cascade && !fk.IsOwnership);
 
-      foreach (var relationship in cascadeFKs)
-      {
-        relationship.DeleteBehavior = DeleteBehavior.Restrict;
-      }
-
-
-      builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-
-      base.OnModelCreating(builder);
-    }
+			foreach (var relationship in cascadeFKs)
+			{
+				relationship.DeleteBehavior = DeleteBehavior.Restrict;
+			}
 
 
-  }
+			builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+
+			base.OnModelCreating(builder);
+		}
+
+
+	}
 }

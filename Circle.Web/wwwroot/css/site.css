@@ -698,3 +698,12 @@ header {
 .frm-remove-comment{
   text-align:end
 }
+
+.fav-btn {
+    transition: 0.2s;
+}
+
+    .fav-btn.fa-solid {
+        color: gold;
+        transform: scale(1.2);
+    }
