@@ -134,3 +134,49 @@ $(document).on("click", ".fav-btn", function () {
     });
 
 });
+
+
+///////////////////////////////////////////////////////////////
+// toggle post visablity
+$(document).on("click", ".post-visable-btn", function (e) {
+    e.preventDefault();
+
+    const btn = $(this);
+    const postId = btn.data("postid");
+    const icon = btn.find("i"); // super don't forget again ==> btn.querySelector
+    const text = btn.find("span");
+
+    var token = $('input[name="__RequestVerificationToken"]').val();
+
+    // prevent spam clicking
+    btn.prop("disabled", true);
+
+    $.ajax({
+        url: "/Home/TogglePostVisability",
+        type: "POST",
+        data: {
+            postId: postId,
+            __RequestVerificationToken: token
+        },
+        success: function (res) {
+
+            //  Update UI based on server response
+            if (res.isPrivate) {
+                icon.removeClass("fa-lock").addClass("fa-lock-open");
+                text.text("Set As Public");
+            } else {
+                icon.removeClass("fa-lock-open").addClass("fa-lock");
+                text.text("Set As Private");
+            }
+
+            //  toast / alert
+            console.log(res.message);
+        },
+        error: function () {
+            console.log("Error toggling post visibility");
+        },
+        complete: function () {
+            btn.prop("disabled", false);
+        }
+    });
+});

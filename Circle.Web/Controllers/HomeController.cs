@@ -20,7 +20,7 @@ namespace Circle.Web.Controllers
 
         public async Task<IActionResult> Index()
         {
-
+            // i think i need a view 
          var posts = await _unitOfWork.Post.GetAllAsync(
            include:q=>q.Include(x=>x.User)
                        .Include(x=>x.Likes)
@@ -223,6 +223,30 @@ namespace Circle.Web.Controllers
 			await _unitOfWork.CompleteAsync(cancellationToken);
             
             return Ok(new { isFavourite = favouriteRecord == null });
+		}
+
+		[HttpPost]
+		public async Task<IActionResult> TogglePostVisability(int postId, CancellationToken cancellationToken = default)
+		{
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			var post = await _unitOfWork.Post.GetAsync(
+				x => x.Id == postId, cancellationToken: cancellationToken);
+
+			if (post is null)
+				return BadRequest();
+
+			post.IsPrivate = !post.IsPrivate;
+
+			await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken: cancellationToken);
+			await _unitOfWork.CompleteAsync(cancellationToken);
+
+			return Ok(new
+			{
+				isPrivate = post.IsPrivate,
+				message = post.IsPrivate ? "Post is now Private 🔒" : "Post is now Public 🌍"
+			});
 		}
 
 		public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");

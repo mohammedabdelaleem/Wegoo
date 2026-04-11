@@ -3,7 +3,7 @@
 
 @{
 	var signinuserId = Context.Items["CurrentUserId"] as string;
-	
+
 }
 <section class="posts">
 	@if (Model.Posts.Count == 0)
@@ -50,9 +50,37 @@
 						</div>
 					</div>
 
-					<button class="ellipsis">
-						<i class="fa-solid fa-ellipsis"></i>
-					</button>
+					<div class="dropdown dropstart">
+						<button class="ellipsis dropdown-toggle" id="postManagement" data-bs-toggle="dropdown" aria-expanded="false">
+							<i class="fa-solid fa-ellipsis"></i>
+						</button>
+
+						<ul class="dropdown-menu dropdown-menu-postManagement" aria-labelledby="postManagement" style="inset:14px -11px auto auto">
+							@if (post.UserId == signinuserId)
+							{
+								<li>
+									<a class="dropdown-item post-visable-btn" data-postid="@post.Id" href="#">
+										<i class="fa-solid @(post.IsPrivate ? "fa-lock-open" : "fa-lock")"></i>
+										<span>
+											@(post.IsPrivate ? "Set As Public" : "Set As Private")
+										</span>
+									</a>
+								</li>
+								<li>
+									<a class="dropdown-item" href="#">
+										<i class="fa-solid fa-trash-can"></i>Delete Post
+									</a>
+								</li>
+							}
+							else
+							{
+								<li><a class="dropdown-item" href="#"><i class="fa-regular fa-flag"></i>Report</a></li>
+							}
+
+						</ul>
+					</div>
+
+
 				</div>
 
 				<!-- TEXT -->

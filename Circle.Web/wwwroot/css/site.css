@@ -445,9 +445,22 @@ header {
     transform: translateY(-2px);
   }
 
+
+.dropstart .dropdown-toggle::before {
+    display: none;
+}
+
+.dropdown-menu-postManagement {
+    inset: 14px -11px auto auto !important;
+}
+
+.dropdown-item:focus, .dropdown-item:hover {
+    background-color: rgb(255, 230, 194,0.8) !important;
+    transition: all 0.8s !important;
+}
 /* Header */
 .post-header {
-  margin-bottom: 10px;
+    margin-bottom: 10px;
 }
 
 /* Avatar */
@@ -494,6 +507,7 @@ header {
 .post-actions {
   margin-top: 10px;
   padding-top: 10px;
+  padding-inline:10px;
   border-top: 1px solid #eee;
 }
 
@@ -707,3 +721,4 @@ header {
         color: gold;
         transform: scale(1.2);
     }
+
