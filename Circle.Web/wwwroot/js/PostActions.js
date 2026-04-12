@@ -180,3 +180,32 @@ $(document).on("click", ".post-visable-btn", function (e) {
         }
     });
 });
+
+
+/////////////////////////////////////////////////////
+// post report
+
+//Sometimes dropdown + modal conflict
+$(document).on("click", "[data-bs-toggle='modal']", function () {
+    $('.dropdown-menu').removeClass('show');
+});
+//closes dropdown before modal opens
+
+
+//ONE modal + dynamic PostId ==> inject postId
+$(document).on("click", ".report-btn", function () {
+    const postId = $(this).data("postid");
+    $("#ReportModal input[name='PostId']").val(postId);
+});
+
+ //Auto focus textarea when modal opens
+$('#ReportModal').on('shown.bs.modal', function () {
+    $(this).find('textarea').focus();
+});
+
+// Disable button while submitting
+$("form").on("submit", function () {
+    $(this).find("button[type='submit']")
+        .prop("disabled", true)
+        .text("Reporting...");
+});

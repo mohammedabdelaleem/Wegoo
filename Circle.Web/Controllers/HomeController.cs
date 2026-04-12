@@ -20,13 +20,18 @@ namespace Circle.Web.Controllers
 
         public async Task<IActionResult> Index()
         {
-            // i think i need a view 
-         var posts = await _unitOfWork.Post.GetAllAsync(
+
+			var userId = User.GetUserId()!;
+
+			// i think i need a view 
+			var posts = await _unitOfWork.Post.GetAllAsync( 
+             predicate:x=>!x.IsPrivate || /*x.IsPrivate && */ x.UserId == userId,
            include:q=>q.Include(x=>x.User)
                        .Include(x=>x.Likes)
                        .Include(x=>x.Favourites)
                        .Include(x=>x.Comments.OrderByDescending(c => c.CreatedDate))
                         .ThenInclude(x=>x.User), 
+
            orderByExpression:x=>x.CreatedDate,order: SharedData.OrderBy.Descending);
 
       var homeVm = new HomeVM { Posts= posts };
@@ -248,6 +253,41 @@ namespace Circle.Web.Controllers
 				message = post.IsPrivate ? "Post is now Private 🔒" : "Post is now Public 🌍"
 			});
 		}
+
+		[HttpPost]
+		public async Task<IActionResult> AddPostReport(PostReportVM postReportVM, CancellationToken cancellationToken = default)
+		{
+
+            // 1- get the target post 
+            // 2- increase the post report counter by 1 
+            // 3- hide the post from this user 
+            // 4- add new report record
+
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			//var reportDb = await _unitOfWork.Report.GetAsync(
+			//	x => x.UserId == userId && x.PostId == postReportVM.PostId, cancellationToken: cancellationToken);
+
+            var post = await _unitOfWork.Post.GetAsync(x=>x.Id == postReportVM.PostId, cancellationToken: cancellationToken);
+
+			if (post is null)
+				return BadRequest();
+
+			post.NrOfReports += 1;
+
+            // /// / //// 
+
+			await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken: cancellationToken);
+			await _unitOfWork.CompleteAsync(cancellationToken);
+
+			return Ok(new
+			{
+				isPrivate = post.IsPrivate,
+				message = post.IsPrivate ? "Post is now Private 🔒" : "Post is now Public 🌍"
+			});
+		}
+
 
 		public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
   }

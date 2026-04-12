@@ -1,4 +1,6 @@
-﻿namespace Wegoo.Infrastructure.Repository;
+﻿using Wegoo.Application.Interfaces;
+
+namespace Wegoo.Infrastructure.Repository;
 
 public class UnitOfWork : IUnitOfWork
 {
@@ -8,6 +10,8 @@ public class UnitOfWork : IUnitOfWork
 	public ILikeRepository Like { get; set; }
 	public ICommentRepository Comment { get; set; }
 	public IFavouriteRepository Favourite { get; set; }
+	public IReportRepository Report { get; set; }
+
 
 	public UnitOfWork(AppDbContext context)
 	{
@@ -18,6 +22,7 @@ public class UnitOfWork : IUnitOfWork
 		Like = new LikeRepository(context);
 		Comment = new CommentRepository(context);
 		Favourite = new FavouriteRepository(context);
+		Report = new ReportRepository(context);
 
 	}
 

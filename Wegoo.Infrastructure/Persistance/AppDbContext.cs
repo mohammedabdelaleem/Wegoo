@@ -12,6 +12,7 @@ namespace Wegoo.Infrastructure.Persistance
 		public DbSet<Like> Likes { get; set; }
 		public DbSet<Comment> Comments { get; set; }
 		public DbSet<Favourite> Favourites { get; set; }
+		public DbSet<Report> Reports { get; set; }
 
 		protected override void OnModelCreating(ModelBuilder builder)
 		{

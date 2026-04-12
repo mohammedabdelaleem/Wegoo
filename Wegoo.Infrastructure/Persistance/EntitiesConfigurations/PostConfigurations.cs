@@ -46,6 +46,12 @@ public class PostConfigurations : IEntityTypeConfiguration<Post>
           .WithOne(x => x.Post)
           .HasForeignKey(x => x.PostId)
           .OnDelete(DeleteBehavior.Cascade);
+
+        builder.HasMany(x=>x.Reports)
+            .WithOne(x => x.Post)
+            .HasForeignKey(x => x.PostId)
+            .OnDelete(DeleteBehavior.NoAction);
+    
     }
 
 

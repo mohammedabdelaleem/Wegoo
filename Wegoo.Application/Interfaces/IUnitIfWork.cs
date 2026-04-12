@@ -11,6 +11,7 @@ public interface IUnitOfWork : IDisposable
     ICommentRepository Comment { get; set; }
 	IFavouriteRepository Favourite { get; set; }
 
+	IReportRepository Report { get; set; }
 
 
 	Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes
