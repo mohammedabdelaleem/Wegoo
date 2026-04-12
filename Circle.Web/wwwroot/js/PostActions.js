@@ -209,3 +209,45 @@ $("form").on("submit", function () {
         .prop("disabled", true)
         .text("Reporting...");
 });
+
+////////////////////////////////////////////////////////////////
+// hide post from this user
+$(document).on("submit", "#reportForm", function (e) {
+    e.preventDefault();
+
+    var form = $(this);
+    form.find("button[type='submit']").prop("disabled", true);
+
+    var postId = form.find("input[name='PostId']").val();
+    var formData = form.serialize();
+
+    $.ajax({
+        url: "/Home/AddPostReport",
+        type: "POST",
+        data: formData,
+        success: function (res) {
+
+            if (res.alreadyReported) {
+                alert(res.message);
+                return;
+            }
+
+            if (res.success) {
+
+                // Hide post smoothly
+                $("#post-" + postId).fadeOut(300, function () {
+                    $(this).remove();
+                });
+
+                // close modal
+                $("#ReportModal").modal("hide");
+            }
+        },
+        error: function () {
+            console.log("Error reporting post");
+
+            // 🔁 enable again if failed
+            form.find("button[type='submit']").prop("disabled", false);
+        }
+    });
+});

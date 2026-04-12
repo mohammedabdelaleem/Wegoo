@@ -32,7 +32,7 @@
 		foreach (var post in Model.Posts)
 		{
 
-			<article class="post-card">
+			<article class="post-card" id="post-@post.Id">
 
 				<!-- HEADER -->
 				<div class="post-header d-flex align-items-center justify-content-between">
@@ -199,7 +199,7 @@
 		<div class="modal-dialog modal-dialog-centered">
 			<div class="modal-content report-modal">
 
-				<form asp-controller="Home" asp-action="AddPostReport" method="post">
+				<form asp-controller="Home" asp-action="AddPostReport" method="post" id="reportForm">
 
 					<div class="modal-header border-0">
 						<h5 class="modal-title fw-bold">

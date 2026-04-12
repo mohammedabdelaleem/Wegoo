@@ -12,6 +12,8 @@ public interface IUnitOfWork : IDisposable
 	IFavouriteRepository Favourite { get; set; }
 
 	IReportRepository Report { get; set; }
+	IHiddenPostRepository HiddenPost { get; set; }
+
 
 
 	Task<int> CompleteAsync(CancellationToken cancellationToken = default); // save changes

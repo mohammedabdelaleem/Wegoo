@@ -11,6 +11,7 @@ public class UnitOfWork : IUnitOfWork
 	public ICommentRepository Comment { get; set; }
 	public IFavouriteRepository Favourite { get; set; }
 	public IReportRepository Report { get; set; }
+	public IHiddenPostRepository HiddenPost { get; set; }
 
 
 	public UnitOfWork(AppDbContext context)
@@ -23,6 +24,7 @@ public class UnitOfWork : IUnitOfWork
 		Comment = new CommentRepository(context);
 		Favourite = new FavouriteRepository(context);
 		Report = new ReportRepository(context);
+		HiddenPost = new HiddenPostRepository(context);
 
 	}
 

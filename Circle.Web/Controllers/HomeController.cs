@@ -8,226 +8,241 @@ using Wegoo.Web.ViewModels;
 namespace Circle.Web.Controllers
 {
 
-  [Authorize]
-    public class HomeController(
-    IUnitOfWork unitOfWork,
-    UserManager<ApplicationUser> userManager,
-    IFileService fileService) : BaseController(userManager)
-    {
-        private readonly IUnitOfWork _unitOfWork = unitOfWork;
-        private readonly UserManager<ApplicationUser> _userManager = userManager;
-        private readonly IFileService _fileService = fileService;
+	[Authorize]
+	public class HomeController(
+	  IUnitOfWork unitOfWork,
+	  UserManager<ApplicationUser> userManager,
+	  IFileService fileService) : BaseController(userManager)
+	{
+		private readonly IUnitOfWork _unitOfWork = unitOfWork;
+		private readonly UserManager<ApplicationUser> _userManager = userManager;
+		private readonly IFileService _fileService = fileService;
 
-        public async Task<IActionResult> Index()
-        {
+		public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
+		{
 
 			var userId = User.GetUserId()!;
 
 			// i think i need a view 
-			var posts = await _unitOfWork.Post.GetAllAsync( 
-             predicate:x=>!x.IsPrivate || /*x.IsPrivate && */ x.UserId == userId,
-           include:q=>q.Include(x=>x.User)
-                       .Include(x=>x.Likes)
-                       .Include(x=>x.Favourites)
-                       .Include(x=>x.Comments.OrderByDescending(c => c.CreatedDate))
-                        .ThenInclude(x=>x.User), 
 
-           orderByExpression:x=>x.CreatedDate,order: SharedData.OrderBy.Descending);
+			var hiddenPostsForTheSigninUser = (await _unitOfWork.HiddenPost.GetAllAsync(
+				x => x.UserId == userId,
+				cancellationToken: cancellationToken))
+				.Select(x => x.PostId).ToList();
 
-      var homeVm = new HomeVM { Posts= posts };
-            return View(homeVm);
-        }
+			var posts = await _unitOfWork.Post.GetAllAsync(
+			 predicate:
+				p => (!p.IsPrivate || p.UserId == userId)
+				 &&
+				 (!hiddenPostsForTheSigninUser.Contains(p.Id))
+				 &&
+				 (p.NrOfReports<5), // >= 5 hide for all users
 
+		   include: q => q.Include(x => x.User)
+					   .Include(x => x.Likes)
+					   .Include(x => x.Favourites)
+					   .Include(x => x.Comments.OrderByDescending(c => c.CreatedDate))
+						.ThenInclude(x => x.User),
 
-    [HttpPost]
-    public async Task<IActionResult> CreatePost(PostVM postVM, CancellationToken cancellationToken=default)
-    {
-      if(postVM.Content is null && postVM.Image is null)
-      {
+		   orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending
+		   ,
+		   cancellationToken: cancellationToken);
 
-        TempData["error"] = "At least provide Post Content 🤚";
-
-        var postss = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
-              orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending,cancellationToken:cancellationToken);
-        var homeVmm = new HomeVM { Posts= postss };
-
-        return RedirectToAction(nameof(Index),homeVmm);
-      }
-
-      var userId = User.GetUserId()!;
-      var user = await _userManager.FindByIdAsync(userId)!;
-
-      var post = new Post
-      {
-        Content = postVM.Content,
-        UserId = userId,
-      };
-      // CreatedDate , CreatedBy at save method
-
-      // ImgName
-      if (postVM.Image != null && postVM.Image.Length > 0)
-      {
-        if (postVM.Image.ContentType.Contains("image"))
-        {
-          post.ImgName = await _fileService.UploadImageAsync(postVM.Image, "Posts", cancellationToken: cancellationToken);
-
-        }
-      }
-      await _unitOfWork.Post.SaveAsync(post,user.FullName,cancellationToken);
-      await _unitOfWork.CompleteAsync(cancellationToken);
+			var homeVm = new HomeVM { Posts = posts };
+			return View(homeVm);
+		}
 
 
-      var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
-                 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
-      var homeVm = new HomeVM { Posts = posts };
+		[HttpPost]
+		public async Task<IActionResult> CreatePost(PostVM postVM, CancellationToken cancellationToken = default)
+		{
+			if (postVM.Content is null && postVM.Image is null)
+			{
 
-      return RedirectToAction(nameof(Index), homeVm);
-    }
+				TempData["error"] = "At least provide Post Content 🤚";
 
+				var postss = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+					  orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
+				var homeVmm = new HomeVM { Posts = postss };
 
+				return RedirectToAction(nameof(Index), homeVmm);
+			}
 
-    [HttpPost]
-    public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
-    {
-      var userId = User.GetUserId()!;
-      var user = await _userManager.FindByIdAsync(userId);
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId)!;
 
-      var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userId && l.PostId == postLikeVM.PostId, cancellationToken: cancellationToken);
+			var post = new Post
+			{
+				Content = postVM.Content,
+				UserId = userId,
+			};
+			// CreatedDate , CreatedBy at save method
 
-      if (like is not null)
-      {
-        _unitOfWork.Like.Remove(like);
-      }
-      else
-      {
+			// ImgName
+			if (postVM.Image != null && postVM.Image.Length > 0)
+			{
+				if (postVM.Image.ContentType.Contains("image"))
+				{
+					post.ImgName = await _fileService.UploadImageAsync(postVM.Image, "Posts", cancellationToken: cancellationToken);
 
-        var newLike = new Like
-        {
-          PostId = postLikeVM.PostId,
-          UserId = userId,
-
-        };
-
-        await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
-      }
-
-      await _unitOfWork.CompleteAsync(cancellationToken);
-
-      var post = await _unitOfWork.Post.GetAsync(x => x.Id == postLikeVM.PostId
-      ,
-       include: q => q.Include(x => x.Likes)
-      , cancellationToken: cancellationToken);
-      return PartialView("_LikeAction", post);
-    }
-
-
-
-    [HttpPost]
-    public async Task<IActionResult> AddComment(CommentVM commentVM, CancellationToken cancellationToken = default)
-    {
-      if (!ModelState.IsValid)
-        return BadRequest();
-
-      var userId = User.GetUserId()!;
-      var user = await _userManager.FindByIdAsync(userId);
-
-      var comment = new Comment
-      {
-        Content = commentVM.Content,
-        PostId = commentVM.PostId,
-        UserId = userId,
-        User = user,
-        CreatedDate = DateTime.UtcNow
-      };
-
-      await _unitOfWork.Comment.SaveAsync(comment, user.FullName, cancellationToken);
-      await _unitOfWork.CompleteAsync(cancellationToken);
-
-      return PartialView("_SingleComment", comment);
-    }
-
-
-
-
-    public async Task<IActionResult> GetPostComments(int postId, CancellationToken cancellationToken)
-    {
-      var comments = await _unitOfWork.Comment.GetAllAsync(
-           c => c.PostId == postId,
-          include: q => q.Include(x => x.User),
-          orderByExpression: x => x.CreatedDate,
-          order: SharedData.OrderBy.Ascending,
-          cancellationToken: cancellationToken
-      );
-
-      return PartialView("_CommentsList", comments);
-    }
-
-    [HttpGet]
-    public async Task<IActionResult> GetRecentComments(int postId)
-    {
-      var comments = await _unitOfWork.Comment
-          .GetAllAsync(c => c.PostId == postId, include: q => q.Include(x => x.User),
-                       orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending);
-
-      var last3 = comments.Take(3).OrderBy(c => c.CreatedDate); // ascending for display
-      return PartialView("_CommentsList", last3);
-    }
-
-
-
-    [HttpPost]
-    public async Task<IActionResult> RemovePostComment(int commentId, CancellationToken cancellationToken=default)
-    {
-
-      var commentDb = await _unitOfWork.Comment.GetAsync(x => x.Id == commentId, cancellationToken: cancellationToken);
-
-      if (commentDb is not null)
-      {
-        _unitOfWork.Comment.Remove(commentDb);
-        await _unitOfWork.CompleteAsync(cancellationToken);  
-
-        // todo
-        return RedirectToAction(nameof(GetRecentComments),new { postId =commentDb.PostId});
-      }
-      else
-      {
-        var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
-                 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
-        var homeVm = new HomeVM { Posts = posts };
-
-        return RedirectToAction(nameof(Index), homeVm);
-      }
-
-
-    }
-
-        [HttpPost]
-        public async Task<IActionResult> TogglePostFavourite(PostFavouriteVM postFavouriteVM,CancellationToken cancellationToken=default)
-        {
-            var userId = User.GetUserId()!;
-            var user = await _userManager.FindByIdAsync(userId);
-
-            var favouriteRecord = await _unitOfWork.Favourite.GetAsync(
-                x => x.UserId == userId && x.PostId == postFavouriteVM.PostId, cancellationToken: cancellationToken);
-
-            if (favouriteRecord is not null)
-            {
-                _unitOfWork.Favourite.Remove(favouriteRecord);
-            }
-            else{
-
-                var newFavouriteRecord = new Favourite
-                {
-                    UserId = userId,
-                    PostId = postFavouriteVM.PostId,
-
-                };
-
-               await _unitOfWork.Favourite.SaveAsync(newFavouriteRecord,user.FullName,cancellationToken: cancellationToken);
-            }
+				}
+			}
+			await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
 			await _unitOfWork.CompleteAsync(cancellationToken);
-            
-            return Ok(new { isFavourite = favouriteRecord == null });
+
+
+			var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+					   orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
+			var homeVm = new HomeVM { Posts = posts };
+
+			return RedirectToAction(nameof(Index), homeVm);
+		}
+
+
+
+		[HttpPost]
+		public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
+		{
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userId && l.PostId == postLikeVM.PostId, cancellationToken: cancellationToken);
+
+			if (like is not null)
+			{
+				_unitOfWork.Like.Remove(like);
+			}
+			else
+			{
+
+				var newLike = new Like
+				{
+					PostId = postLikeVM.PostId,
+					UserId = userId,
+
+				};
+
+				await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
+			}
+
+			await _unitOfWork.CompleteAsync(cancellationToken);
+
+			var post = await _unitOfWork.Post.GetAsync(x => x.Id == postLikeVM.PostId
+			,
+			 include: q => q.Include(x => x.Likes)
+			, cancellationToken: cancellationToken);
+			return PartialView("_LikeAction", post);
+		}
+
+
+
+		[HttpPost]
+		public async Task<IActionResult> AddComment(CommentVM commentVM, CancellationToken cancellationToken = default)
+		{
+			if (!ModelState.IsValid)
+				return BadRequest();
+
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			var comment = new Comment
+			{
+				Content = commentVM.Content,
+				PostId = commentVM.PostId,
+				UserId = userId,
+				User = user,
+				CreatedDate = DateTime.UtcNow
+			};
+
+			await _unitOfWork.Comment.SaveAsync(comment, user.FullName, cancellationToken);
+			await _unitOfWork.CompleteAsync(cancellationToken);
+
+			return PartialView("_SingleComment", comment);
+		}
+
+
+
+
+		public async Task<IActionResult> GetPostComments(int postId, CancellationToken cancellationToken)
+		{
+			var comments = await _unitOfWork.Comment.GetAllAsync(
+				 c => c.PostId == postId,
+				include: q => q.Include(x => x.User),
+				orderByExpression: x => x.CreatedDate,
+				order: SharedData.OrderBy.Ascending,
+				cancellationToken: cancellationToken
+			);
+
+			return PartialView("_CommentsList", comments);
+		}
+
+		[HttpGet]
+		public async Task<IActionResult> GetRecentComments(int postId)
+		{
+			var comments = await _unitOfWork.Comment
+				.GetAllAsync(c => c.PostId == postId, include: q => q.Include(x => x.User),
+							 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending);
+
+			var last3 = comments.Take(3).OrderBy(c => c.CreatedDate); // ascending for display
+			return PartialView("_CommentsList", last3);
+		}
+
+
+
+		[HttpPost]
+		public async Task<IActionResult> RemovePostComment(int commentId, CancellationToken cancellationToken = default)
+		{
+
+			var commentDb = await _unitOfWork.Comment.GetAsync(x => x.Id == commentId, cancellationToken: cancellationToken);
+
+			if (commentDb is not null)
+			{
+				_unitOfWork.Comment.Remove(commentDb);
+				await _unitOfWork.CompleteAsync(cancellationToken);
+
+				// todo
+				return RedirectToAction(nameof(GetRecentComments), new { postId = commentDb.PostId });
+			}
+			else
+			{
+				var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+						 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
+				var homeVm = new HomeVM { Posts = posts };
+
+				return RedirectToAction(nameof(Index), homeVm);
+			}
+
+
+		}
+
+		[HttpPost]
+		public async Task<IActionResult> TogglePostFavourite(PostFavouriteVM postFavouriteVM, CancellationToken cancellationToken = default)
+		{
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			var favouriteRecord = await _unitOfWork.Favourite.GetAsync(
+				x => x.UserId == userId && x.PostId == postFavouriteVM.PostId, cancellationToken: cancellationToken);
+
+			if (favouriteRecord is not null)
+			{
+				_unitOfWork.Favourite.Remove(favouriteRecord);
+			}
+			else
+			{
+
+				var newFavouriteRecord = new Favourite
+				{
+					UserId = userId,
+					PostId = postFavouriteVM.PostId,
+
+				};
+
+				await _unitOfWork.Favourite.SaveAsync(newFavouriteRecord, user.FullName, cancellationToken: cancellationToken);
+			}
+			await _unitOfWork.CompleteAsync(cancellationToken);
+
+			return Ok(new { isFavourite = favouriteRecord == null });
 		}
 
 		[HttpPost]
@@ -258,37 +273,65 @@ namespace Circle.Web.Controllers
 		public async Task<IActionResult> AddPostReport(PostReportVM postReportVM, CancellationToken cancellationToken = default)
 		{
 
-            // 1- get the target post 
-            // 2- increase the post report counter by 1 
-            // 3- hide the post from this user 
-            // 4- add new report record
-
 			var userId = User.GetUserId()!;
 			var user = await _userManager.FindByIdAsync(userId);
 
-			//var reportDb = await _unitOfWork.Report.GetAsync(
-			//	x => x.UserId == userId && x.PostId == postReportVM.PostId, cancellationToken: cancellationToken);
-
-            var post = await _unitOfWork.Post.GetAsync(x=>x.Id == postReportVM.PostId, cancellationToken: cancellationToken);
+			var post = await _unitOfWork.Post.GetAsync(x => x.Id == postReportVM.PostId, cancellationToken: cancellationToken);
 
 			if (post is null)
 				return BadRequest();
 
+			// Prevent duplicate report
+			var existingReport = await _unitOfWork.Report.GetAsync(
+				x => x.UserId == userId && x.PostId == postReportVM.PostId,
+				cancellationToken: cancellationToken);
+
+			if (existingReport is not null)
+			{
+				return Ok(new
+				{
+					alreadyReported = true,
+					message = "You already reported this post"
+				});
+			}
+
+
+			// Add report record
+			var report = new Report
+			{
+				UserId = userId,
+				PostId = postReportVM.PostId,
+				Reason = postReportVM.Reason
+			};
+
+			await _unitOfWork.Report.SaveAsync(report, user.FullName, cancellationToken);
+
+
+			// Increase counter
 			post.NrOfReports += 1;
+			await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
 
-            // /// / //// 
 
-			await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken: cancellationToken);
+			// Hide post for this user
+			var hiddenPost = new HiddenPost
+			{
+				UserId = userId,
+				PostId = postReportVM.PostId
+			};
+
+			await _unitOfWork.HiddenPost.SaveAsync(hiddenPost, user.FullName, cancellationToken);
+
 			await _unitOfWork.CompleteAsync(cancellationToken);
 
 			return Ok(new
 			{
-				isPrivate = post.IsPrivate,
-				message = post.IsPrivate ? "Post is now Private 🔒" : "Post is now Public 🌍"
+				success = true,
+				message = "Post reported successfully 🚫"
 			});
+
 		}
 
 
 		public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
-  }
+	}
 }

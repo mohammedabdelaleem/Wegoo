@@ -13,6 +13,7 @@ namespace Wegoo.Infrastructure.Persistance
 		public DbSet<Comment> Comments { get; set; }
 		public DbSet<Favourite> Favourites { get; set; }
 		public DbSet<Report> Reports { get; set; }
+		public DbSet<HiddenPost> HiddenPosts { get; set; }
 
 		protected override void OnModelCreating(ModelBuilder builder)
 		{

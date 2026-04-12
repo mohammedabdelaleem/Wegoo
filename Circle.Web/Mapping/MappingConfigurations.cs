@@ -16,6 +16,7 @@ public class MappingConfigurations : IRegister
 			.Ignore(nameof(Post.User))
 			.Ignore(nameof(Post.Comments))
 			.Ignore(nameof(Post.Likes))
-			.Ignore(nameof(Post.Favourites));		
+			.Ignore(nameof(Post.Favourites))
+			.Ignore(nameof(Post.Reports));		
 	}
 }
