@@ -228,7 +228,7 @@ $(document).on("submit", "#reportForm", function (e) {
         success: function (res) {
 
             if (res.alreadyReported) {
-                alert(res.message);
+                //alert(res.message);
                 return;
             }
 

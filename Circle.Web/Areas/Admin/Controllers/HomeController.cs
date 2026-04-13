@@ -1,5 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using System.Threading.Tasks;
 using Wegoo.Application.Interfaces;
+using Wegoo.Utilities.Extensions;
+using Wegoo.Web.ViewModels.Admin;
 
 
 
@@ -16,10 +19,17 @@ public class HomeController(
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 
 
-	public IActionResult Index()
+	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
 	{
-		return View();
+		var homeVM = new HomeAdminVM();
+		homeVM.UsersCount = await _userManager.Users.CountAsync(cancellationToken);
+		homeVM.PostsCount = await _unitOfWork.Post.CountAsync(cancellationToken: cancellationToken);
+		homeVM.ReportsCount = await _unitOfWork.Report.CountAsync(distinctByExpression:x=> new {x.UserId, x.PostId} ,cancellationToken: cancellationToken);
+		return View(homeVM);
 	}
+
+
+	//public async Task<IActionResult> FillHomeVM()
 
 	public IActionResult Error()
 	{

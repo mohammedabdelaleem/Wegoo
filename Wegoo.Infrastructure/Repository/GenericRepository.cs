@@ -1,4 +1,6 @@
-﻿namespace Wegoo.Infrastructure.Repository;
+﻿using System.Linq;
+
+namespace Wegoo.Infrastructure.Repository;
 
 public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity // we need id at save
 {
@@ -185,4 +187,19 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 	}
 
 
+
+	public async Task<int> CountAsync(
+		Expression<Func<T, object>>? distinctByExpression = null,
+		CancellationToken cancellationToken = default)
+	{
+		if (distinctByExpression is not null)
+		{
+			return await dbSet
+				.Select(distinctByExpression)
+				.Distinct()
+				.CountAsync(cancellationToken);
+		}
+
+		return await dbSet.CountAsync(cancellationToken);
+	}
 }

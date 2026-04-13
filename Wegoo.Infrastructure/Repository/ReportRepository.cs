@@ -8,4 +8,5 @@ public class ReportRepository : GenericRepository<Report>, IReportRepository
 		this._context = context;
 	}
 
+	
 }
