@@ -1,7 +1,7 @@
 ﻿@model Comment
 
 
-<div class="single-comment d-flex position-relative  gap-1 mt-2">
+<div id="comment-@Model.Id" class="single-comment d-flex position-relative  gap-1 mt-2 ">
     <a  href="#" class="a-img-comment">
         <img class="img-comment" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
     </a>
@@ -12,23 +12,27 @@
             <div class="fw-bold comment-user  " >
                 <a href="#">@Model.User.FullName</a>
             </div>
-            <div class="comment-text">@Model.Content</div>
+            <div class="comment-text " style="padding-top:3px">@Model.Content</div>
         </div>
     </div>
 
 
-    <div class="comment-righ d-flex flex-column">
+    <div class="comment-righ d-flex gap-1">
         <small class="text-muted post-time mb-2"  data-time="@Model.CreatedDate.ToString("o")"></small>
         @*  "o" = ISO 8601 format
                             2026-03-28T18:30:00.0000000Z *@
 
 
-        <form asp-controller="Home" asp-action="RemovePostComment" method="post" class="frm-remove-comment">
-            <input type="hidden" name="commentId" value="@Model.Id" />
-            <button type="submit" title="remove a comment" class="text-danger remove-comment">
+
+        <a 
+            role="button"
+            title="remove a comment"
+           data-postid="@Model.PostId"
+            data-commentid="@Model.Id"
+            class="text-danger remove-comment delete-comment-btn" >
                 <i class="fa-solid fa-trash-can text-center"></i>
-            </button>
-        </form>
+            </a>
+     
     </div>
 </div>
 

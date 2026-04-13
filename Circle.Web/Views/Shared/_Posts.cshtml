@@ -125,7 +125,9 @@
 
 						<div class="action comment">
 							<i class="fa-regular fa-comment-dots"></i>
-							<span>@(post.Comments?.Count ?? 0)</span>
+							<span id="comments-count-@post.Id">
+								@(post.Comments?.Count ?? 0)
+							</span>
 						</div>
 
 					</div>
@@ -147,39 +149,7 @@
 
 
 				<div class="comments-container mt-2" id="comments-container-@post.Id">
-
-					<div class="comments-header">
-						<div class="comments-count text-muted mb-1" data-count="@post.Comments?.Count ?? 0">
-							@(post.Comments?.Count ?? 0) comments
-						</div>
-						@if ((post.Comments?.Count ?? 0) > 3)
-						{
-							<div class="view-toggle text-muted mb-1" data-postid="@post.Id" style="cursor:pointer;">
-								View all comments
-							</div>
-						}
-					</div>
-
-					<div class="comments-list">
-						@if (post.Comments != null && post.Comments.Any())
-						{
-							var recentComments = post.Comments
-							.OrderByDescending(c => c.CreatedDate)
-							.Take(3)
-							.OrderBy(c => c.CreatedDate);
-
-							foreach (var comment in recentComments)
-							{
-								<partial name="_SingleComment" model="comment" />
-							}
-						}
-					</div>
-
-					@if (post.Comments == null || !post.Comments.Any())
-					{
-						<small class="text-muted no-comments">No comments yet</small>
-					}
-
+					<partial name="_CommentsPostContainer" model="@post" />
 				</div>
 
 
@@ -199,7 +169,7 @@
 		<div class="modal-dialog modal-dialog-centered">
 			<div class="modal-content report-modal">
 
-				<form asp-controller="Home" asp-action="AddPostReport" method="post" id="reportForm">
+				<form asp-controller="Home" asp-action="AddPostReport" method="post" id="reportForm" class="reportForm">
 
 					<div class="modal-header border-0">
 						<h5 class="modal-title fw-bold">

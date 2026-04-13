@@ -197,11 +197,22 @@ namespace Circle.Web.Controllers
 
 			if (commentDb is not null)
 			{
+				// get post before removing the comment 
+				var postWithComments = await _unitOfWork.Post.GetAsync(
+							x => x.Id == commentDb.PostId,
+							include: q => q
+								.Include(x => x.Comments)
+								.ThenInclude(c => c.User),
+							cancellationToken: cancellationToken);
+
+				if (postWithComments == null)
+					return BadRequest();
+
+
 				_unitOfWork.Comment.Remove(commentDb);
 				await _unitOfWork.CompleteAsync(cancellationToken);
 
-				// todo
-				return RedirectToAction(nameof(GetRecentComments), new { postId = commentDb.PostId });
+				return PartialView("_CommentsPostContainer", postWithComments);
 			}
 			else
 			{
@@ -214,6 +225,14 @@ namespace Circle.Web.Controllers
 
 
 		}
+
+
+		public async Task<ActionResult<int>> GetPostCommentCountAsync(int postId, CancellationToken cancellationToken = default)=>
+			 await _unitOfWork.Comment.CountAsync(x => x.PostId == postId, cancellationToken: cancellationToken);
+
+
+
+
 
 		[HttpPost]
 		public async Task<IActionResult> TogglePostFavourite(PostFavouriteVM postFavouriteVM, CancellationToken cancellationToken = default)

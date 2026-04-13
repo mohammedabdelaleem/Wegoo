@@ -30,7 +30,6 @@ $(document).on("submit", ".like-form", function (eo) {
 
 ///////////////////////////////////////comment///////////////////////////////////////////////////////
 
-
 // submit comment
 $(document).on("submit", ".comment-form", function (eo) {
   eo.preventDefault();
@@ -63,9 +62,12 @@ $(document).on("submit", ".comment-form", function (eo) {
     // update count
     let countDiv = container.find(".comments-count");
     let currentCount = parseInt(countDiv.attr("data-count") || "0");
-    let newCount = currentCount + 1;
+      let newCount = currentCount + 1;
     countDiv.attr("data-count", newCount);
     countDiv.text(newCount + " comments");
+
+      // update the total count beside the icon
+      $("#comments-count-" + postId).text(newCount);
 
     // scroll to bottom
     commentsList.scrollTop(commentsList[0].scrollHeight);
@@ -99,6 +101,41 @@ $(document).on("click", ".view-toggle", function () {
     });
   }
 });
+
+
+/// delete comment 
+$(document).on("click", ".delete-comment-btn", function (e) { /// after deleting the comment the time ago for all comments for the post is disapear and show after x miliseconds
+    e.preventDefault();
+
+    var btn = $(this);
+    var commentId = btn.data("commentid");
+    var postId = btn.data("postid");
+
+    $.ajax({
+        url: "/Home/RemovePostComment",
+        type: "POST",
+        data: { commentId: commentId },
+
+        success: function (data) {
+
+            //  Replace comments section
+            $("#comments-container-" + postId).html(data);
+
+            var newCommentsCount = $("#comments-container-" + postId).find(".comments-count").data("count")
+           
+            $("#comments-count-" + postId).text(newCommentsCount);
+
+        },
+        error: function () {
+            console.log("Error deleting comment");
+        }
+    });
+
+ 
+
+});
+
+
 
 
 ///////////////////////////////////////////////////////////////
@@ -204,7 +241,7 @@ $('#ReportModal').on('shown.bs.modal', function () {
 });
 
 // Disable button while submitting
-$("form").on("submit", function () {
+$("#reportForm").on("submit", function () {
     $(this).find("button[type='submit']")
         .prop("disabled", true)
         .text("Reporting...");
