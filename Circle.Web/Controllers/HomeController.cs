@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Hosting;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Utilities.Extensions;
@@ -34,9 +35,11 @@ namespace Circle.Web.Controllers
 			 predicate:
 				p => (!p.IsPrivate || p.UserId == userId)
 				 &&
+				 (!p.IsDeleted)
+				 &&
 				 (!hiddenPostsForTheSigninUser.Contains(p.Id))
 				 &&
-				 (p.NrOfReports<5), // >= 5 hide for all users
+				 (p.NrOfReports < 5), // >= 5 hide for all users
 
 		   include: q => q.Include(x => x.User)
 					   .Include(x => x.Likes)
@@ -160,9 +163,6 @@ namespace Circle.Web.Controllers
 			return PartialView("_SingleComment", comment);
 		}
 
-
-
-
 		public async Task<IActionResult> GetPostComments(int postId, CancellationToken cancellationToken)
 		{
 			var comments = await _unitOfWork.Comment.GetAllAsync(
@@ -187,6 +187,58 @@ namespace Circle.Web.Controllers
 			return PartialView("_CommentsList", last3);
 		}
 
+
+		[HttpPost]
+		public async Task<IActionResult> RemoveHidePost(int id, CancellationToken cancellationToken = default) // id not post id because of the deleteItem js ajax call
+		{
+			// if the post owner remove 
+			// else only hide
+
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			var post = await _unitOfWork.Post.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+			if (post == null)
+				return BadRequest();
+
+			if (post.UserId == userId) // owner : remove
+			{
+				post.IsDeleted = true;
+				await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
+				await _unitOfWork.CompleteAsync(cancellationToken);
+				return Ok(new
+				{
+					success = true,
+					action = "deleted",
+					message = "Post deleted"
+				});
+			}
+			else // non-owner : hide 
+			{
+				var exists = await _unitOfWork.HiddenPost.GetAsync(x => x.UserId == userId && x.PostId == id, cancellationToken: cancellationToken);
+				if (exists == null)
+				{
+					exists = new HiddenPost
+					{
+						PostId = id,
+						UserId = userId,
+					};
+
+					await _unitOfWork.HiddenPost.SaveAsync(exists, user.FullName, cancellationToken);
+					await _unitOfWork.CompleteAsync(cancellationToken);
+
+				}
+
+
+				return Ok(new
+				{
+					success = true,
+					action = "hidden",
+					message = "Post hidden"
+				});
+			}
+		}
 
 
 		[HttpPost]
@@ -227,11 +279,8 @@ namespace Circle.Web.Controllers
 		}
 
 
-		public async Task<ActionResult<int>> GetPostCommentCountAsync(int postId, CancellationToken cancellationToken = default)=>
+		public async Task<ActionResult<int>> GetPostCommentCountAsync(int postId, CancellationToken cancellationToken = default) =>
 			 await _unitOfWork.Comment.CountAsync(x => x.PostId == postId, cancellationToken: cancellationToken);
-
-
-
 
 
 		[HttpPost]
