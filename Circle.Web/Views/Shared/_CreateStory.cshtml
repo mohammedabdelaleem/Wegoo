@@ -1,5 +1,4 @@
 ﻿
-
 <div class="modal fade " id="createStoryModal" tabindex="-1">
 	<div class="modal-dialog modal-dialog-centered">
 		<div class="modal-content p-2">
@@ -10,38 +9,33 @@
 			</div>
 
 
-			<form>
-			<div class="modal-body text-center">
+			<form id="story-form" enctype="multipart/form-data">
+				<div class="modal-body text-center">
 
 					<!-- Upload Area -->
-					<label for="storyUpload" class="upload-box border border-2 bor">
+					<label for="storyUpload" class="upload-box border border-2 bor mb-1">
 						<i class="fa-solid fa-cloud-arrow-up fs-2 mb-2"></i>
 						<strong class="mb-0">Click to upload</strong>
-						<small class="text-muted">Image or Video</small>
+						<small class="text-muted">Image only</small>
 					</label>
 
-					<input type="file" id="storyUpload" hidden />
+					<div style="text-align:left;padding-left:5px">
+						<p class="text-muted ">Story Will Be Available Up To 24 hours</p>
+					</div>
+
+					<input type="file" name="Image" id="storyUpload" hidden />
 
 					<!-- Preview -->
 					<img id="preview" class="img-fluid mt-3 d-none rounded" />
 
-						
-			
-			</div>
+				</div>
 
-			<!-- Footer -->
-			<div class="modal-footer border-0">
-				<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+				<!-- Footer -->
+				<div class="modal-footer border-0 ">
+					<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
 					<button class="btn btn-primary">Share Story</button>
-			</div>
+				</div>
 			</form>
 		</div>
 	</div>
 </div>
-
-@* @section only inside full view *@
-
-@* @{ *@
-@* 	Layout = "_Layout"; *@
-@* } *@
-@* @section ...{} *@

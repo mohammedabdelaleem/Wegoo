@@ -19,4 +19,8 @@
     <ProjectReference Include="..\Wegoo.Utilities\Wegoo.Utilities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="wwwroot\Uploads\Stories\" />
+  </ItemGroup>
+
 </Project>

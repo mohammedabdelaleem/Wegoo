@@ -36,11 +36,19 @@
     transition: 0.3s ease;
 }
 
-  .story img {
+    .story::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 3px solid #ff8501;
+        border-radius: 50%;
+    }
+
+.story img {
     width: 100%;
     height: 100%;
-    object-fit: cover; 
-  }
+    object-fit: cover;
+}
 
 /* Overlay */
 .overlay {

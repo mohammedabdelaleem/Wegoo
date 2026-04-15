@@ -201,5 +201,11 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 		}
 
 		return await dbSet.CountAsync(cancellationToken);
+
+
+	}
+	public IQueryable<T> GetQueryable()
+	{
+		return dbSet.AsQueryable();
 	}
 }

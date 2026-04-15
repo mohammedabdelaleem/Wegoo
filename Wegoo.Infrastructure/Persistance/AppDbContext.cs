@@ -9,6 +9,8 @@ namespace Wegoo.Infrastructure.Persistance
 		}
 
 		public DbSet<Post> Posts { get; set; }
+		public DbSet<Story> Stories { get; set; }
+
 		public DbSet<Like> Likes { get; set; }
 		public DbSet<Comment> Comments { get; set; }
 		public DbSet<Favourite> Favourites { get; set; }

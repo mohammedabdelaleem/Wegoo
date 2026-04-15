@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Hosting;
+using System.Threading;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Utilities.Extensions;
@@ -19,17 +20,16 @@ namespace Circle.Web.Controllers
 		private readonly UserManager<ApplicationUser> _userManager = userManager;
 		private readonly IFileService _fileService = fileService;
 
-		public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
-		{
 
+
+		private async Task<HomeVM> FillHomeVM(CancellationToken cancellationToken=default)
+		{
 			var userId = User.GetUserId()!;
 
-			// i think i need a view 
-
 			var hiddenPostsForTheSigninUser = (await _unitOfWork.HiddenPost.GetAllAsync(
-				x => x.UserId == userId,
-				cancellationToken: cancellationToken))
-				.Select(x => x.PostId).ToList();
+			x => x.UserId == userId,
+			cancellationToken: cancellationToken))
+			.Select(x => x.PostId).ToList();
 
 			var posts = await _unitOfWork.Post.GetAllAsync(
 			 predicate:
@@ -48,10 +48,28 @@ namespace Circle.Web.Controllers
 						.ThenInclude(x => x.User),
 
 		   orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending
-		   ,
+			,
 		   cancellationToken: cancellationToken);
 
-			var homeVm = new HomeVM { Posts = posts };
+			var activeStories = _unitOfWork.Story.GetQueryable()
+			.Where(x => x.CreatedDate >= DateTime.UtcNow.AddHours(-24))
+			.Include(x => x.User)
+			.AsEnumerable() // only here switch to memory
+			.GroupBy(x => x.UserId)
+			.Select( g => new UserStoriesVM
+			{
+				UserId = g.Key,
+				User =g.First().User,
+				Stories = g.OrderBy(x => x.CreatedDate).ToList()
+			})
+			.ToList();
+
+			return new HomeVM { Posts = posts, Stories = activeStories };
+		}
+
+		public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
+		{
+			var homeVm = await FillHomeVM(cancellationToken);
 			return View(homeVm);
 		}
 
@@ -101,6 +119,43 @@ namespace Circle.Web.Controllers
 			return RedirectToAction(nameof(Index), homeVm);
 		}
 
+		[HttpPost]
+		public async Task<IActionResult> CreateStory(StoryVM storyVM, CancellationToken cancellationToken = default)
+		{
+			var userId = User.GetUserId()!;
+			var user = await _userManager.FindByIdAsync(userId);
+
+			if (storyVM.Image == null || storyVM.Image.Length == 0)
+				return BadRequest("Invalid image");
+
+			if (!storyVM.Image.ContentType.Contains("image"))
+				return BadRequest("Only images allowed");
+
+			var imageName = await _fileService.UploadImageAsync(
+				storyVM.Image, "Stories", cancellationToken: cancellationToken);
+
+			var story = new Story
+			{
+				UserId = userId,
+				ImgName = imageName,
+				CreatedDate = DateTime.UtcNow
+			};
+
+			await _unitOfWork.Story.SaveAsync(story, user.FullName, cancellationToken);
+			await _unitOfWork.CompleteAsync(cancellationToken);
+
+			//  Return single story UI
+			var vm = new StoryItemVM
+			{
+				UserId = userId,
+				UserName = user.FullName,
+				UserImage = user.ImageName,
+				StoryImage = imageName,
+				CreatedDate = story.CreatedDate
+			};
+
+			return PartialView("_SingleStory", vm);
+		}
 
 
 		[HttpPost]

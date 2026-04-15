@@ -43,15 +43,19 @@ prev.addEventListener("click", () => {
 
 
 //uploading
-const input = document.getElementById("storyUpload");
-const preview = document.getElementById("preview");
-
-input.addEventListener("change", () => {
-    const file = input.files[0];
+$("#storyUpload").on("change", function () {
+    const file = this.files[0];
 
     if (file) {
-        preview.src = URL.createObjectURL(file);
-        preview.classList.remove("d-none");
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            $("#preview")
+                .attr("src", e.target.result)
+                .removeClass("d-none");
+        };
+
+        reader.readAsDataURL(file);
     }
 });
 
@@ -72,4 +76,50 @@ input.addEventListener("change", () => {
  
 */
 
+
+$("#story-form").on("submit", function (e) {
+    e.preventDefault();
+
+    console.log("Story From")
+
+    const formData = new FormData(this);
+    const btn = $(this).find("button[type='submit']");
+    btn.prop("disabled", true);
+
+    $.ajax({
+        url: "/Home/CreateStory",
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+
+        success: function (html) {
+
+            const userId = $(html).data("userid");
+
+            // 🔥 Check if user already has story
+            let existing = $(`.story[data-userid='${userId}']`);
+
+            if (existing.length > 0) {
+                // 🔁 Replace (update latest story UI)
+                existing.replaceWith(html);
+            } else {
+                // ➕ Add new
+                $("#stories-container").prepend(html);
+            }
+
+            // reset form
+            $("#storyUpload").val('');
+            $("#preview").addClass("d-none");
+            btn.prop("disabled", false);
+
+            $("#createStoryModal").modal('hide');
+        },
+
+        error: function () {
+            btn.prop("disabled", false);
+            console.log("Error uploading story");
+        }
+    });
+});
 

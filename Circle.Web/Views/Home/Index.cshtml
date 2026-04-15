@@ -1,8 +1,12 @@
 ﻿@using Wegoo.Web.ViewModels
+
 @model HomeVM
 
 @{
     ViewData["Title"] = "Home Page";
+
+    var signInUser = Context.Items["CurrentUser"] as ApplicationUser;
+
 }
 
 <div class="row">
@@ -14,9 +18,45 @@
 
 
     <div class="col-md-6" >
-        <partial name="_Stories" />
+        <div class="stories-container">
+
+            <!-- Button Left -->
+            <button class="nav-btn prev"><i class="fas fa-angle-double-left angle"></i></button>
+
+            <!-- Visible Area -->
+            <div class="stories-viewport">
+
+                <div class="stories-track" id="stories-container">
+
+                    <!-- Add Story -->
+                    <div class="story add-story "
+                         data-bs-toggle="modal" data-bs-target="#createStoryModal"
+                         style="cursor:pointer;">
+                        <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" />
+                        <div class="add-btn"><i class="fa-solid fa-plus"></i></div>
+                        <span>Add Story</span>
+                    </div>
+
+                    <partial name="_Stories" model="@Model.Stories"/>
+
+
+                </div>
+
+            </div>
+
+            <!-- Button Right -->
+            <button class="nav-btn next"><i class="fas fa-angle-double-right angle"></i></button>
+
+        </div>
+
+
+
+
 
         <partial name="_CreatePost" model="new PostVM()"/>
+
+        <partial name="_CreateStory" />
+
 
         <partial name="_Posts" model="@Model"/>
 

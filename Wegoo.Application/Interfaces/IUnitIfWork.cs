@@ -13,6 +13,8 @@ public interface IUnitOfWork : IDisposable
 
 	IReportRepository Report { get; set; }
 	IHiddenPostRepository HiddenPost { get; set; }
+	IStoryRepository Story { get; set; }
+
 
 
 

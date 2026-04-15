@@ -29,5 +29,6 @@ public class ApplicationUser : IdentityUser
 	public List<Favourite> Favourites { get; set; } = [];
 	public List<Report> Reports { get; set; } = [];
 
+	public List<Story> Stories { get; set; } = [];
 
 }
