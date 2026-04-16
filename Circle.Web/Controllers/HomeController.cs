@@ -231,8 +231,10 @@ namespace Circle.Web.Controllers
 			return PartialView("_CommentsList", comments);
 		}
 
+
+
 		[HttpGet]
-		public async Task<IActionResult> GetRecentComments(int postId)
+		public async Task<IActionResult> GetRecentComments(int postId) // handling using js 'caching not server side again'
 		{
 			var comments = await _unitOfWork.Comment
 				.GetAllAsync(c => c.PostId == postId, include: q => q.Include(x => x.User),

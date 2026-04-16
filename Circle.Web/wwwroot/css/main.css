@@ -36,13 +36,13 @@
     transition: 0.3s ease;
 }
 
-    .story::after {
+    /*.story::after {
         content: '';
         position: absolute;
-        inset: 0;
-        border: 3px solid #ff8501;
-        border-radius: 50%;
-    }
+        inset: 0;*/
+/*        border: 3px solid #ff8501;*/
+        /*border-radius: 50%;
+    }*/
 
 .story img {
     width: 100%;

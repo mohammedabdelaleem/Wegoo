@@ -54,7 +54,30 @@ $(document).on("submit", ".comment-form", function (eo) {
 
     // limit to 3 comments visible
     let comments = commentsList.find(".single-comment");
-    if (comments.length > 3) comments.first().remove();
+
+    if (comments.length > 3) {
+
+      let header = container.find(".comments-header");
+      let viewToggle = header.find(".view-toggle");
+
+      if (viewToggle.length === 0) {
+        header.append(`
+            <div class="view-toggle text-muted mb-1"
+                 data-postid="${postId}"
+                 style="cursor:pointer;">
+                View all comments
+            </div>
+        `);
+      } else {
+        viewToggle.show();
+      }
+    }
+
+    //  THEN limit visible comments
+    if (comments.length > 3) {
+      comments.first().remove();
+    }
+  
 
     // clear textarea
     form.find("textarea").val("").css("height", "40px");
@@ -78,32 +101,35 @@ $(document).on("submit", ".comment-form", function (eo) {
 });
 
 
+// don't call the server again [GetPostComments, GetRecentComments]
+
 $(document).on("click", ".view-toggle", function () {
   let btn = $(this);
   let postId = btn.data("postid");
   let container = $("#comments-container-" + postId);
   let commentsList = container.find(".comments-list");
+
   let showingAll = btn.data("showing-all") || false;
 
+  let comments = commentsList.find(".single-comment");
+
   if (!showingAll) {
-    // Show all comments
-    $.get("/Home/GetPostComments", { postId: postId }, function (result) {
-      commentsList.html(result);
-      btn.text("Hide comments");
-      btn.data("showing-all", true);
-    });
+    // ✅ Show all
+    comments.show();
+    btn.text("Hide comments");
+    btn.data("showing-all", true);
   } else {
-    // Show last 3 comments
-    $.get("/Home/GetRecentComments", { postId: postId }, function (result) {
-      commentsList.html(result);
-      btn.text("View all comments");
-      btn.data("showing-all", false);
-    });
+    // ✅ Show only last 3
+    comments.hide();
+    comments.slice(-3).show();
+
+    btn.text("View all comments");
+    btn.data("showing-all", false);
   }
 });
 
 
-/// delete comment 
+/////////////////////////// delete comment 
 $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting the comment the time ago for all comments for the post is disapear and show after x miliseconds
     e.preventDefault();
 

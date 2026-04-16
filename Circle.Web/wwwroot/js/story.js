@@ -1,16 +1,24 @@
-﻿const track = document.querySelector(".stories-track");
+﻿// ==========================
+// 🎯 STORIES SLIDER
+// ==========================
+
+const track = document.querySelector(".stories-track");
 const next = document.querySelector(".next");
 const prev = document.querySelector(".prev");
-
-const story = document.querySelector(".story");
 
 let position = 0;
 
 function getStoryWidth() {
-    return story.offsetWidth + 12; // gap ////offsetWidth/////
+  const firstStory = document.querySelector(".story");
+  if (!firstStory) return 0;
+
+  return firstStory.offsetWidth + 12; // gap
 }
 
-next.addEventListener("click", () => {
+// Attach events safely
+if (track && next && prev) {
+
+  next.addEventListener("click", () => {
     const move = getStoryWidth() * 3;
 
     const maxScroll = track.scrollWidth - track.parentElement.offsetWidth;
@@ -20,15 +28,9 @@ next.addEventListener("click", () => {
     if (position > maxScroll) position = maxScroll;
 
     track.style.transform = `translateX(-${position}px)`;
+  });
 
-
-    //console.log(position)
-    //console.log(move)
-    //console.log(maxScroll)
-
-});
-
-prev.addEventListener("click", () => {
+  prev.addEventListener("click", () => {
     const move = getStoryWidth() * 3;
 
     position -= move;
@@ -36,27 +38,100 @@ prev.addEventListener("click", () => {
     if (position < 0) position = 0;
 
     track.style.transform = `translateX(-${position}px)`;
+  });
+}
 
-    console.log(position)
-    console.log(move)
+
+
+// ==========================
+// 📸 IMAGE PREVIEW
+// ==========================
+
+$("#storyUpload").on("change", function () {
+
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image")) {
+    alert("Only images are allowed");
+    $(this).val('');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (e) {
+    $("#preview")
+      .attr("src", e.target.result)
+      .removeClass("d-none");
+  };
+
+  reader.readAsDataURL(file);
 });
 
 
-//uploading
-$("#storyUpload").on("change", function () {
-    const file = this.files[0];
 
-    if (file) {
-        const reader = new FileReader();
+// ==========================
+// 🚀 CREATE STORY (AJAX)
+// ==========================
 
-        reader.onload = function (e) {
-            $("#preview")
-                .attr("src", e.target.result)
-                .removeClass("d-none");
-        };
+$("#story-form").on("submit", function (e) {
 
-        reader.readAsDataURL(file);
+  e.preventDefault();
+
+  const form = $(this);
+  const formData = new FormData(this);
+  const btn = form.find("button[type='submit']");
+
+  // 🔒 Anti-forgery token
+  formData.append(
+    "__RequestVerificationToken",
+    $('input[name="__RequestVerificationToken"]').val()
+  );
+
+  // Disable button
+  btn.prop("disabled", true).text("Uploading...");
+
+  $.ajax({
+    url: "/Home/CreateStory",
+    type: "POST",
+    data: formData,
+    processData: false,
+    contentType: false,
+
+    success: function (html) {
+
+      const $html = $(html);
+      const userId = $html.data("userid");
+
+      // 🔁 Replace or Add story
+      let existing = $(`.story[data-userid='${userId}']`);
+
+      if (existing.length > 0) {
+        existing.replaceWith($html);
+      } else {
+        $("#stories-container").append($html);
+      }
+
+      // 🔄 Reset form
+      $("#storyUpload").val('');
+      $("#preview").attr("src", "").addClass("d-none");
+
+      btn.prop("disabled", false).text("Share Story");
+
+      // 🔥 Close modal (Bootstrap 5)
+      const modalEl = document.getElementById('createStoryModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+
+      if (modal) modal.hide();
+    },
+
+    error: function () {
+      btn.prop("disabled", false).text("Share Story");
+      console.log("Error uploading story");
     }
+  });
 });
 
 /*
@@ -75,51 +150,3 @@ $("#storyUpload").on("change", function () {
     --clientWidth: offsetWidth but without border
  
 */
-
-
-$("#story-form").on("submit", function (e) {
-    e.preventDefault();
-
-    console.log("Story From")
-
-    const formData = new FormData(this);
-    const btn = $(this).find("button[type='submit']");
-    btn.prop("disabled", true);
-
-    $.ajax({
-        url: "/Home/CreateStory",
-        type: "POST",
-        data: formData,
-        processData: false,
-        contentType: false,
-
-        success: function (html) {
-
-            const userId = $(html).data("userid");
-
-            // 🔥 Check if user already has story
-            let existing = $(`.story[data-userid='${userId}']`);
-
-            if (existing.length > 0) {
-                // 🔁 Replace (update latest story UI)
-                existing.replaceWith(html);
-            } else {
-                // ➕ Add new
-                $("#stories-container").prepend(html);
-            }
-
-            // reset form
-            $("#storyUpload").val('');
-            $("#preview").addClass("d-none");
-            btn.prop("disabled", false);
-
-            $("#createStoryModal").modal('hide');
-        },
-
-        error: function () {
-            btn.prop("disabled", false);
-            console.log("Error uploading story");
-        }
-    });
-});
-
