@@ -1,8 +1,27 @@
-﻿@model StoryItemVM
+﻿@model UserStoriesVM
 
 <div class="story" data-userid="@Model.UserId">
-    <img src="~/Uploads/Users/@Model.UserImage" />
+
+    @{
+        var latest = Model.Stories
+        .OrderByDescending(x => x.CreatedDate)
+        .FirstOrDefault();
+    }
+    @if (latest != null)
+    {
+        <img src="~/Uploads/Stories/@latest.ImgName" />
+    }
     <div class="overlay"></div>
-    <span>@Model.UserName</span>
+    <span>@Model.User.FullName</span>
+    <img src="~/Uploads/Users/@Model.User.ImageName" class="story-user-img" />
+
+    <!-- OPTIONAL: small indicator for multiple stories -->
+    @if (Model.Stories.Count > 1)
+    {
+        <div class="story-count-badge">
+            @Model.Stories.Count
+        </div>
+    }
+
 </div>
 

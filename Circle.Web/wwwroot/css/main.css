@@ -14,6 +14,7 @@
 .stories-viewport {
   overflow: hidden;
   width: 100%;
+/*  padding-top:5px;*/
 }
 
 
@@ -25,32 +26,47 @@
 
 /* Story Card */
 .story {
-    position: relative;
-    z-index: 1;
-    width: 110px;
+  position: relative;
+  z-index: 1;
+      width: 110px;
     height: 180px;
-    border-radius: 16px;
-    overflow: hidden;
-    flex-shrink: 0; /* 1 by default : meant shrink the childern to fill the parent width */
-    cursor: pointer;
-    transition: 0.3s ease;
+/*  width: 110px;
+  aspect-ratio: 9 / 16;*/
+  border-radius: 16px;
+  overflow: hidden;
+  flex-shrink: 0; /* 1 by default : meant shrink the childern to fill the parent width */
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-    /*.story::after {
+    .story::after {
         content: '';
         position: absolute;
-        inset: 0;*/
-/*        border: 3px solid #ff8501;*/
-        /*border-radius: 50%;
-    }*/
+        inset: 0;
+        border-radius: 50%;
+    }
 
-.story img {
+  .story img:not(.story-user-img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+/*    background: #000;*/
+  }
+
+
+.story-user-img {
+  position: absolute;
+  top: 15px;
+  right: 11px;
+  width: 36px !important;
+  height: 36px !important;
+  border: 2px solid white;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
-/* Overlay */
+
 .overlay {
   position: absolute;
   inset: 0;

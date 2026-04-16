@@ -76,7 +76,13 @@ $("#storyUpload").on("change", function () {
 // 🚀 CREATE STORY (AJAX)
 // ==========================
 
-$("#story-form").on("submit", function (e) {
+
+//$("#story-form").on("submit", ...)
+//If form is rendered AFTER JS loads → handler fails silently.
+
+$(document).on("submit", "#story-form", function (e) {
+
+  console.log("SUBMIT FIRED");
 
   e.preventDefault();
 
@@ -84,13 +90,11 @@ $("#story-form").on("submit", function (e) {
   const formData = new FormData(this);
   const btn = form.find("button[type='submit']");
 
-  // 🔒 Anti-forgery token
   formData.append(
     "__RequestVerificationToken",
     $('input[name="__RequestVerificationToken"]').val()
   );
 
-  // Disable button
   btn.prop("disabled", true).text("Uploading...");
 
   $.ajax({
@@ -102,37 +106,33 @@ $("#story-form").on("submit", function (e) {
 
     success: function (html) {
 
-      const $html = $(html);
-      const userId = $html.data("userid");
+      console.log("SUCCESS RESPONSE:", html);
 
-      // 🔁 Replace or Add story
-      let existing = $(`.story[data-userid='${userId}']`);
+      const $html = $(html).filter(".story");
+      const addStory = $(".add-story");
 
-      if (existing.length > 0) {
-        existing.replaceWith($html);
-      } else {
-        $("#stories-container").append($html);
-      }
+      //$html.hide();
+      //addStory.after($html);
+      //$html.fadeIn(300);
 
-      // 🔄 Reset form
-      $("#storyUpload").val('');
-      $("#preview").attr("src", "").addClass("d-none");
+      //display: none → opacity: 0 → opacity: 1
 
+      $html.hide().insertAfter(addStory).fadeIn(300);
       btn.prop("disabled", false).text("Share Story");
 
-      // 🔥 Close modal (Bootstrap 5)
       const modalEl = document.getElementById('createStoryModal');
-      const modal = bootstrap.Modal.getInstance(modalEl);
-
-      if (modal) modal.hide();
+      let modal = bootstrap.Modal.getInstance(modalEl);
+      if (!modal) modal = new bootstrap.Modal(modalEl);
+      modal.hide();
     },
 
-    error: function () {
+    error: function (err) {
+      console.log("ERROR:", err);
       btn.prop("disabled", false).text("Share Story");
-      console.log("Error uploading story");
     }
   });
 });
+
 
 /*
   offsetWidth : Visible width of the element (including padding + border)

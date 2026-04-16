@@ -79,13 +79,9 @@ namespace Circle.Web.Controllers
 		{
 			if (postVM.Content is null && postVM.Image is null)
 			{
-
 				TempData["error"] = "At least provide Post Content 🤚";
 
-				var postss = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
-					  orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
-				var homeVmm = new HomeVM { Posts = postss };
-
+				var homeVmm = await FillHomeVM(cancellationToken);
 				return RedirectToAction(nameof(Index), homeVmm);
 			}
 
@@ -112,49 +108,9 @@ namespace Circle.Web.Controllers
 			await _unitOfWork.CompleteAsync(cancellationToken);
 
 
-			var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
-					   orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
-			var homeVm = new HomeVM { Posts = posts };
+            var homeVm = await FillHomeVM(cancellationToken);
 
-			return RedirectToAction(nameof(Index), homeVm);
-		}
-
-		[HttpPost]
-		public async Task<IActionResult> CreateStory(StoryVM storyVM, CancellationToken cancellationToken = default)
-		{
-			var userId = User.GetUserId()!;
-			var user = await _userManager.FindByIdAsync(userId);
-
-			if (storyVM.Image == null || storyVM.Image.Length == 0)
-				return BadRequest("Invalid image");
-
-			if (!storyVM.Image.ContentType.Contains("image"))
-				return BadRequest("Only images allowed");
-
-			var imageName = await _fileService.UploadImageAsync(
-				storyVM.Image, "Stories", cancellationToken: cancellationToken);
-
-			var story = new Story
-			{
-				UserId = userId,
-				ImgName = imageName,
-				CreatedDate = DateTime.UtcNow
-			};
-
-			await _unitOfWork.Story.SaveAsync(story, user.FullName, cancellationToken);
-			await _unitOfWork.CompleteAsync(cancellationToken);
-
-			//  Return single story UI
-			var vm = new StoryItemVM
-			{
-				UserId = userId,
-				UserName = user.FullName,
-				UserImage = user.ImageName,
-				StoryImage = imageName,
-				CreatedDate = story.CreatedDate
-			};
-
-			return PartialView("_SingleStory", vm);
+            return RedirectToAction(nameof(Index), homeVm);
 		}
 
 
@@ -457,6 +413,58 @@ namespace Circle.Web.Controllers
 		}
 
 
-		public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
+
+        [HttpPost]
+        public async Task<IActionResult> CreateStory(StoryVM storyVM, CancellationToken cancellationToken = default)
+        {
+            var userId = User.GetUserId()!;
+            var user = await _userManager.FindByIdAsync(userId);
+
+            if (storyVM.Image == null || storyVM.Image.Length == 0)
+                return BadRequest("Invalid image");
+
+            if (!storyVM.Image.ContentType.Contains("image"))
+                return BadRequest("Only images allowed");
+
+            var imageName = await _fileService.UploadImageAsync(
+                storyVM.Image, "Stories", cancellationToken: cancellationToken);
+
+            var story = new Story
+            {
+                UserId = userId,
+                ImgName = imageName,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            await _unitOfWork.Story.SaveAsync(story, user.FullName, cancellationToken);
+            await _unitOfWork.CompleteAsync(cancellationToken);
+
+
+
+			var activeStoriesForCurrentUser = await _unitOfWork.Story.GetAllAsync(
+						x => x.CreatedDate >= DateTime.UtcNow.AddHours(-24)
+							&& x.UserId == userId, cancellationToken: cancellationToken,
+						include: q => q.Include(x => x.User));
+
+
+            //  Return single story UI
+
+            var latestStory = activeStoriesForCurrentUser
+				.OrderByDescending(x => x.CreatedDate)
+				.FirstOrDefault();
+
+            var vm = new UserStoriesVM
+            {
+                UserId = userId,
+                User = user,
+                Stories = new List<Story> { latestStory }
+            };
+
+            return PartialView("_SingleStory", vm);
+        }
+
+
+
+        public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
 	}
 }

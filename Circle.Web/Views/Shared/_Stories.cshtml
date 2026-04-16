@@ -8,22 +8,7 @@
 
     if (latestStory != null)
     {
-        <div class="story" data-userid="@vm.UserId">
 
-            <img src="~/Uploads/Users/@vm.User.ImageName" />
-
-            <div class="overlay"></div>
-
-            <span>@vm.User.FullName</span>
-
-            <!-- OPTIONAL: small indicator for multiple stories -->
-            @if (vm.Stories.Count > 1)
-            {
-                <div class="story-count-badge">
-                    @vm.Stories.Count
-                </div>
-            }
-
-        </div>
+       <partial name="_SingleStory" model="@vm" />
     }
 }
