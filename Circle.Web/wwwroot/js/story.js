@@ -1,5 +1,5 @@
 ﻿// ==========================
-// 🎯 STORIES SLIDER
+//  STORIES SLIDER
 // ==========================
 
 const track = document.querySelector(".stories-track");
@@ -44,7 +44,7 @@ if (track && next && prev) {
 
 
 // ==========================
-// 📸 IMAGE PREVIEW
+//  IMAGE PREVIEW
 // ==========================
 
 $("#storyUpload").on("change", function () {
@@ -73,7 +73,7 @@ $("#storyUpload").on("change", function () {
 
 
 // ==========================
-// 🚀 CREATE STORY (AJAX)
+//  CREATE STORY (AJAX)
 // ==========================
 
 
@@ -104,20 +104,43 @@ $(document).on("submit", "#story-form", function (e) {
     processData: false,
     contentType: false,
 
-    success: function (html) {
+    success: function (newStory) {
 
-      console.log("SUCCESS RESPONSE:", html);
+      //console.log("SUCCESS RESPONSE:", newStory);
 
-      const $html = $(html).filter(".story");
+      const $newStory = $(newStory).filter(".story");
+      //console.log("$newStory = ", $newStory);
+      // filter check the html comming is the outer wrapper has the class named story , if not it will be empty.
+      // find is super , it search for the outer wrapper and inside it untill the last child
+
+
       const addStory = $(".add-story");
 
-      //$html.hide();
-      //addStory.after($html);
+      //$newStory.hide();
+      //addStory.after($newStory);
       //$html.fadeIn(300);
 
-      //display: none → opacity: 0 → opacity: 1
 
-      $html.hide().insertAfter(addStory).fadeIn(300);
+      const userId = $newStory.data("userid");
+
+      let existing = $(`.story[data-userid='${userId}']`);
+
+      if (existing.length > 0) {
+        // user already has story → replace
+        existing.replaceWith($newStory);
+      } else {
+
+        //display: none → opacity: 0 → opacity: 1
+        $newStory.hide().insertAfter(addStory).fadeIn(300);
+      }
+
+      btn.prop("disabled", false).text("Share Story");
+
+
+      // Reset form
+      $("#storyUpload").val('');
+      $("#preview").attr("src", "").addClass("d-none");
+
       btn.prop("disabled", false).text("Share Story");
 
       const modalEl = document.getElementById('createStoryModal');
@@ -149,4 +172,12 @@ $(document).on("submit", "#story-form", function (e) {
 
     --clientWidth: offsetWidth but without border
  
+
+    $html : this means this variable is a jquery object ,
+    Because jQuery gives methods like:
+      $html.hide()
+      $html.fadeIn()
+      $html.after()
+
+      But raw HTML string cannot: html.hide() ❌
 */
