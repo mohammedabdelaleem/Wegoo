@@ -464,6 +464,21 @@ namespace Circle.Web.Controllers
         }
 
 
+		public async Task<IActionResult> GetUserStories(string userId, CancellationToken cancellationToken = default)
+		{
+
+			var stories = await _unitOfWork.Story.GetAllAsync(
+				x=>x.UserId == userId && x.CreatedDate >= DateTime.UtcNow.AddHours(-24),
+				include:q=>q.Include(x=>x.User),
+				orderByExpression: x=>x.CreatedDate,
+				order:SharedData.OrderBy.Descending,
+				cancellationToken:cancellationToken);
+
+		        return PartialView("_StoryCarousel", stories);
+        
+        }
+
+
 
         public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
 	}

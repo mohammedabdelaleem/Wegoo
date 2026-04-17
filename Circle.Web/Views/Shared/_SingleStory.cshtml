@@ -1,12 +1,14 @@
 ﻿@model UserStoriesVM
 
 <div class="story" data-userid="@Model.UserId">
-
+    @* Bootstrap opens modal BEFORE AJAX finishes flicker / wrong content *@
+   
     @{
         var latest = Model.Stories
         .OrderByDescending(x => x.CreatedDate)
         .FirstOrDefault();
     }
+
     @if (latest != null)
     {
         <img src="~/Uploads/Stories/@latest.ImgName" />

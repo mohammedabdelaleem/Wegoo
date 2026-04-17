@@ -1,77 +1,8 @@
-﻿@* 
-
-  <script>
-     document.querySelectorAll(".like").forEach(btn => {
-        btn.addEventListener("click", () => {
-
-          const icon = btn.querySelector("i"); // safer
-    
-          const isLiked = icon.classList.contains("fa-solid");
-          alert(isLiked)
-           // debugger;
-          if (isLiked) {
-             btn.classList.add("active");
-          } else {
-              btn.classList.remove("active");
-          }
-
-        });
-      });
-
-  </script> *@
-
-@* 
-<script>
-      document.querySelectorAll(".like").forEach(btn => {
-      btn.addEventListener("click", () => {
-
-        const icon = btn.querySelector("i"); // safer
-        // const count = btn.querySelector("span");
-
-       //  let currentCount = parseInt(count.textContent);
-
-        const isLiked = btn.classList.toggle("active");
-        console.log(isLiked)
-
-        if (isLiked) {
-          icon.classList.replace("fa-regular", "fa-solid");
-          count.textContent = currentCount + 1;
-        } else {
-          icon.classList.replace("fa-solid", "fa-regular");
-          count.textContent = currentCount - 1;
-        }
-
-      });
-    });
+﻿@* todo *@
+@* 1. user stories card after add story btn  *@
 
 
-    // AUTO-RESIZE text area comment
-        document.querySelectorAll(".comment-input").forEach(textarea => {
-      textarea.addEventListener("input", () => {
-        textarea.style.height = "auto";
-        textarea.style.height = textarea.scrollHeight + "px";
-      });
-    });
-
-
-        // (Submit on Enter)
-    document.querySelectorAll(".comment-input").forEach(textarea => {
-      textarea.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && !e.shiftKey) {
-          e.preventDefault();
-          alert("Submit comment");
-            
-          textarea.value =''
-        }
-      });
-    });
-
-
-
-
-    const modal = new bootstrap.Modal(document.getElementById('createStatusModal'));
-
-    document.getElementById("openPostModalBtn").addEventListener("click", () => {
-      modal.show();
-    });
-</script> *@
+@* 2. user stories using bootstrap cursor  *@
+@* click on .story
+get user id frm data attribute
+get all user stories order by date created descening  *@

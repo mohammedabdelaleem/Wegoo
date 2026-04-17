@@ -157,6 +157,61 @@ $(document).on("submit", "#story-form", function (e) {
 });
 
 
+// =================================
+//  Show All User Stories images
+// =================================
+
+$(document).on("click", ".story", function (e) {
+
+  e.preventDefault();
+
+  const userId = $(this).data("userid");
+
+  //console.log("Clicked user:", userId);
+
+  $.ajax({
+    url: "/Home/GetUserStories",
+    type: "GET",
+    data: { userId: userId },
+
+    success: function (html) {
+
+      // inject into modal
+      $("#allStoriesModal .modal-body").html(html);
+
+      // show modal manually
+      const modal = new bootstrap.Modal(document.getElementById("allStoriesModal"));
+      modal.show();
+
+      // display user full name 
+      //const userFullName = $("#storyCarousel").data("user-fullname");
+            const userFullName = $("#storyCarousel").attr("data-user-fullname");
+      //      .attr() always reads fresh from DOM
+
+      $("#exampleModalLabel").text(userFullName)
+
+
+
+      // auto play
+      $('#storyCarousel').carousel({
+        interval: 3000
+      });
+
+      // pause on hover
+      $('#storyCarousel').hover(
+        () => $('#storyCarousel').carousel('pause'),
+        () => $('#storyCarousel').carousel('cycle')
+      );  
+
+    },
+
+    error: function () {
+      console.log("Error loading stories");
+    }
+  });
+
+});
+
 /*
   offsetWidth : Visible width of the element (including padding + border)
           “What I can SEE on the screen”
