@@ -3,6 +3,8 @@
 <div class="story" data-userid="@Model.UserId">
     @* Bootstrap opens modal BEFORE AJAX finishes flicker / wrong content *@
    
+    @* todo: at stories section specially i added logic inside a view and this is not good after learning the View Component 
+    and this should be work on later ISA. *@
     @{
         var latest = Model.Stories
         .OrderByDescending(x => x.CreatedDate)
