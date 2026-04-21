@@ -1,0 +1,34 @@
+﻿@model List<Hashtag>
+
+<div class="widget trends my-5">
+    <h6 class="widget-title">Trends for you</h6>
+	@if (Model.Count == 0)
+	{
+		<!-- Empty State -->
+		<div class="empty-posts text-center">
+
+			<div class="empty-icon">
+				<i class="fa-regular fa-face-smile"></i>
+			</div>
+
+			<h5>No Trends yet</h5>
+			<p class="text-muted">
+				Be the first to share something with your friends 🚀
+			</p>
+
+		</div>
+	}
+	else
+	{
+		
+	@foreach(var hashtag in Model)
+    {
+        <div class="trend-item">
+            <a href="#">@hashtag.Title</a>
+            <small>@hashtag.Count posts</small>
+        </div>
+		}
+	}
+   
+
+</div>

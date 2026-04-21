@@ -28,5 +28,6 @@ namespace Wegoo.Domain.Entities
 		public List<Report> Reports { get; set; } = [];
 
 
+
 	}
 }

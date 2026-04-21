@@ -13,6 +13,7 @@ public class UnitOfWork : IUnitOfWork
 	public IReportRepository Report { get; set; }
 	public IHiddenPostRepository HiddenPost { get; set; }
 	public IStoryRepository Story { get; set; }
+	public IHashtagRepository Hashtag { get; set; }
 
 
 	public UnitOfWork(AppDbContext context)
@@ -27,6 +28,7 @@ public class UnitOfWork : IUnitOfWork
 		Report = new ReportRepository(context);
 		HiddenPost = new HiddenPostRepository(context);
 		Story = new StoryRepository(context);
+        Hashtag = new HashtagRepository(context);
 
 	}
 

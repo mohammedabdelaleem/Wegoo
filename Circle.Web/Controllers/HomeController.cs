@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Hosting;
+using System.Reflection.Metadata;
 using System.Threading;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
@@ -81,8 +82,8 @@ namespace Circle.Web.Controllers
 			{
 				TempData["error"] = "At least provide Post Content 🤚";
 
-				var homeVmm = await FillHomeVM(cancellationToken);
-				return RedirectToAction(nameof(Index), homeVmm);
+			//	var homeVmm = await FillHomeVM(cancellationToken);
+				return RedirectToAction(nameof(Index));
 			}
 
 			var userId = User.GetUserId()!;
@@ -104,17 +105,129 @@ namespace Circle.Web.Controllers
 
 				}
 			}
-			await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
-			await _unitOfWork.CompleteAsync(cancellationToken);
+
+            await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
+            await _unitOfWork.CompleteAsync(cancellationToken); // we need to ensure saving the post into db for getting the new id to use it at hastag
 
 
-            var homeVm = await FillHomeVM(cancellationToken);
+            // increae the hashtag(s)
+            if (!string.IsNullOrEmpty(post.Content))
+            {
+                var postHashtags = post.Content.GetHashtags();
 
-            return RedirectToAction(nameof(Index), homeVm);
-		}
+                foreach (var hashtag in postHashtags)
+                {
+                    var hashtagDB = await _unitOfWork.Hashtag.GetAsync(x => x.Title == hashtag, cancellationToken: cancellationToken);
+                    if (hashtagDB is not null)
+                    {
+                        hashtagDB.Count++;
+                    }
+                    else
+                    {
+						var newHashtag = new Hashtag
+						{
+							Title = hashtag,
+							Count = 1
+						};
+                        await _unitOfWork.Hashtag.SaveAsync(newHashtag, user.FullName, cancellationToken: cancellationToken);
+                    }
+                }
 
 
-		[HttpPost]
+            }
+
+
+
+            await _unitOfWork.CompleteAsync(cancellationToken);
+
+			// this will send the homeVm at query parameter ?homeVM=...
+			//var homeVm = await FillHomeVM(cancellationToken);
+			//return RedirectToAction(nameof(Index), homeVm);
+
+			//Let Index() handle everything
+			return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> RemoveHidePost(int id, CancellationToken cancellationToken = default) // id not post id because of the deleteItem js ajax call
+        {
+            // if the post owner remove 
+            // else only hide
+
+            var userId = User.GetUserId()!;
+            var user = await _userManager.FindByIdAsync(userId);
+
+            var post = await _unitOfWork.Post.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+            if (post == null)
+                return BadRequest();
+
+            if (post.UserId == userId) // owner : remove
+            {
+                post.IsDeleted = true;
+                await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
+
+                // decrease post hashtags
+                if (!string.IsNullOrEmpty(post.Content))
+                {
+                    var postHashtags = post.Content.GetHashtags();
+
+                    foreach (var hashtag in postHashtags)
+                    {
+                        var hashtagDB = await _unitOfWork.Hashtag.GetAsync(x => x.Title == hashtag, cancellationToken: cancellationToken);
+                        if (hashtagDB is not null)
+                        {
+                            if (hashtagDB.Count == 1)
+                            {
+                                _unitOfWork.Hashtag.Remove(hashtagDB);
+                            }
+                            else
+                            {
+                                hashtagDB.Count--;
+                                await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken: cancellationToken);
+                            } // todo: we need to handle the post counter with this ajax call
+                        }
+                    }
+
+
+                }
+
+                await _unitOfWork.CompleteAsync(cancellationToken);
+                return Ok(new
+                {
+                    success = true,
+                    action = "deleted",
+                    message = "Post deleted"
+                });
+            }
+            else // non-owner : hide 
+            {
+                var exists = await _unitOfWork.HiddenPost.GetAsync(x => x.UserId == userId && x.PostId == id, cancellationToken: cancellationToken);
+                if (exists == null)
+                {
+                    exists = new HiddenPost
+                    {
+                        PostId = id,
+                        UserId = userId,
+                    };
+
+                    await _unitOfWork.HiddenPost.SaveAsync(exists, user.FullName, cancellationToken);
+                    await _unitOfWork.CompleteAsync(cancellationToken);
+
+                }
+
+
+                return Ok(new
+                {
+                    success = true,
+                    action = "hidden",
+                    message = "Post hidden"
+                });
+            }
+        }
+
+
+        [HttpPost]
 		public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
 		{
 			var userId = User.GetUserId()!;
@@ -201,59 +314,7 @@ namespace Circle.Web.Controllers
 		}
 
 
-		[HttpPost]
-		public async Task<IActionResult> RemoveHidePost(int id, CancellationToken cancellationToken = default) // id not post id because of the deleteItem js ajax call
-		{
-			// if the post owner remove 
-			// else only hide
-
-			var userId = User.GetUserId()!;
-			var user = await _userManager.FindByIdAsync(userId);
-
-			var post = await _unitOfWork.Post.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
-
-			if (post == null)
-				return BadRequest();
-
-			if (post.UserId == userId) // owner : remove
-			{
-				post.IsDeleted = true;
-				await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
-				await _unitOfWork.CompleteAsync(cancellationToken);
-				return Ok(new
-				{
-					success = true,
-					action = "deleted",
-					message = "Post deleted"
-				});
-			}
-			else // non-owner : hide 
-			{
-				var exists = await _unitOfWork.HiddenPost.GetAsync(x => x.UserId == userId && x.PostId == id, cancellationToken: cancellationToken);
-				if (exists == null)
-				{
-					exists = new HiddenPost
-					{
-						PostId = id,
-						UserId = userId,
-					};
-
-					await _unitOfWork.HiddenPost.SaveAsync(exists, user.FullName, cancellationToken);
-					await _unitOfWork.CompleteAsync(cancellationToken);
-
-				}
-
-
-				return Ok(new
-				{
-					success = true,
-					action = "hidden",
-					message = "Post hidden"
-				});
-			}
-		}
-
-
+	
 		[HttpPost]
 		public async Task<IActionResult> RemovePostComment(int commentId, CancellationToken cancellationToken = default)
 		{
@@ -281,11 +342,11 @@ namespace Circle.Web.Controllers
 			}
 			else
 			{
-				var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
-						 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
-				var homeVm = new HomeVM { Posts = posts };
+				//var posts = await _unitOfWork.Post.GetAllAsync(include: q => q.Include(x => x.User),
+				//		 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
+				//var homeVm = new HomeVM { Posts = posts };
 
-				return RedirectToAction(nameof(Index), homeVm);
+				return RedirectToAction(nameof(Index));
 			}
 
 
