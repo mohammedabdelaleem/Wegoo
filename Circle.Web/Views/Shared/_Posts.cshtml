@@ -117,7 +117,7 @@
 					<div class="d-flex gap-4">
 
 						<div class="action like">
-							<form class="like-form" asp-controller="Home" asp-action="TogglePostLike" method="post">
+							<form class="like-form" asp-controller="Post" asp-action="TogglePostLike" method="post">
 								<partial name="_LikeAction" model="@post" />
 							</form>
 
@@ -140,7 +140,7 @@
 				</div>
 
 				<!-- COMMENT INPUT -->
-				<form asp-controller="Home" asp-action="AddComment" method="post"
+				<form asp-controller="Comment" asp-action="AddComment" method="post"
 					  class="comment-form d-flex align-items-center gap-2">
 
 					<partial name="_CommentAction" model="@new CommentVM {
@@ -148,8 +148,8 @@
 				</form>
 
 
-
-				<div class="comments-container mt-2" id="comments-container-@post.Id">
+				@* ///*******//// *@
+				<div class="comments-container mt-2" id="comments-container-@post.Id"> 
 					<partial name="_CommentsPostContainer" model="@post" />
 				</div>
 
@@ -170,7 +170,7 @@
 		<div class="modal-dialog modal-dialog-centered">
 			<div class="modal-content report-modal">
 
-				<form asp-controller="Home" asp-action="AddPostReport" method="post" id="reportForm" class="reportForm">
+				<form asp-controller="Report" asp-action="AddPostReport" method="post" id="reportForm" class="reportForm">
 
 					<div class="modal-header border-0">
 						<h5 class="modal-title fw-bold">

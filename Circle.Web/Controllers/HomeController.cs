@@ -14,12 +14,10 @@ namespace Circle.Web.Controllers
 	[Authorize]
 	public class HomeController(
 	  IUnitOfWork unitOfWork,
-	  UserManager<ApplicationUser> userManager,
-	  IFileService fileService) : BaseController(userManager)
+	  UserManager<ApplicationUser> userManager) : BaseController(userManager)
 	{
 		private readonly IUnitOfWork _unitOfWork = unitOfWork;
-		//private readonly UserManager<ApplicationUser> _userManager = userManager;
-		//private readonly IFileService _fileService = fileService;
+		private readonly UserManager<ApplicationUser> _userManager = userManager;
 
 
 

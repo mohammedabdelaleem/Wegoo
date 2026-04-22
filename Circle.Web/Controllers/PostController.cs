@@ -26,7 +26,7 @@ private readonly IFileService _fileService = fileService;
             TempData["error"] = "At least provide Post Content 🤚";
 
             //	var homeVmm = await FillHomeVM(cancellationToken);
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index), controllerName: "Home");
         }
 
         var userId = User.GetUserId()!;
@@ -88,7 +88,7 @@ private readonly IFileService _fileService = fileService;
         //return RedirectToAction(nameof(Index), homeVm);
 
         //Let Index() handle everything
-        return RedirectToAction(nameof(Index));
+        return RedirectToAction(nameof(Index), controllerName: "Home");
     }
 
     [HttpPost]

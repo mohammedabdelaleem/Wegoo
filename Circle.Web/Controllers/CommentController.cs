@@ -6,8 +6,7 @@ namespace Wegoo.Web.Controllers;
 
 public class CommentController(
       IUnitOfWork unitOfWork,
-      UserManager<ApplicationUser> userManager,
-      IFileService fileService) : BaseController(userManager)
+      UserManager<ApplicationUser> userManager) : BaseController(userManager)
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
@@ -54,14 +53,18 @@ public class CommentController(
 
 
     [HttpGet]
-    public async Task<IActionResult> GetRecentComments(int postId) // handling using js 'caching not server side again'
+    public async Task<IActionResult> GetRecentComments(int postId, CancellationToken cancellationToken) // handling using js 'caching not server side again'
     {
-        var comments = await _unitOfWork.Comment
-            .GetAllAsync(c => c.PostId == postId, include: q => q.Include(x => x.User),
-                         orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending);
+        var last3Comments = await _unitOfWork.Comment
+            .GetAllAsync(c => c.PostId == postId, 
+                         include: q => q.Include(x => x.User),
+                         orderByExpression: x => x.CreatedDate, 
+                         order: SharedData.OrderBy.Descending,
+                         size:3,
+                         cancellationToken:cancellationToken);
 
-        var last3 = comments.Take(3).OrderBy(c => c.CreatedDate); // ascending for display
-        return PartialView("_CommentsList", last3);
+        
+        return PartialView("_CommentsList", last3Comments);
     }
 
 
@@ -96,7 +99,7 @@ public class CommentController(
             //		 orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending, cancellationToken: cancellationToken);
             //var homeVm = new HomeVM { Posts = posts };
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Index),controllerName:"Home");
         }
 
 

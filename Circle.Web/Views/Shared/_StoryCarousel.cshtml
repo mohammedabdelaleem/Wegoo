@@ -1,6 +1,6 @@
 ﻿@model List<Story>
 
-<div id="storyCarousel" class="carousel slide" data-bs-ride="carousel" data-user-fullname="@Model.First().User.FullName">
+<div id="storyCarousel" class="carousel slide" data-bs-ride="carousel" data-user-fullname="@(Model.Any() ? Model.First().User.FullName : "")">
 
     <div class="carousel-inner">
 

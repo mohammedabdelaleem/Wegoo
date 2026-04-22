@@ -1,4 +1,5 @@
 ﻿
+
 // toggle like
 $(document).on("submit", ".like-form", function (eo) {
 
@@ -102,7 +103,6 @@ $(document).on("submit", ".comment-form", function (eo) {
 
 
 // don't call the server again [GetPostComments, GetRecentComments]
-
 $(document).on("click", ".view-toggle", function () {
   let btn = $(this);
   let postId = btn.data("postid");
@@ -111,20 +111,37 @@ $(document).on("click", ".view-toggle", function () {
 
   let showingAll = btn.data("showing-all") || false;
 
-  let comments = commentsList.find(".single-comment");
+  console.log("showingAll:", showingAll);
+
+  console.log("psot id :", postId);
+
+
 
   if (!showingAll) {
-    // ✅ Show all
-    comments.show();
-    btn.text("Hide comments");
-    btn.data("showing-all", true);
-  } else {
-    // ✅ Show only last 3
-    comments.hide();
-    comments.slice(-3).show();
+    console.log("CALLING GetPostComments");
+    $.ajax({
+      url: "/Comment/GetPostComments",
+      type: "GET",
+      data: { postId: postId },
+      success: function (result) {
+        commentsList.html(result);
+        btn.text("Hide comments");
+        btn.data("showing-all", true);
+      }
+    });
 
-    btn.text("View all comments");
-    btn.data("showing-all", false);
+  } else {
+    console.log("CALLING GetRecentComments");
+    $.ajax({
+      url: "/Comment/GetRecentComments",
+      type: "GET",
+      data: { postId: postId },
+      success: function (result) {
+        commentsList.html(result);
+        btn.text("View all commentssss");
+        btn.data("showing-all", false);
+      }
+    });
   }
 });
 

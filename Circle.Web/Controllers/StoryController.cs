@@ -80,6 +80,7 @@ private readonly IFileService _fileService = fileService;
             order: SharedData.OrderBy.Descending,
             cancellationToken: cancellationToken);
 
+        stories =  stories.Count >0 ? stories : new List<Story>();
         return PartialView("_StoryCarousel", stories);
 
     }
