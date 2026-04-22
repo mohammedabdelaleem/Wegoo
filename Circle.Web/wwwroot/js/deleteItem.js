@@ -79,7 +79,7 @@ function deleteItem(itemId, controller) {
 function deletePost(postId) {
     confirmDelete({
         itemId: postId,
-        url: "/Home/RemoveHidePost",
+      url: "/Post/RemoveHidePost",
 
         removeCallback: function (id) {
             $(`#post-${id}`).fadeOut(300, function () {

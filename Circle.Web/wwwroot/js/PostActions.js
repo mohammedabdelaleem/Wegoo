@@ -8,7 +8,7 @@ $(document).on("submit", ".like-form", function (eo) {
   let postId = form.find("input[name='PostId']").val();
 
   $.ajax({
-    url: '/Home/TogglePostLike',
+    url: '/Post/TogglePostLike',
     type: "POST",
     data: {
       PostId: postId,
@@ -42,7 +42,7 @@ $(document).on("submit", ".comment-form", function (eo) {
   let submitBtn = form.find(".comment-btn");
   submitBtn.prop("disabled", true);
 
-  $.post("/Home/AddComment", form.serialize(), function (result) {
+  $.post("/Comment/AddComment", form.serialize(), function (result) {
     let container = $("#comments-container-" + postId);
     let commentsList = container.find(".comments-list");
 
@@ -138,7 +138,7 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
     var postId = btn.data("postid");
 
     $.ajax({
-        url: "/Home/RemovePostComment",
+        url: "/Comment/RemovePostComment",
         type: "POST",
         data: { commentId: commentId },
 
@@ -175,7 +175,7 @@ $(document).on("click", ".fav-btn", function () {
     icon.toggleClass("fa-regular fa-solid");
 
     $.ajax({
-        url: "/Home/TogglePostFavourite", 
+      url: "/Post/TogglePostFavourite", 
         type: "POST",
         data: {
             PostId: postId,
@@ -215,7 +215,7 @@ $(document).on("click", ".post-visable-btn", function (e) {
     btn.prop("disabled", true);
 
     $.ajax({
-        url: "/Home/TogglePostVisability",
+        url: "/Post/TogglePostVisability",
         type: "POST",
         data: {
             postId: postId,
@@ -285,7 +285,7 @@ $(document).on("submit", "#reportForm", function (e) {
     var formData = form.serialize();
 
     $.ajax({
-        url: "/Home/AddPostReport",
+        url: "/Report/AddPostReport",
         type: "POST",
         data: formData,
         success: function (res) {

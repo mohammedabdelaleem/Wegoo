@@ -1,0 +1,262 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Wegoo.Application.Interfaces;
+using Wegoo.Infrastructure.Repository;
+using Wegoo.Utilities.Extensions;
+
+namespace Wegoo.Web.Controllers;
+
+public class PostController(
+
+      IUnitOfWork unitOfWork,
+      UserManager<ApplicationUser> userManager,
+	  IFileService fileService) : BaseController(userManager)
+{
+
+        private readonly IUnitOfWork _unitOfWork = unitOfWork;
+private readonly UserManager<ApplicationUser> _userManager = userManager;
+private readonly IFileService _fileService = fileService;
+
+
+    [HttpPost]
+    public async Task<IActionResult> CreatePost(PostVM postVM, CancellationToken cancellationToken = default)
+    {
+        if (postVM.Content is null && postVM.Image is null)
+        {
+            TempData["error"] = "At least provide Post Content 🤚";
+
+            //	var homeVmm = await FillHomeVM(cancellationToken);
+            return RedirectToAction(nameof(Index));
+        }
+
+        var userId = User.GetUserId()!;
+        var user = await _userManager.FindByIdAsync(userId)!;
+
+        var post = new Post
+        {
+            Content = postVM.Content,
+            UserId = userId,
+        };
+        // CreatedDate , CreatedBy at save method
+
+        // ImgName
+        if (postVM.Image != null && postVM.Image.Length > 0)
+        {
+            if (postVM.Image.ContentType.Contains("image"))
+            {
+                post.ImgName = await _fileService.UploadImageAsync(postVM.Image, "Posts", cancellationToken: cancellationToken);
+
+            }
+        }
+
+        await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
+        await _unitOfWork.CompleteAsync(cancellationToken); // we need to ensure saving the post into db for getting the new id to use it at hastag
+
+
+        // increae the hashtag(s)
+        if (!string.IsNullOrEmpty(post.Content))
+        {
+            var postHashtags = post.Content.GetHashtags();
+
+            foreach (var hashtag in postHashtags)
+            {
+                var hashtagDB = await _unitOfWork.Hashtag.GetAsync(x => x.Title == hashtag, cancellationToken: cancellationToken);
+                if (hashtagDB is not null)
+                {
+                    hashtagDB.Count++;
+                }
+                else
+                {
+                    var newHashtag = new Hashtag
+                    {
+                        Title = hashtag,
+                        Count = 1
+                    };
+                    await _unitOfWork.Hashtag.SaveAsync(newHashtag, user.FullName, cancellationToken: cancellationToken);
+                }
+            }
+
+
+        }
+
+
+
+        await _unitOfWork.CompleteAsync(cancellationToken);
+
+        // this will send the homeVm at query parameter ?homeVM=...
+        //var homeVm = await FillHomeVM(cancellationToken);
+        //return RedirectToAction(nameof(Index), homeVm);
+
+        //Let Index() handle everything
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> RemoveHidePost(int id, CancellationToken cancellationToken = default) // id not post id because of the deleteItem js ajax call
+    {
+        // if the post owner remove 
+        // else only hide
+
+        var userId = User.GetUserId()!;
+        var user = await _userManager.FindByIdAsync(userId);
+
+        var post = await _unitOfWork.Post.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
+
+        if (post == null)
+            return BadRequest();
+
+        if (post.UserId == userId) // owner : remove
+        {
+            post.IsDeleted = true;
+            await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
+
+            // decrease post hashtags
+            if (!string.IsNullOrEmpty(post.Content))
+            {
+                var postHashtags = post.Content.GetHashtags();
+
+                foreach (var hashtag in postHashtags)
+                {
+                    var hashtagDB = await _unitOfWork.Hashtag.GetAsync(x => x.Title == hashtag, cancellationToken: cancellationToken);
+                    if (hashtagDB is not null)
+                    {
+                        if (hashtagDB.Count == 1)
+                        {
+                            _unitOfWork.Hashtag.Remove(hashtagDB);
+                        }
+                        else
+                        {
+                            hashtagDB.Count--;
+                            await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken: cancellationToken);
+                        } // todo: we need to handle the post counter with this ajax call
+                    }
+                }
+
+
+            }
+
+            await _unitOfWork.CompleteAsync(cancellationToken);
+            return Ok(new
+            {
+                success = true,
+                action = "deleted",
+                message = "Post deleted"
+            });
+        }
+        else // non-owner : hide 
+        {
+            var exists = await _unitOfWork.HiddenPost.GetAsync(x => x.UserId == userId && x.PostId == id, cancellationToken: cancellationToken);
+            if (exists == null)
+            {
+                exists = new HiddenPost
+                {
+                    PostId = id,
+                    UserId = userId,
+                };
+
+                await _unitOfWork.HiddenPost.SaveAsync(exists, user.FullName, cancellationToken);
+                await _unitOfWork.CompleteAsync(cancellationToken);
+
+            }
+
+
+            return Ok(new
+            {
+                success = true,
+                action = "hidden",
+                message = "Post hidden"
+            });
+        }
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
+    {
+        var userId = User.GetUserId()!;
+        var user = await _userManager.FindByIdAsync(userId);
+
+        var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userId && l.PostId == postLikeVM.PostId, cancellationToken: cancellationToken);
+
+        if (like is not null)
+        {
+            _unitOfWork.Like.Remove(like);
+        }
+        else
+        {
+
+            var newLike = new Like
+            {
+                PostId = postLikeVM.PostId,
+                UserId = userId,
+
+            };
+
+            await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
+        }
+
+        await _unitOfWork.CompleteAsync(cancellationToken);
+
+        var post = await _unitOfWork.Post.GetAsync(x => x.Id == postLikeVM.PostId
+        ,
+         include: q => q.Include(x => x.Likes)
+        , cancellationToken: cancellationToken);
+        return PartialView("_LikeAction", post);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> TogglePostFavourite(PostFavouriteVM postFavouriteVM, CancellationToken cancellationToken = default)
+    {
+        var userId = User.GetUserId()!;
+        var user = await _userManager.FindByIdAsync(userId);
+
+        var favouriteRecord = await _unitOfWork.Favourite.GetAsync(
+            x => x.UserId == userId && x.PostId == postFavouriteVM.PostId, cancellationToken: cancellationToken);
+
+        if (favouriteRecord is not null)
+        {
+            _unitOfWork.Favourite.Remove(favouriteRecord);
+        }
+        else
+        {
+
+            var newFavouriteRecord = new Favourite
+            {
+                UserId = userId,
+                PostId = postFavouriteVM.PostId,
+
+            };
+
+            await _unitOfWork.Favourite.SaveAsync(newFavouriteRecord, user.FullName, cancellationToken: cancellationToken);
+        }
+        await _unitOfWork.CompleteAsync(cancellationToken);
+
+        return Ok(new { isFavourite = favouriteRecord == null });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> TogglePostVisability(int postId, CancellationToken cancellationToken = default)
+    {
+        var userId = User.GetUserId()!;
+        var user = await _userManager.FindByIdAsync(userId);
+
+        var post = await _unitOfWork.Post.GetAsync(
+            x => x.Id == postId, cancellationToken: cancellationToken);
+
+        if (post is null)
+            return BadRequest();
+
+        post.IsPrivate = !post.IsPrivate;
+
+        await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken: cancellationToken);
+        await _unitOfWork.CompleteAsync(cancellationToken);
+
+        return Ok(new
+        {
+            isPrivate = post.IsPrivate,
+            message = post.IsPrivate ? "Post is now Private 🔒" : "Post is now Public 🌍"
+        });
+    }
+
+
+}

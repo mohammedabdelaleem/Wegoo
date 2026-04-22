@@ -98,7 +98,7 @@ $(document).on("submit", "#story-form", function (e) {
   btn.prop("disabled", true).text("Uploading...");
 
   $.ajax({
-    url: "/Home/CreateStory",
+    url: "/Story/CreateStory",
     type: "POST",
     data: formData,
     processData: false,
@@ -170,7 +170,7 @@ $(document).on("click", ".story", function (e) {
   //console.log("Clicked user:", userId);
 
   $.ajax({
-    url: "/Home/GetUserStories",
+    url: "/Story/GetUserStories",
     type: "GET",
     data: { userId: userId },
 
