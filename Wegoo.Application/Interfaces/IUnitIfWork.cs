@@ -15,6 +15,7 @@ public interface IUnitOfWork : IDisposable
 	IHiddenPostRepository HiddenPost { get; set; }
 	IStoryRepository Story { get; set; }
     IHashtagRepository Hashtag { get; set; }
+    IPostHashtagRepository PostHashtag { get; set; }
 
 
 

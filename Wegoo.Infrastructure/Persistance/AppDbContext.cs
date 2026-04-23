@@ -17,6 +17,7 @@ namespace Wegoo.Infrastructure.Persistance
 		public DbSet<Report> Reports { get; set; }
 		public DbSet<HiddenPost> HiddenPosts { get; set; }
 		public DbSet<Hashtag> Hashtags { get; set; }
+		public DbSet<PostHashtag> PostHashtags { get; set; }
 
 		protected override void OnModelCreating(ModelBuilder builder)
 		{

@@ -26,8 +26,9 @@ namespace Wegoo.Domain.Entities
 		public List<Favourite> Favourites { get; set; } = [];
 
 		public List<Report> Reports { get; set; } = [];
+        public List<PostHashtag> postHashtags { get; set; } = [];
 
 
 
-	}
+    }
 }

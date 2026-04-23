@@ -67,13 +67,19 @@ private readonly IFileService _fileService = fileService;
                 }
                 else
                 {
-                    var newHashtag = new Hashtag
+                    hashtagDB = new Hashtag
                     {
                         Title = hashtag,
                         Count = 1
                     };
-                    await _unitOfWork.Hashtag.SaveAsync(newHashtag, user.FullName, cancellationToken: cancellationToken);
+                    await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken: cancellationToken);
                 }
+
+                post.postHashtags.Add(new PostHashtag
+                {
+                    PostId = post.Id,
+                    HashtagId = hashtagDB.Id,
+                });
             }
 
 

@@ -14,6 +14,7 @@ public class UnitOfWork : IUnitOfWork
 	public IHiddenPostRepository HiddenPost { get; set; }
 	public IStoryRepository Story { get; set; }
 	public IHashtagRepository Hashtag { get; set; }
+	public IPostHashtagRepository PostHashtag { get; set; }
 
 
 	public UnitOfWork(AppDbContext context)
@@ -29,6 +30,7 @@ public class UnitOfWork : IUnitOfWork
 		HiddenPost = new HiddenPostRepository(context);
 		Story = new StoryRepository(context);
         Hashtag = new HashtagRepository(context);
+        PostHashtag = new PostHashtagRepository(context);
 
 	}
 

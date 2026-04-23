@@ -2013,6 +2013,40 @@ namespace Wegoo.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.PostHashtag", b =>
+                {
+                    b.Property<int>("HashtagId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PostId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("HashtagId", "PostId");
+
+                    b.HasIndex("PostId");
+
+                    b.HasIndex("HashtagId", "PostId")
+                        .IsUnique();
+
+                    b.ToTable("PostHashtags");
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Report", b =>
                 {
                     b.Property<string>("UserId")
@@ -2243,6 +2277,25 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.PostHashtag", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.Hashtag", "Hashtag")
+                        .WithMany("postHashtags")
+                        .HasForeignKey("HashtagId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Wegoo.Domain.Entities.Post", "Post")
+                        .WithMany("postHashtags")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Hashtag");
+
+                    b.Navigation("Post");
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Report", b =>
                 {
                     b.HasOne("Wegoo.Domain.Entities.Post", "Post")
@@ -2288,6 +2341,11 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Navigation("Stories");
                 });
 
+            modelBuilder.Entity("Wegoo.Domain.Entities.Hashtag", b =>
+                {
+                    b.Navigation("postHashtags");
+                });
+
             modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
                 {
                     b.Navigation("Comments");
@@ -2297,6 +2355,8 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Navigation("Likes");
 
                     b.Navigation("Reports");
+
+                    b.Navigation("postHashtags");
                 });
 #pragma warning restore 612, 618
         }
