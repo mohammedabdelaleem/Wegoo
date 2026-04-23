@@ -7,7 +7,7 @@
       
         public int Count { get; set; }
 
-        public List<PostHashtag> postHashtags { get; set; } = [];
+        public List<PostHashtag> PostHashtags { get; set; } = [];
 
     }
 }

@@ -82,7 +82,7 @@ $("#storyUpload").on("change", function () {
 
 $(document).on("submit", "#story-form", function (e) {
 
-  console.log("SUBMIT FIRED");
+  //console.log("SUBMIT FIRED");
 
   e.preventDefault();
 
@@ -161,7 +161,7 @@ $(document).on("submit", "#story-form", function (e) {
 //  Show All User Stories images
 // =================================
 
-$(document).on("click", ".story", function (e) {
+$(document).on("click", ".user-story", function (e) {
 
   e.preventDefault();
 

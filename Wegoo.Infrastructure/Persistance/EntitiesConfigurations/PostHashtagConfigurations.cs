@@ -11,11 +11,11 @@ public class PostHashtagConfigurations : IEntityTypeConfiguration<PostHashtag>
 		builder.HasKey(x => new { x.HashtagId, x.PostId });
 
 		builder.HasOne(x => x.Post)
-			.WithMany(x => x.postHashtags)
+			.WithMany(x => x.PostHashtags)
 			.HasForeignKey(x => x.PostId);
 
         builder.HasOne(x => x.Hashtag)
-            .WithMany(x => x.postHashtags)
+            .WithMany(x => x.PostHashtags)
             .HasForeignKey(x => x.HashtagId);
 
     }

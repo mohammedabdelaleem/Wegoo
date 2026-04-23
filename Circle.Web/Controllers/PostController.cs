@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Wegoo.Application.Interfaces;
+using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Repository;
 using Wegoo.Utilities.Extensions;
 
@@ -13,9 +14,9 @@ public class PostController(
 	  IFileService fileService) : BaseController(userManager)
 {
 
-        private readonly IUnitOfWork _unitOfWork = unitOfWork;
-private readonly UserManager<ApplicationUser> _userManager = userManager;
-private readonly IFileService _fileService = fileService;
+    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly UserManager<ApplicationUser> _userManager = userManager;
+    private readonly IFileService _fileService = fileService;
 
 
     [HttpPost]
@@ -24,9 +25,7 @@ private readonly IFileService _fileService = fileService;
         if (postVM.Content is null && postVM.Image is null)
         {
             TempData["error"] = "At least provide Post Content 🤚";
-
-            //	var homeVmm = await FillHomeVM(cancellationToken);
-            return RedirectToAction(nameof(Index), controllerName: "Home");
+            return RedirectToAction(nameof(Index), "Home");
         }
 
         var userId = User.GetUserId()!;
@@ -37,65 +36,58 @@ private readonly IFileService _fileService = fileService;
             Content = postVM.Content,
             UserId = userId,
         };
-        // CreatedDate , CreatedBy at save method
 
-        // ImgName
-        if (postVM.Image != null && postVM.Image.Length > 0)
+        // Image
+        if (postVM.Image != null && postVM.Image.Length > 0 &&
+            postVM.Image.ContentType.Contains("image"))
         {
-            if (postVM.Image.ContentType.Contains("image"))
-            {
-                post.ImgName = await _fileService.UploadImageAsync(postVM.Image, "Posts", cancellationToken: cancellationToken);
-
-            }
+            post.ImgName = await _fileService.UploadImageAsync(postVM.Image, "Posts", cancellationToken: cancellationToken);
         }
 
-        await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
-        await _unitOfWork.CompleteAsync(cancellationToken); // we need to ensure saving the post into db for getting the new id to use it at hastag
-
-
-        // increae the hashtag(s)
+        // Hashtags
         if (!string.IsNullOrEmpty(post.Content))
         {
             var postHashtags = post.Content.GetHashtags();
 
+            var existingTags = await _unitOfWork.Hashtag
+                .GetAllAsync(x => postHashtags.Contains(x.Title), cancellationToken: cancellationToken);
+
+            var existingTagsDict = existingTags.ToDictionary(x => x.Title);
+
             foreach (var hashtag in postHashtags)
             {
-                var hashtagDB = await _unitOfWork.Hashtag.GetAsync(x => x.Title == hashtag, cancellationToken: cancellationToken);
-                if (hashtagDB is not null)
-                {
-                    hashtagDB.Count++;
-                }
-                else
+                if (!existingTagsDict.TryGetValue(hashtag, out var hashtagDB))
                 {
                     hashtagDB = new Hashtag
                     {
                         Title = hashtag,
                         Count = 1
                     };
-                    await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken: cancellationToken);
+
+                    await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken);
+                    existingTagsDict[hashtag] = hashtagDB;
+                }
+                else
+                {
+                    hashtagDB.Count++;
                 }
 
-                post.postHashtags.Add(new PostHashtag
+                post.PostHashtags.Add(new PostHashtag
                 {
-                    PostId = post.Id,
-                    HashtagId = hashtagDB.Id,
+                    Post = post,
+                    Hashtag = hashtagDB
                 });
             }
-
-
         }
 
-
-
+        //  ONE SAVE ONLY
+        await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
         await _unitOfWork.CompleteAsync(cancellationToken);
 
-        // this will send the homeVm at query parameter ?homeVM=...
-        //var homeVm = await FillHomeVM(cancellationToken);
-        //return RedirectToAction(nameof(Index), homeVm);
-
-        //Let Index() handle everything
-        return RedirectToAction(nameof(Index), controllerName: "Home");
+        return RedirectToAction(nameof(Index), "Home");
     }
+
+
 
     [HttpPost]
     public async Task<IActionResult> RemoveHidePost(int id, CancellationToken cancellationToken = default) // id not post id because of the deleteItem js ajax call
