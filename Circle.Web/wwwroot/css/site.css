@@ -714,7 +714,7 @@ header {
 }
 
     .fav-btn.fa-solid {
-        color: gold;
+        color: gold !important;
         transform: scale(1.2);
     }
 

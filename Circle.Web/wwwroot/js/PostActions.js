@@ -182,37 +182,66 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
 
 
 ///////////////////////////////////////////////////////////////
-// toggle post favourite
+  //// toggle post favourite
+  //$(document).on("click", ".fav-btn", function () {
+
+  //    const icon = $(this)
+  //    const postId = icon.data("postid")
+  //    var token = $('input[name="__RequestVerificationToken"]').val();
+
+  //    icon.toggleClass("fa-regular fa-solid");
+
+  //    $.ajax({
+  //      url: "/Post/TogglePostFavourite",
+  //        type: "POST",
+  //        data: {
+  //            PostId: postId,
+  //            __RequestVerificationToken: token
+  //        },
+  //        success: function (res) {
+
+  //            if (res.isFavourite) {
+  //                icon.removeClass("fa-regular").addClass("fa-solid");
+  //            } else {
+  //                icon.removeClass("fa-solid").addClass("fa-regular");
+  //            }
+  //        },
+  //        error: function () {
+  //            console.log("Error toggling favourite");
+  //            // 🔥 rollback UI
+  //            icon.toggleClass("fa-regular fa-solid");
+  //        }
+  //    });
+
+  //});
+
 $(document).on("click", ".fav-btn", function () {
 
-    const icon = $(this)
-    const postId = icon.data("postid")
-    var token = $('input[name="__RequestVerificationToken"]').val();
+  const icon = $(this);
+  const postId = icon.data("postid");
+  const token = $('input[name="__RequestVerificationToken"]').val();
 
-    icon.toggleClass("fa-regular fa-solid");
+  console.log("FAvvvvvvv" + postId)
 
-    $.ajax({
-      url: "/Post/TogglePostFavourite", 
-        type: "POST",
-        data: {
-            PostId: postId,
-            __RequestVerificationToken: token
-        },
-        success: function (res) {
+  $.ajax({
+    url: "/Post/TogglePostFavourite",
+    type: "POST",
+    data: {
+      PostId: postId,
+      __RequestVerificationToken: token
+    },
+    success: function (res) {
 
-            if (res.isFavourite) {
-                icon.removeClass("fa-regular").addClass("fa-solid");
-            } else {
-                icon.removeClass("fa-solid").addClass("fa-regular");
-            }
-        },
-        error: function () {
-            console.log("Error toggling favourite");
-            // 🔥 rollback UI
-            icon.toggleClass("fa-regular fa-solid");
-        }
-    });
-
+      if (res.isFavourite) {
+        icon.removeClass("fa-regular").addClass("fa-solid");
+      } else {
+        icon.removeClass("fa-solid").addClass("fa-regular");
+      }
+    },
+    error: function () {
+      console.log("Error toggling favourite");
+    }
+  });
 });
 
 
