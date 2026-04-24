@@ -3,8 +3,8 @@
 
 // Write your JavaScript code.
 
-<script>
-  window.FontAwesomeConfig = {
-    autoReplaceSvg: false
-    };
-</script>
+//<script>
+//  window.FontAwesomeConfig = {
+//    autoReplaceSvg: false
+//    };
+//</script>

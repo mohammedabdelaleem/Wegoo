@@ -9,10 +9,23 @@ public class PostRepository : GenericRepository<Post>, IPostRepository
 	{
 		this._context = context;
 	}
-	
-	// custome for this service 
 
-	public async Task<string> GetImageFileAsync(int id, CancellationToken cancellationToken)
+    public async Task<List<Post>> GetAllUserPostFavouritesAsync(string userId, CancellationToken cancellationToken)
+    {
+        var userFavourites = await _context.Favourites
+			.Include(x=>x.Post)
+				.Where(x=>x.UserId == userId && !x.Post.IsDeleted && x.Post.NrOfReports<5) 
+				.Include(x=>x.Post)
+				.Select(x=>x.Post)
+				.Include(x=>x.User)
+				.ToListAsync(cancellationToken) ?? [];
+
+		return userFavourites;
+    }
+
+    // custome for this service 
+
+    public async Task<string> GetImageFileAsync(int id, CancellationToken cancellationToken)
 	{
 		var item = await GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
 

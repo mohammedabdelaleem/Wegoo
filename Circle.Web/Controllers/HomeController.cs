@@ -8,7 +8,7 @@ using Wegoo.Utilities.Extensions;
 using Wegoo.Web.Controllers;
 using Wegoo.Web.ViewModels;
 
-namespace Circle.Web.Controllers
+namespace Wegoo.Web.Controllers
 {
 
 	[Authorize]
@@ -21,7 +21,7 @@ namespace Circle.Web.Controllers
 
 
 
-		private async Task<HomeVM> FillHomeVM(CancellationToken cancellationToken=default)
+		public async Task<HomeVM> FillHomeVM(CancellationToken cancellationToken=default)
 		{
 			var userId = User.GetUserId()!;
 

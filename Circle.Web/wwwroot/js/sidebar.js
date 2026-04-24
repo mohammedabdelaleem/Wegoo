@@ -1,7 +1,7 @@
 ﻿let sidebar = document.getElementsByClassName("sidebar")[0];
 
 sidebar.addEventListener('click', (eo) => {
-  eo.preventDefault();
+  //eo.preventDefault();
 
   //  Finds nearest parent <a> no matter where user clicks even if : <a><i><span>
   const link = eo.target.closest('.nav-link')

@@ -75,7 +75,7 @@ public class PostController(
                 post.PostHashtags.Add(new PostHashtag
                 {
                     Post = post,
-                    Hashtag = hashtagDB
+                    Hashtag = hashtagDB //You don’t save rows. You describe a graph → EF turns it into SQL.
                 });
             }
         }
@@ -83,6 +83,8 @@ public class PostController(
         //  ONE SAVE ONLY
         await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
         await _unitOfWork.CompleteAsync(cancellationToken);
+
+        var ppp = post;
 
         return RedirectToAction(nameof(Index), "Home");
     }

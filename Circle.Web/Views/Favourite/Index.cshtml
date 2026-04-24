@@ -1,0 +1,46 @@
+﻿@model List<Post>
+
+@{
+    ViewData["Title"] = "Home Page";
+    var signInUser = Context.Items["CurrentUser"] as ApplicationUser;
+}
+
+<div class="row">
+
+    <div class="col-md-2 p-0 ">
+        <partial name="_Sidebar" />
+    </div>
+
+
+
+    <div class="col-md-6">
+
+        <partial name="_FavouritePosts" model="@Model" />
+
+    </div>
+
+
+    <div class="col-md-4 py-2 ">
+
+        <div class="right-sidebar">
+            <!-- Followers Section -->
+            <partial name="_Followers" />
+
+            <!-- Trends Section -->
+            @await Component.InvokeAsync("Hashtags")
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/sidebar.js"></script>
+    <script src="~/js/story.js" asp-append-version="true"></script>
+    <script src="~/js/post.js"></script>
+    <script src="~/js/timeago.js"></script>
+    <script src="~/js/PostActions.js"></script>
+
+    <script src="~/js/deleteItem.js"></script>
+
+
+}

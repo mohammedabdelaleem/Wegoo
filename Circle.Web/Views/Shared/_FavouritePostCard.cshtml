@@ -1,0 +1,30 @@
+﻿@model Post
+
+<div class="saved-post-card d-flex align-items-center gap-3 p-2">
+
+    <!--  Thumbnail -->
+    <div class="thumb">
+        <img src="~/Uploads/Posts/@Model.ImgName"
+             onerror="this.src='/Uploads/Users/@Model.User.ImageName'"
+             alt="post image" />
+    </div>
+
+    <!--  Content -->
+    <div class="content flex-grow-1">
+
+        @if (!string.IsNullOrEmpty(Model.Content))
+        {
+            <p class="post-text mb-1">
+                @(Model.Content.Length > 40
+                            ? Model.Content.Substring(0, 40) + "..."
+                            : Model.Content)
+            </p>
+        }
+
+        <small class="text-muted">
+            Saved from <strong>@Model.User.FullName</strong> • @Model.CreatedDate.ToShortTimeAgo()
+        </small>
+
+    </div>
+
+</div>
