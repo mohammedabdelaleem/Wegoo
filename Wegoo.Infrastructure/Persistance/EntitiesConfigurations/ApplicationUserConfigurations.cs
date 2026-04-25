@@ -20,8 +20,9 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 			PasswordHash = DefaultUsers.AdminPasswordHash,
 			PhoneNumber =DefaultUsers.AdminPhoneNumber ,
 			ImageName = "admin.png",
-			CreatedAt = new DateTime(2026,12,10)			
-		},
+			CreatedAt = new DateTime(2026,12,10),
+            Bio = "Kol haga tamama… zaheran 😅"
+        },
 		new ApplicationUser
 		{
 			Id = DefaultUsers.UserId,
@@ -36,8 +37,9 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 			PasswordHash = DefaultUsers.UserPasswordHash,
 			PhoneNumber = DefaultUsers.UserPhoneNumber,
 			ImageName = "user.jpg",
-			CreatedAt = new DateTime(2026, 12, 10)
-		},
+			CreatedAt = new DateTime(2026, 12, 10),
+            Bio = "Building my path one step at a time 🚀"
+        },
         new ApplicationUser
         {
           Id = DefaultUsers.UserId1,
@@ -52,7 +54,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash1,
           PhoneNumber = DefaultUsers.UserPhoneNumber1,
           ImageName = "user1.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+            Bio = "Just here to share moments ✨"
         },
         new ApplicationUser
         {
@@ -68,7 +71,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash2,
           PhoneNumber = DefaultUsers.UserPhoneNumber2,
           ImageName = "user2.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Living, learning, growing 🌱"
         }
 ,
         new ApplicationUser
@@ -85,7 +89,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash3,
           PhoneNumber = DefaultUsers.UserPhoneNumber3,
           ImageName = "user3.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+            Bio = "Simplicity is the ultimate goal"
         }
 ,
         new ApplicationUser
@@ -102,7 +107,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash4,
           PhoneNumber = DefaultUsers.UserPhoneNumber4,
           ImageName = "user4.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Creating my own story"
         }
 ,
         new ApplicationUser
@@ -119,7 +125,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash5,
           PhoneNumber = DefaultUsers.UserPhoneNumber5,
           ImageName = "user5.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Turning coffee into code ☕💻"
         }
 ,
         new ApplicationUser
@@ -136,7 +143,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash6,
           PhoneNumber = DefaultUsers.UserPhoneNumber6,
           ImageName = "user6.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Debugging life one bug at a time"
         }
 ,
         new ApplicationUser
@@ -153,7 +161,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash7,
           PhoneNumber = DefaultUsers.UserPhoneNumber7,
           ImageName = "user7.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "ASP.NET dev building cool things"
         }
 ,
         new ApplicationUser
@@ -170,7 +179,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash8,
           PhoneNumber = DefaultUsers.UserPhoneNumber8,
           ImageName = "user8.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Code. Learn. Repeat."
         }
 ,
         new ApplicationUser
@@ -187,7 +197,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash9,
           PhoneNumber = DefaultUsers.UserPhoneNumber9,
           ImageName = "user9.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Backend mind, frontend curiosity"
         }
 ,
         new ApplicationUser
@@ -204,7 +215,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash10,
           PhoneNumber = DefaultUsers.UserPhoneNumber10,
           ImageName = "user10.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Dreams don’t work unless you do 💪"
         }
 ,
         new ApplicationUser
@@ -221,7 +233,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash11,
           PhoneNumber = DefaultUsers.UserPhoneNumber11,
           ImageName = "user11.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Progress over perfection"
         }
 ,
         new ApplicationUser
@@ -238,7 +251,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash12,
           PhoneNumber = DefaultUsers.UserPhoneNumber12,
           ImageName = "user12.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Small steps lead to big results"
         }
 ,
         new ApplicationUser
@@ -255,7 +269,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash13,
           PhoneNumber = DefaultUsers.UserPhoneNumber13,
           ImageName = "user13.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Discipline beats motivation"
         }
 ,
         new ApplicationUser
@@ -272,7 +287,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash14,
           PhoneNumber = DefaultUsers.UserPhoneNumber14,
           ImageName = "user14.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Mesh 3aref ana ba3mel eh bas makamel 🤷‍♂️"
         }
 ,
         new ApplicationUser
@@ -289,7 +305,8 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
           PasswordHash = DefaultUsers.UserPasswordHash15,
           PhoneNumber = DefaultUsers.UserPhoneNumber15,
           ImageName = "user15.jpg",
-          CreatedAt = new DateTime(2026, 12, 10)
+          CreatedAt = new DateTime(2026, 12, 10),
+Bio= "3ayesh el youm bel youm"
         }
 		,
 		new ApplicationUser
@@ -306,8 +323,9 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 			PasswordHash = DefaultUsers.DummyUserPasswordHash,
 			PhoneNumber = DefaultUsers.DummyUserPhoneNumber,
 			ImageName = "profile.jpg",
-			CreatedAt = new DateTime(2026, 12, 10)
-		}
+			CreatedAt = new DateTime(2026, 12, 10),
+Bio= "Just trying to survive in this life ya3ni 😂"
+        }
 
 
 		);

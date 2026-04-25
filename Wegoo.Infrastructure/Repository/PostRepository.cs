@@ -19,7 +19,6 @@ public class PostRepository : GenericRepository<Post>, IPostRepository
                 .ThenInclude(x => x.User)
                 .OrderByDescending(x => x.CreatedDate)
                 .Select(x=>x.Post)
-				
 				.ToListAsync(cancellationToken) ?? [];
 
 		return userFavourites;

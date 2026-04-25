@@ -527,18 +527,19 @@ header {
     }
 
 /* Like active */
-/*  .action.like.active i {
+  .action.like .active {
     color: red;
     transform: scale(1.2);
     transition: 0.2s;
-  }*/
+  }
 
-
+/*
 .active {
     color: red;
     transform: scale(1.2);
     transition: 0.2s;
-}
+}*/
+
 /* Comment Form */
 .comment-form {
     margin-top: 10px;

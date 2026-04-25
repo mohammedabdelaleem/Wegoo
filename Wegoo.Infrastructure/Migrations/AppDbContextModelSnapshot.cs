@@ -264,6 +264,9 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("Bio")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -361,6 +364,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
                             AccessFailedCount = 0,
+                            Bio = "Building my path one step at a time 🚀",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd12d7",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user@wegoo.com",
@@ -382,6 +386,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
                             AccessFailedCount = 0,
+                            Bio = "Just here to share moments ✨",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1001",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user1@wegoo.com",
@@ -403,6 +408,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
                             AccessFailedCount = 0,
+                            Bio = "Living, learning, growing 🌱",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1002",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user2@wegoo.com",
@@ -424,6 +430,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
                             AccessFailedCount = 0,
+                            Bio = "Simplicity is the ultimate goal",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1003",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user3@wegoo.com",
@@ -445,6 +452,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
                             AccessFailedCount = 0,
+                            Bio = "Creating my own story",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1004",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user4@wegoo.com",
@@ -466,6 +474,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
                             AccessFailedCount = 0,
+                            Bio = "Turning coffee into code ☕💻",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1005",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user5@wegoo.com",
@@ -487,6 +496,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
                             AccessFailedCount = 0,
+                            Bio = "Debugging life one bug at a time",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1006",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user6@wegoo.com",
@@ -508,6 +518,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
                             AccessFailedCount = 0,
+                            Bio = "ASP.NET dev building cool things",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1007",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user7@wegoo.com",
@@ -529,6 +540,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
                             AccessFailedCount = 0,
+                            Bio = "Code. Learn. Repeat.",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1008",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user8@wegoo.com",
@@ -550,6 +562,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
                             AccessFailedCount = 0,
+                            Bio = "Backend mind, frontend curiosity",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1009",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user9@wegoo.com",
@@ -571,6 +584,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
                             AccessFailedCount = 0,
+                            Bio = "Dreams don’t work unless you do 💪",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1010",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user10@wegoo.com",
@@ -592,6 +606,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
                             AccessFailedCount = 0,
+                            Bio = "Progress over perfection",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1011",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user11@wegoo.com",
@@ -613,6 +628,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
                             AccessFailedCount = 0,
+                            Bio = "Small steps lead to big results",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1012",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user12@wegoo.com",
@@ -634,6 +650,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
                             AccessFailedCount = 0,
+                            Bio = "Discipline beats motivation",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1013",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user13@wegoo.com",
@@ -655,6 +672,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
                             AccessFailedCount = 0,
+                            Bio = "Mesh 3aref ana ba3mel eh bas makamel 🤷‍♂️",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1014",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user14@wegoo.com",
@@ -676,6 +694,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
                             AccessFailedCount = 0,
+                            Bio = "3ayesh el youm bel youm",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1015",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user15@wegoo.com",
@@ -697,6 +716,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
                             AccessFailedCount = 0,
+                            Bio = "Just trying to survive in this life ya3ni 😂",
                             ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1016",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "dummy@wegoo.com",
@@ -2280,13 +2300,13 @@ namespace Wegoo.Infrastructure.Migrations
             modelBuilder.Entity("Wegoo.Domain.Entities.PostHashtag", b =>
                 {
                     b.HasOne("Wegoo.Domain.Entities.Hashtag", "Hashtag")
-                        .WithMany("postHashtags")
+                        .WithMany("PostHashtags")
                         .HasForeignKey("HashtagId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("Wegoo.Domain.Entities.Post", "Post")
-                        .WithMany("postHashtags")
+                        .WithMany("PostHashtags")
                         .HasForeignKey("PostId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -2343,7 +2363,7 @@ namespace Wegoo.Infrastructure.Migrations
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Hashtag", b =>
                 {
-                    b.Navigation("postHashtags");
+                    b.Navigation("PostHashtags");
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Post", b =>
@@ -2354,9 +2374,9 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.Navigation("Likes");
 
-                    b.Navigation("Reports");
+                    b.Navigation("PostHashtags");
 
-                    b.Navigation("postHashtags");
+                    b.Navigation("Reports");
                 });
 #pragma warning restore 612, 618
         }

@@ -1,0 +1,328 @@
+﻿@model UpdateProfileVM
+
+@{
+    ViewData["Title"] = "Account Settings Page";
+    var signInUser = Context.Items["CurrentUser"] as ApplicationUser; 
+}
+
+<div class="row">
+
+    <div class="col-md-2 p-0 ">
+        <partial name="_Sidebar" model="SidebarOptions.Favourites" />
+    </div>
+
+
+    <div class="col-md-7">
+
+        <div class="settings-card">
+
+            <!--  PROFILE HEADER -->
+            <div class="profile-header d-flex align-items-center justify-content-between p-4">
+
+                <!-- Left side -->
+                <div class="d-flex align-items-center gap-3">
+
+                    <!-- Avatar -->
+                    <div class="avatar-wrapper">
+                        <img src="~/Uploads/Users/@Model.ImageName" class="avatar-img" />
+
+                        <!-- Camera overlay -->
+                        <label class="avatar-overlay">
+                            <i class="fa-solid fa-camera"></i>
+                            <input type="file" class="d-none" id="profileImageInput" />
+                        </label>
+                    </div>
+
+                    <!-- User info -->
+                    <div>
+                        <p class="mb-0 fw-bold">@Model.FullName</p>
+                        <small class="text-muted">@Model.UserName</small>
+                    </div>
+
+                </div>
+
+                <!-- Save button -->
+                <button class="btn btn-primary d-none" id="saveProfileImage">
+                    Save
+                </button>
+
+            </div>
+            <!-- Tabs -->
+            <ul class="nav nav-tabs settings-tabs" id="settingsTabs">
+
+                <li class="nav-item">
+                    <button class="nav-link active"
+                            data-bs-toggle="tab"
+                            data-bs-target="#info">
+                        <i class="fa-regular fa-user me-1"></i> Info
+                    </button>
+                </li>
+
+                <li class="nav-item">
+                    <button class="nav-link"
+                            data-bs-toggle="tab"
+                            data-bs-target="#password">
+                        <i class="fa-solid fa-lock me-1"></i> Password
+                    </button>
+                </li>
+
+            </ul>
+
+            <!-- Content -->
+            <div class="tab-content p-4">
+
+                <!-- USER INFO -->
+                <div class="tab-pane fade show active" id="info">
+
+                    <form asp-action="UpdateProfile" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <h5 class="mb-3">Profile Information</h5>
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName" class="form-label"></label>
+                            <input asp-for="FullName" class="form-control" autocomplete="name" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserName" class="form-label"></label>
+                            <input asp-for="UserName" class="form-control" autocomplete="username" />
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label"></label>
+                            <input asp-for="Email" class="form-control" autocomplete="email" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Bio" class="form-label"></label>
+                            <textarea asp-for="Bio"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Tell something about yourself..."
+                                      autocomplete="off"></textarea>
+                            <span asp-validation-for="Bio" class="text-danger"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary px-4">
+                            Save Changes
+                        </button>
+                    </form>
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="tab-pane fade" id="password">
+
+                    <form>
+                        <h5 class="mb-3">Change Password</h5>
+
+                        <div class="mb-3">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-control" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" />
+                        </div>
+
+                        <button class="btn btn-danger px-4">
+                            Update Password
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+  <script>
+         
+             $("#profileImageInput").on("change", function (e) {
+            const file = e.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    $(".avatar-img").attr("src", e.target.result);
+                };
+                reader.readAsDataURL(file);
+
+                $("#saveProfileImage").removeClass("d-none");
+            }
+        });
+
+                $("#saveProfileImage").on("click", function () {
+
+            var file = $("#profileImageInput")[0].files[0];
+            var formData = new FormData();
+
+            formData.append("image", file);
+
+            $.ajax({
+                url: "/Account/ChangeProfileImage",
+                type: "POST",
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function () {
+                    $("#saveProfileImage").addClass("d-none");
+                }
+            });
+        });
+  </script>
+}
+
+@section Styles {
+    <style>
+        .settings-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+
+        /* profile*/
+        /* Profile header */
+        .profile-header {
+            border-bottom: 1px solid #eee;
+        }
+
+        /* Avatar container */
+        .avatar-wrapper {
+            position: relative;
+            width: 70px;
+            height: 70px;
+        }
+
+        /* Avatar image */
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #eee;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Overlay */
+        .avatar-overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.4);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        /* Show overlay on hover */
+        .avatar-wrapper:hover .avatar-overlay {
+            opacity: 1;
+        }
+
+        /* Camera icon */
+        .avatar-overlay i {
+            font-size: 16px;
+        }
+
+        /* Smooth hover effect */
+        .avatar-img:hover {
+            filter: brightness(0.9);
+        }
+
+        /* Tabs */
+        .settings-tabs {
+            border-bottom: 1px solid #eee;
+            padding: 0 20px;
+        }
+
+            .settings-tabs .nav-link {
+                border: none;
+                color: #777;
+                font-weight: 500;
+                padding: 15px 10px;
+                margin-right: 15px;
+                position: relative;
+            }
+
+
+            /* unset active because it take values from the gobal section  */
+        /* .settings-tabs .active {
+                  color: unset;
+                  transform: unset;
+              } */
+
+                .settings-tabs .nav-link.active {
+                    color: #000;
+                    background: none;
+                }
+
+                .settings-tabs .nav-link:hover {
+                    color: #000;
+                }
+
+                    /* Active underline */
+                    .settings-tabs .nav-link.active::after {
+                        content: "";
+                        position: absolute;
+                        bottom: -1px;
+                        left: 0;
+                        width: 100%;
+                        height: 3px;
+                        background: #1d1d1d;
+                        border-radius: 2px;
+                    }
+
+        /* Inputs */
+        .form-control {
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+
+            .form-control:focus {
+                box-shadow: none;
+                border-color: #0d6efd;
+            }
+
+        .btn {
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        /* Section titles */
+        h5 {
+            font-weight: 600;
+        }
+
+        .tab-content {
+            min-height: 300px;
+        }
+
+        .tab-pane {
+            transition: opacity 0.2s ease;
+        }
+    </style>
+}
