@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Account Settings Page";
-    var signInUser = Context.Items["CurrentUser"] as ApplicationUser; 
+    var signInUser = Context.Items["CurrentUser"] as ApplicationUser;
 }
 
 <div class="row">
@@ -24,7 +24,7 @@
 
                     <!-- Avatar -->
                     <div class="avatar-wrapper">
-                        <img src="~/Uploads/Users/@Model.ImageName" class="avatar-img" />
+                        <img src="~/Uploads/Users/@signInUser.ImageName" class="avatar-img" />
 
                         <!-- Camera overlay -->
                         <label class="avatar-overlay">
@@ -47,6 +47,7 @@
                 </button>
 
             </div>
+
             <!-- Tabs -->
             <ul class="nav nav-tabs settings-tabs" id="settingsTabs">
 
@@ -73,8 +74,8 @@
 
                 <!-- USER INFO -->
                 <div class="tab-pane fade show active" id="info">
-
-                    <form asp-action="UpdateProfile" method="post">
+                 
+                    <form id="profileForm" method="post">
                         @Html.AntiForgeryToken()
 
                         <h5 class="mb-3">Profile Information</h5>
@@ -109,9 +110,15 @@
                             <span asp-validation-for="Bio" class="text-danger"></span>
                         </div>
 
-                        <button type="submit" class="btn btn-primary px-4">
-                            Save Changes
-                        </button>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                Save
+                            </button>
+                            <span class="save-status text-success d-none"></span>
+                        </div>
+
+
                     </form>
 
                 </div>
@@ -153,8 +160,8 @@
 </div>
 
 @section Scripts {
-  <script>
-         
+    <script>
+
              $("#profileImageInput").on("change", function (e) {
             const file = e.target.files[0];
 
@@ -175,7 +182,7 @@
             var file = $("#profileImageInput")[0].files[0];
             var formData = new FormData();
 
-            formData.append("image", file); // bind endpoint with IFormFile image 
+            formData.append("image", file); // bind endpoint with IFormFile image
 
             var token = $('input[name="__RequestVerificationToken"]').val();
             formData.append("__RequestVerificationToken", token);
@@ -191,7 +198,53 @@
                 }
             });
         });
-  </script>
+
+
+            $("#profileForm").on("submit", function (e) {
+            e.preventDefault();
+
+            const form = $(this);
+
+            const btn = form.find("button");
+            btn.prop("disabled", true);
+
+            const data = form.serialize(); // sends all inputs
+
+            $.ajax({
+                url: "/Account/UpdateProfileInfo",
+                type: "POST",
+                data: data,
+                success: function (res) {
+
+                  btn.prop("disabled", false);
+
+                    //  show success message
+                          $(".save-status")
+                              .removeClass("d-none")
+                              .text("Saved successfully ✔")
+                              .fadeIn()
+                              .delay(1500)
+                              .fadeOut();
+
+                    //  update UI (optional)
+                    $(".profile-header p:first").text($("#FullName").val());
+                    $(".profile-header small").text($("#UserName").val());
+
+                },
+                error: function (err) {
+
+                    // ❗ handle validation errors
+                    console.log(err.responseJSON);
+
+                       $(".save-status")
+                              .text("Something went wrong")
+                              .fadeIn()
+                              .delay(1500)
+                              .fadeOut();
+                }
+            });
+        });
+    </script>
 }
 
 @section Styles {
@@ -272,11 +325,11 @@
             }
 
 
-            /* unset active because it take values from the gobal section  */
-        /* .settings-tabs .active {
-                  color: unset;
-                  transform: unset;
-              } */
+                /* unset active because it take values from the gobal section  */
+                /* .settings-tabs .active {
+                          color: unset;
+                          transform: unset;
+                      } */
 
                 .settings-tabs .nav-link.active {
                     color: #000;
@@ -287,17 +340,17 @@
                     color: #000;
                 }
 
-                    /* Active underline */
-                    .settings-tabs .nav-link.active::after {
-                        content: "";
-                        position: absolute;
-                        bottom: -1px;
-                        left: 0;
-                        width: 100%;
-                        height: 3px;
-                        background: #1d1d1d;
-                        border-radius: 2px;
-                    }
+                /* Active underline */
+                .settings-tabs .nav-link.active::after {
+                    content: "";
+                    position: absolute;
+                    bottom: -1px;
+                    left: 0;
+                    width: 100%;
+                    height: 3px;
+                    background: #1d1d1d;
+                    border-radius: 2px;
+                }
 
         /* Inputs */
         .form-control {
@@ -327,6 +380,12 @@
 
         .tab-pane {
             transition: opacity 0.2s ease;
+        }
+
+        .save-status {
+            display: block;
+            margin-top: 8px;
+            font-size: 14px;
         }
     </style>
 }

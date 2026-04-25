@@ -17,6 +17,27 @@ public class MappingConfigurations : IRegister
 			.Ignore(nameof(Post.Comments))
 			.Ignore(nameof(Post.Likes))
 			.Ignore(nameof(Post.Favourites))
-			.Ignore(nameof(Post.Reports));		
-	}
+			.Ignore(nameof(Post.Reports));
+
+
+        config.NewConfig<UpdateProfileVM, ApplicationUser>()
+            .Ignore(nameof(ApplicationUser.Posts))
+            .Ignore(nameof(ApplicationUser.Comments))
+            .Ignore(nameof(ApplicationUser.Likes))
+            .Ignore(nameof(ApplicationUser.Favourites))
+            .Ignore(nameof(ApplicationUser.Reports))
+            .Ignore(nameof(ApplicationUser.Stories));
+
+
+
+        config.NewConfig<ApplicationUser, ApplicationUser>()
+            .Ignore(nameof(ApplicationUser.Posts))
+            .Ignore(nameof(ApplicationUser.Comments))
+            .Ignore(nameof(ApplicationUser.Likes))
+            .Ignore(nameof(ApplicationUser.Favourites))
+            .Ignore(nameof(ApplicationUser.Reports))
+            .Ignore(nameof(ApplicationUser.Stories));
+
+
+        }
 }
