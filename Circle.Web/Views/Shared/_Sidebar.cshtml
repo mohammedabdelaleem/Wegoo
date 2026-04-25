@@ -1,4 +1,6 @@
-﻿<div class="sidebar sticky d-flex flex-column vh-100 border-end">
+﻿@model SidebarOptions
+
+<div class="sidebar sticky d-flex flex-column vh-100 border-end">
 
     <!-- Logo -->
     <div class="p-3 fw-bold fs-5 ">
@@ -10,21 +12,21 @@
     <ul class="nav nav-pills flex-column p-1">
 
         <li class="nav-item ">
-            <a href="#" class="nav-link active-link">
+            <a asp-controller="Home" asp-action="Index" class="nav-link @(Model == SidebarOptions.Feed ? "active-link" : "")">
                 <i class="fa-solid fa-house" style="color:#56D3A1"></i>
                 <span>Feed</span>
             </a>
         </li>
 
         <li>
-            <a asp-controller="Favourite" asp-action="Index" class="nav-link custom-link">
+            <a asp-controller="Favourite" asp-action="Index" class="nav-link custom-link @(Model == SidebarOptions.Favourites ? "active-link" : "")">
                 <i class="fa-solid fa-chart-line" style="color:#D75A47"></i>
                 <span>Favourites</span>
             </a>
         </li>
 
         <li>
-            <a href="#" class="nav-link custom-link">
+            <a href="#" class="nav-link custom-link @(Model == SidebarOptions.Friends ? "active-link" : "")">
                 <i class="fa-solid fa-user-group" style="color:#32A8C3"></i>
                 <span>Friends</span>
             </a>
@@ -36,7 +38,7 @@
         </li>
 
         <li>
-            <a href="#" class="nav-link custom-link">
+            <a href="#" class="nav-link custom-link @(Model == SidebarOptions.Settings ? "active-link" : "")">
                 <i class="fa-solid fa-gear" style="color:#828969"></i>
                 <span>Settings</span>
             </a>

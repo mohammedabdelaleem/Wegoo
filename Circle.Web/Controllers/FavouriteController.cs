@@ -7,9 +7,12 @@ using Wegoo.Utilities.Extensions;
 namespace Wegoo.Web.Controllers;
 
 [Authorize]
-public class FavouriteController(IUnitOfWork unitOfWork) : Controller
+public class FavouriteController(
+                    IUnitOfWork unitOfWork,
+                    UserManager<ApplicationUser> userManager) : BaseController(userManager)
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly UserManager<ApplicationUser> _userManager = userManager;
 
     public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {

@@ -13,11 +13,13 @@ public class PostRepository : GenericRepository<Post>, IPostRepository
     public async Task<List<Post>> GetAllUserPostFavouritesAsync(string userId, CancellationToken cancellationToken)
     {
         var userFavourites = await _context.Favourites
-			.Include(x=>x.Post)
-				.Where(x=>x.UserId == userId && !x.Post.IsDeleted && x.Post.NrOfReports<5) 
-				.Include(x=>x.Post)
-				.Select(x=>x.Post)
-				.Include(x=>x.User)
+			    .AsNoTracking()
+                .Where(x=>x.UserId == userId && !x.Post.IsDeleted && x.Post.NrOfReports<5)
+                .Include(x => x.Post)
+                .ThenInclude(x => x.User)
+                .OrderByDescending(x => x.CreatedDate)
+                .Select(x=>x.Post)
+				
 				.ToListAsync(cancellationToken) ?? [];
 
 		return userFavourites;

@@ -727,6 +727,8 @@ header {
     }
 
 .saved-post-card {
+  background-color: #FAFAE2;
+  margin-bottom:10px;
   border-radius: 12px;
   transition: 0.2s ease;
   cursor: pointer;

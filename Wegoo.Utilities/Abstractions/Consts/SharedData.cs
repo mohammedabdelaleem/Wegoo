@@ -33,6 +33,13 @@ public static class SharedData
 		public const string Refunded = "Refunded";
 
 	}
+	public enum SidebarOptions
+	{
+		Feed , 
+		Favourites ,
+		Friends , 
+		Settings
+	}
 
 
 
