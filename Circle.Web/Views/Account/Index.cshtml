@@ -169,12 +169,16 @@
             }
         });
 
-                $("#saveProfileImage").on("click", function () {
+
+        $("#saveProfileImage").on("click", function () {
 
             var file = $("#profileImageInput")[0].files[0];
             var formData = new FormData();
 
-            formData.append("image", file);
+            formData.append("image", file); // bind endpoint with IFormFile image 
+
+            var token = $('input[name="__RequestVerificationToken"]').val();
+            formData.append("__RequestVerificationToken", token);
 
             $.ajax({
                 url: "/Account/ChangeProfileImage",

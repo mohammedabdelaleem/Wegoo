@@ -42,8 +42,10 @@
             <div class="profile-menu position-relative">
 
                 <div class="profile-img">
+                  <a asp-controller="Account" asp-action="Index" >
                     <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" class="profile rounded-circle" />
-                </div>
+                    </a>
+                  </div>
 
                 <!-- Dropdown -->
                 <div class="profile-dropdown">
@@ -51,12 +53,14 @@
                     <div class="d-flex align-items-center gap-3">
 
                         <div>
+                           <a asp-controller="Account" asp-action="Index" >
                             <img src="~/Uploads/Users/@(signInUser.ImageName?? "profile.jpg")" class="profile rounded-circle" />
-                        </div>
+                       </a>
+                          </div>
 
                         <div>
                             <div class="fw-bold">@(signInUser.FullName)</div>
-                            <a href="#" class="text-decoration-none text-primary">@(signInUser.Email)</a>
+                            <a asp-controller="Account" asp-action="Index" class="text-decoration-none text-primary">@(signInUser.Email)</a>
                         </div>
 
                     </div>
