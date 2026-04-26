@@ -74,7 +74,7 @@
 
                 <!-- USER INFO -->
                 <div class="tab-pane fade show active" id="info">
-                 
+
                     <form id="profileForm" method="post">
                         @Html.AntiForgeryToken()
 
@@ -126,27 +126,41 @@
                 <!-- PASSWORD -->
                 <div class="tab-pane fade" id="password">
 
-                    <form>
+                    <form id="passwordForm">
+                        @Html.AntiForgeryToken()
+
+                        <div id="password-summary-error" class="text-danger mb-2"></div>
+
                         <h5 class="mb-3">Change Password</h5>
 
                         <div class="mb-3">
                             <label class="form-label">Current Password</label>
-                            <input type="password" class="form-control" />
+                            <input name="CurrentPassword" type="password" class="form-control"  />
+                            <span class="text-danger" data-valmsg-for="CurrentPassword"></span>
+                            @* These mimic asp-validation-for *@
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">New Password</label>
-                            <input type="password" class="form-control" />
+                            <input name="NewPassword" type="password" class="form-control"  />
+                            <span class="text-danger" data-valmsg-for="NewPassword"></span>
                         </div>
 
                         <div class="mb-4">
                             <label class="form-label">Confirm Password</label>
-                            <input type="password" class="form-control" />
+                            <input name="ConfirmedPassword" type="password" class="form-control"  />
+                            <span class="text-danger" data-valmsg-for="ConfirmedPassword"></span>
                         </div>
 
-                        <button class="btn btn-danger px-4">
-                            Update Password
-                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-danger px-4">
+                                Update Password
+                            </button>
+
+                            <span class="save-pass text-success d-none"></span>
+                        </div>
+
+
                     </form>
 
                 </div>
@@ -162,7 +176,7 @@
 @section Scripts {
     <script>
 
-             $("#profileImageInput").on("change", function (e) {
+        $("#profileImageInput").on("change", function (e) {
             const file = e.target.files[0];
 
             if (file) {
@@ -176,8 +190,7 @@
             }
         });
 
-
-        $("#saveProfileImage").on("click", function () {
+         $("#saveProfileImage").on("click", function () {
 
             var file = $("#profileImageInput")[0].files[0];
             var formData = new FormData();
@@ -200,7 +213,7 @@
         });
 
 
-            $("#profileForm").on("submit", function (e) {
+        $("#profileForm").on("submit", function (e) {
             e.preventDefault();
 
             const form = $(this);
@@ -221,7 +234,7 @@
                     //  show success message
                           $(".save-status")
                               .removeClass("d-none")
-                              .text("Saved successfully ✔")
+                              .text(res.message)
                               .fadeIn()
                               .delay(1500)
                               .fadeOut();
@@ -244,6 +257,88 @@
                 }
             });
         });
+
+        function clearPasswordErrors(form) {
+            form.find("[data-valmsg-for]").text("");
+            $("#password-summary-error").text("");
+
+            // remove red borders
+            form.find("input").removeClass("is-invalid");
+        }
+
+        $("#passwordForm").on("submit", function (e) {
+            e.preventDefault();
+
+            const form = $(this);
+
+            clearPasswordErrors(form);
+
+            $.ajax({
+                url: "/Account/ChangeProfilePassword",
+                type: "POST",
+                data: form.serialize(),
+
+                success: function (res) {
+
+                    clearPasswordErrors(form);
+
+                    $(".save-pass")
+                        .removeClass("d-none")
+                        .text(res.message)
+                        .fadeIn()
+                        .delay(3000)
+                        .fadeOut();
+
+                    form.trigger("reset");
+                },
+
+                error: function (err) {
+
+                    const errors = err.responseJSON || {};
+
+                    clearPasswordErrors(form);
+
+                    Object.keys(errors).forEach(field => {
+
+                        const messages = errors[field];
+
+                        if (field === "") {
+                            // 🔴 General error (Identity)
+                            $("#password-summary-error").text(messages[0]);
+                        } else {
+                            // 🔴 Field error
+                            const input = form.find(`[name="${field}"]`);
+
+                            $(`[data-valmsg-for="${field}"]`)
+                                .text(messages[0]);
+
+                            // 🔥 add red border
+                            input.addClass("is-invalid");
+                        }
+                    });
+
+                    // 🔥 focus first invalid input
+                    const firstErrorField = Object.keys(errors).find(f => f !== "");
+                    if (firstErrorField) {
+                        form.find(`[name="${firstErrorField}"]`).focus();
+                    }
+                }
+            });
+        });
+
+
+        // 🔥 clear error while typing
+        $("#passwordForm input").on("input", function () {
+            const input = $(this);
+            const name = input.attr("name");
+
+            $(`[data-valmsg-for="${name}"]`).text("");
+            $("#password-summary-error").text("");
+
+            input.removeClass("is-invalid");
+        });
+
+
     </script>
 }
 
@@ -327,9 +422,9 @@
 
                 /* unset active because it take values from the gobal section  */
                 /* .settings-tabs .active {
-                          color: unset;
-                          transform: unset;
-                      } */
+                                  color: unset;
+                                  transform: unset;
+                              } */
 
                 .settings-tabs .nav-link.active {
                     color: #000;

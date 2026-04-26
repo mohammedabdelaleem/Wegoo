@@ -1,6 +1,7 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 using Wegoo.Domain.Entities;
@@ -96,4 +97,46 @@ public class AccountController(
             message = "Profile updated successfully"
         });
     }
-}
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangeProfilePassword(
+       ChangeProfilePasswordVM changeProfilePasswordVM,
+       CancellationToken cancellationToken = default)
+    {
+        if (!ModelState.IsValid) // checks for not empty + [new = confirmed]
+        {
+            return BadRequest(ModelState);
+        }
+
+        var userId = User.GetUserId();
+        var user = await _userManager.FindByIdAsync(userId);
+
+
+        //bool isCurrentPassword = await _userManager.CheckPasswordAsync(user, changeProfilePasswordVM.CurrentPassword);
+
+        var result = await _userManager.ChangePasswordAsync(user, changeProfilePasswordVM.CurrentPassword, changeProfilePasswordVM.NewPassword);
+
+        if (result.Succeeded)
+        {
+            return Ok(new
+            {
+                success = true,
+                message = "Password Updated Successfully"
+            });
+        }
+        else
+        {
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+            
+            return BadRequest(ModelState);
+        }
+    }
+
+
+    }
