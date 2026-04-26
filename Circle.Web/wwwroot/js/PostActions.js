@@ -179,8 +179,6 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
 });
 
 
-
-
 ///////////////////////////////////////////////////////////////
   //// toggle post favourite
   //$(document).on("click", ".fav-btn", function () {
@@ -214,6 +212,7 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
   //    });
 
   //});
+
 
 $(document).on("click", ".fav-btn", function () {
 
@@ -359,4 +358,28 @@ $(document).on("submit", "#reportForm", function (e) {
             form.find("button[type='submit']").prop("disabled", false);
         }
     });
+});
+
+////////////////////
+//post details
+$(document).on("click", ".post-clickable", function (e) {
+
+  // ignore clicks on buttons
+  if ($(e.target).closest(".post-actions, .comment-form, .dropdown").length)
+    return;
+
+  const postId = $(this).data("postid");
+
+  $.ajax({
+    url: "/Post/GetPostDetails",
+    type: "GET",
+    data: { postId: postId },
+
+    success: function (html) {
+      $("#postDetailsContent").html(html);
+
+      const modal = new bootstrap.Modal("#postDetailsModal");
+      modal.show();
+    }
+  });
 });

@@ -1,0 +1,12 @@
+﻿@model Post
+
+<div class="modal-header">
+    <h5 class="modal-title">@Model.User.FullName</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+    <partial name="_SinglePost" model="Model" view-data='new ViewDataDictionary(ViewData) { { "IsModal", true } }' />
+
+</div>

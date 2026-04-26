@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Views\Post\" />
     <Folder Include="wwwroot\Uploads\Stories\" />
   </ItemGroup>
 

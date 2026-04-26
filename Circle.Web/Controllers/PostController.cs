@@ -19,6 +19,24 @@ public class PostController(
     private readonly IFileService _fileService = fileService;
 
 
+    public async Task<IActionResult> GetPostDetails(int postId)
+    {
+        var post = await _unitOfWork.Post.GetAsync(
+            x => x.Id == postId,
+            include: q => q
+                .Include(p => p.User)
+                .Include(p => p.Comments).ThenInclude(c => c.User)
+                .Include(p => p.Favourites)
+                .Include(p => p.Likes),
+            cancellationToken: default);
+
+        if (post == null)
+            return NotFound();
+
+        return PartialView("_PostDetails", post);
+    }
+
+
     [HttpPost]
     public async Task<IActionResult> CreatePost(PostVM postVM, CancellationToken cancellationToken = default)
     {
@@ -88,7 +106,6 @@ public class PostController(
 
         return RedirectToAction(nameof(Index), "Home");
     }
-
 
 
     [HttpPost]

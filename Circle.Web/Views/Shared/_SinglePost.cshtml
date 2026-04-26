@@ -4,6 +4,8 @@
 
 @{
 	var signinuserId = Context.Items["CurrentUserId"] as string;
+	
+    var isModal = ViewData["IsModal"] as bool? ?? false;
 
 }
 <article class="post-card" id="post-@Model.Id">
@@ -72,10 +74,14 @@
 	</div>
 
 	<!-- TEXT -->
-	<div class="post-text">
-		@Html.Raw(Model.Content)
-	</div>
+	@if (!isModal)
+{
 
+	<div class="post-clickable" data-postid="@Model.Id">
+	  <div class="post-text">
+		  @Html.Raw(Model.Content)
+	  </div>
+	
 	<!-- IMAGE (optional) -->
 	@if (!string.IsNullOrWhiteSpace(Model.ImgName))
 	{
@@ -83,8 +89,22 @@
 			<img src="~/Uploads/Posts/@Model.ImgName" />
 		</div>
 	}
-
-
+	</div>
+}
+	else
+	{
+	 <div class="post-text">
+		  @Html.Raw(Model.Content)
+	  </div>
+	
+	<!-- IMAGE (optional) -->
+	@if (!string.IsNullOrWhiteSpace(Model.ImgName))
+	{
+		<div class="post-image">
+			<img src="~/Uploads/Posts/@Model.ImgName" />
+		</div>
+	}
+	}
 	<!-- ACTIONS -->
 	<div class="post-actions d-flex justify-content-between align-items-center">
 
@@ -125,15 +145,9 @@
 
 
 	@* ///*******//// *@
-	<div class="comments-container mt-2" id="comments-container-@Model.Id">
+	<div class="comments-container mt-2" id="@(isModal ? $"modal-comments-{Model.Id}" : $"comments-container-{Model.Id}")">
 		<partial name="_CommentsPostContainer" model="@Model" />
 	</div>
-
-
-
-
-
-
 
 
 </article>

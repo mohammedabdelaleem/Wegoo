@@ -24,7 +24,7 @@ public class AccountController(
     public async Task<IActionResult> Index()
     {
         var userId = User.GetUserId()!;
-        var user= (await _userManager.FindByIdAsync(userId));
+        var user = (await _userManager.FindByIdAsync(userId));
 
         var updatedUserProfileVm = user.Adapt<UpdateProfileVM>();
 
@@ -133,10 +133,9 @@ public class AccountController(
             {
                 ModelState.AddModelError("", error.Description);
             }
-            
+
             return BadRequest(ModelState);
         }
     }
 
-
-    }
+}
