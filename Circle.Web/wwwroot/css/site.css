@@ -809,3 +809,8 @@ header {
 .modal.show .modal-dialog {
     transform: scale(1);
 }
+
+
+.post-clickable{
+  cursor:pointer;
+}

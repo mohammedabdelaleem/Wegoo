@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Repository;
@@ -27,13 +28,26 @@ public class PostController(
                 .Include(p => p.User)
                 .Include(p => p.Comments).ThenInclude(c => c.User)
                 .Include(p => p.Favourites)
-                .Include(p => p.Likes),
-            cancellationToken: default);
+                .Include(p => p.Likes)
+        );
 
         if (post == null)
             return NotFound();
 
-        return PartialView("_PostDetails", post);
+        var html = await this.RenderViewAsync(
+            "_SinglePost",
+            post,
+            true,
+            new ViewDataDictionary(ViewData)
+            {
+                ["IsModal"] = true
+            });
+
+        return Json(new
+        {
+            html,
+            userFullName = post.User.FullName
+        });
     }
 
 
