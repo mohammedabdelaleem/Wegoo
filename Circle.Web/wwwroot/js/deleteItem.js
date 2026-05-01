@@ -85,6 +85,11 @@ function deletePost(postId) {
             $(`#post-${id}`).fadeOut(300, function () {
                 $(this).remove();
             });
+
+            bootstrap.Modal.getInstance(
+                document.getElementById("postDetailsModal")
+            )?.hide();
+
         },
 
         successText: "Post deleted"

@@ -1,134 +1,155 @@
 ﻿@model Post
+
 @inject UserManager<ApplicationUser> _userManager
 
 @{
-    var signinuserId = Context.Items["CurrentUserId"] as string;
+	var signinuserId = Context.Items["CurrentUserId"] as string;
     var isModal = ViewData["IsModal"] as bool? ?? false;
 }
 
-<article class="post-card" data-postid="@Model.Id">
 
-    <!-- HEADER -->
-    <div class="post-header d-flex align-items-center justify-content-between">
+<article class="post-card" data-postid="@Model.Id" data-userfullname="@Model.User.FullName" id="post-@Model.Id">
 
-        <div class="d-flex align-items-center">
-            <img class="header-img" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
+	<!-- HEADER -->
+	<div class="post-header d-flex align-items-center justify-content-between">
 
-            <div class="ms-3">
-                <div class="fw-bold">@Model.User.FullName</div>
-                <small class="text-muted post-time"
-                       data-time="@Model.CreatedDate.ToString("o")"></small>
-            </div>
-        </div>
+		<div class="d-flex align-items-center">
+			<img class="header-img" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
 
-        <div class="dropdown dropstart">
-            <button class="ellipsis dropdown-toggle" data-bs-toggle="dropdown">
-                <i class="fa-solid fa-ellipsis"></i>
-            </button>
+			<div class="ms-3">
 
-            <ul class="dropdown-menu">
-                <li>
-                    <a class="dropdown-item" role="button" onclick="deletePost(@Model.Id)">
-                        <i class="fa-solid fa-trash-can"></i>
-                        @(Model.UserId == signinuserId ? "Delete" : "Hide") Post
-                    </a>
-                </li>
+				<div class="fw-bold">@Model.User.FullName</div>
+				<small class="text-muted post-time" data-time="@Model.CreatedDate.ToString("o")"></small>
+				@*  "o" = ISO 8601 format
+                            2026-03-28T18:30:00.0000000Z *@
 
-                @if (Model.UserId == signinuserId)
-                {
-                    <li>
-                        <a class="dropdown-item post-visable-btn"
-                           data-postid="@Model.Id">
-                            <i class="fa-solid @(Model.IsPrivate ? "fa-lock-open" : "fa-lock")"></i>
-                            <span>
-                                @(Model.IsPrivate ? "Set As Public" : "Set As Private")
-                            </span>
-                        </a>
-                    </li>
-                }
-                else
-                {
-                    <li>
-                        <a class="dropdown-item report-btn"
-                           data-postid="@Model.Id"
-                           data-bs-toggle="modal"
-                           data-bs-target="#ReportModal">
-                            <i class="fa-regular fa-flag"></i>
-                            Report
-                        </a>
-                    </li>
-                }
-            </ul>
-        </div>
-    </div>
+			</div>
+		</div>
 
-    <!-- CONTENT -->
-    @if (!isModal)
-    {
-        <div class="post-clickable" data-postid="@Model.Id">
-            <div class="post-text">@Html.Raw(Model.Content)</div>
+		<div class="dropdown dropstart">
+			<button class="ellipsis dropdown-toggle" id="postManagement" data-bs-toggle="dropdown" aria-expanded="false">
+				<i class="fa-solid fa-ellipsis"></i>
+			</button>
 
-            @if (!string.IsNullOrWhiteSpace(Model.ImgName))
-            {
-                <div class="post-image">
-                    <img src="~/Uploads/Posts/@Model.ImgName" />
-                </div>
-            }
-        </div>
-    }
-    else
-    {
-        <div class="post-text">@Html.Raw(Model.Content)</div>
+			<ul class="dropdown-menu dropdown-menu-postManagement" aria-labelledby="postManagement" style="inset:14px -11px auto auto">
+				<li>
+					<a class="dropdown-item" role="button" onclick="deletePost(@Model.Id)">
+						<i class="fa-solid fa-trash-can"></i> @(Model.UserId == signinuserId ? "Delete" : "Hide") Post
+					</a>
+				</li>
+				@if (Model.UserId == signinuserId)
+				{
+					<li>
+						<a class="dropdown-item post-visable-btn" data-postid="@Model.Id" href="#">
+							<i class="fa-solid @(Model.IsPrivate ? "fa-lock-open" : "fa-lock")"></i>
+							<span>
+								@(Model.IsPrivate ? "Set As Public" : "Set As Private")
+							</span>
+						</a>
+					</li>
 
-        @if (!string.IsNullOrWhiteSpace(Model.ImgName))
-        {
-            <div class="post-image">
-                <img src="~/Uploads/Posts/@Model.ImgName" />
-            </div>
-        }
-    }
+				}
+				else
+				{
+					<li>
+						<a class="dropdown-item report-btn"
+						   data-postid="@Model.Id"
+						   data-bs-toggle="modal"
+						   data-bs-target="#ReportModal">
+							<i class="fa-regular fa-flag"></i>
+							Report
+						</a>
+					</li>
 
-    <!-- ACTIONS -->
-    <div class="post-actions d-flex justify-content-between">
 
-        <div class="d-flex gap-4">
+				}
 
-            <div class="action like">
-                <form class="like-form">
-                    <input type="hidden" name="PostId" value="@Model.Id" />
-                    <div class="like-section" data-postid="@Model.Id">
-                        <partial name="_LikeAction" model="@Model" />
-                    </div>
-                </form>
-            </div>
+			</ul>
 
-            <div class="action comment">
-                <i class="fa-regular fa-comment-dots"></i>
-                <span class="comments-count-text" data-postid="@Model.Id">
-                    @(Model.Comments?.Count ?? 0)
-                </span>
-            </div>
 
-        </div>
 
-        <div class="action save">
-            <i class="@(Model.Favourites.Any(x => x.UserId == signinuserId) ? "fa-solid" : "fa-regular")
-                      fa-bookmark fav-btn"
-               data-postid="@Model.Id"></i>
-        </div>
-    </div>
+		</div>
 
-    <!-- COMMENT FORM -->
-    <form class="comment-form d-flex gap-2">
-        <partial name="_CommentAction" model="@new CommentVM {
-            PostId = Model.Id,
-            UserProfileImageName = _userManager.GetUserAsync(User).Result?.ImageName
-        }" />
-    </form>
 
-    <!-- COMMENTS -->
-    <div class="comments-container mt-2" data-postid="@Model.Id">
-        <partial name="_CommentsPostContainer" model="@Model" />
-    </div>
+	</div>
+
+	<!-- TEXT -->
+	@if (!isModal)
+{
+
+	<div class="post-clickable" data-postid="@Model.Id">
+	  <div class="post-text">
+		  @Html.Raw(Model.Content)
+	  </div>
+	
+	<!-- IMAGE (optional) -->
+	@if (!string.IsNullOrWhiteSpace(Model.ImgName))
+	{
+		<div class="post-image">
+			<img src="~/Uploads/Posts/@Model.ImgName" />
+		</div>
+	}
+	</div>
+}
+	else
+	{
+	 <div class="post-text">
+		  @Html.Raw(Model.Content)
+	  </div>
+	
+	<!-- IMAGE (optional) -->
+	@if (!string.IsNullOrWhiteSpace(Model.ImgName))
+	{
+		<div class="post-image">
+			<img src="~/Uploads/Posts/@Model.ImgName" />
+		</div>
+	}
+	}
+	<!-- ACTIONS -->
+	<div class="post-actions d-flex justify-content-between align-items-center">
+
+		<div class="d-flex gap-4">
+
+			<div class="action like">
+				<form class="like-form" asp-controller="Post" asp-action="TogglePostLike" method="post">
+					<partial name="_LikeAction" model="@Model" />
+				</form>
+
+			</div>
+
+
+			<div class="action comment">
+				<i class="fa-regular fa-comment-dots"></i>
+				<span id="comments-count-@Model.Id">
+					@(Model.Comments?.Count ?? 0)
+				</span>
+			</div>
+
+		</div>
+
+
+
+		<div class="action save">
+			<i class="@(Model.Favourites.Any(x => x.UserId == signinuserId) ? "fa-solid" : "fa-regular") fa-bookmark  fav-btn" id="fav-btn-@Model.Id" data-postid="@Model.Id"></i>
+		</div>
+
+	</div>
+
+	<!-- COMMENT INPUT -->
+	<form asp-controller="Comment" asp-action="AddComment" method="post"
+		  class="comment-form d-flex align-items-center gap-2">
+
+		<partial name="_CommentAction" model="@new CommentVM {
+                            PostId = Model.Id, UserProfileImageName = _userManager.GetUserAsync(User).Result?.ImageName}" />
+	</form>
+
+
+	@* ///*******//// *@
+	<div class="comments-container mt-2" 
+		 id="@(isModal ? $"modal-comments-{Model.Id}" : $"comments-container-{Model.Id}")" 
+		 data-comments-container="">
+		<partial name="_CommentsPostContainer" model="@Model" />
+	</div>
+
 
 </article>

@@ -265,6 +265,7 @@ namespace Wegoo.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Bio")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -343,6 +344,7 @@ namespace Wegoo.Infrastructure.Migrations
                         {
                             Id = "01978f6e-267c-7c96-b179-d2e08d73f69b",
                             AccessFailedCount = 0,
+                            Bio = "Kol haga tamama… zaheran 😅",
                             ConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@wegoo.com",
