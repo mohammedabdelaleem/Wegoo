@@ -147,7 +147,7 @@
 	@* ///*******//// *@
 	<div class="comments-container mt-2" 
 		 id="@(isModal ? $"modal-comments-{Model.Id}" : $"comments-container-{Model.Id}")" 
-		 data-comments-container="">
+		 data-comments-container>
 		<partial name="_CommentsPostContainer" model="@Model" />
 	</div>
 

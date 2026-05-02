@@ -34,7 +34,15 @@ public class PostController(
         if (post == null)
             return NotFound();
 
-        var html = await this.RenderViewAsync(
+
+
+		post.Comments = post.Comments?
+	                    .OrderByDescending(c => c.CreatedDate)
+	                    .ToList();
+
+
+
+		var html = await this.RenderViewAsync(
             "_SinglePost",
             post,
             true,

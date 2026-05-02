@@ -1,7 +1,8 @@
 ﻿@model Post
 
 <div class="comments-header">
-	<div class="comments-count text-muted mb-1" data-count="@(Model.Comments?.Count ?? 0)">
+	<div class="comments-count text-muted mb-1"
+		 data-count="@(Model.Comments?.Count ?? 0)">
 		@(Model.Comments?.Count ?? 0) comments
 	</div>
 	@if ((Model.Comments?.Count ?? 0) > 3)
@@ -13,7 +14,7 @@
 </div>
 
 <div class="comments-list">
-	@if (Model.Comments != null && Model.Comments.Any())
+	@if (Model.Comments?.Any() == true)
 	{
 		var recentComments = Model.Comments
 		.OrderByDescending(c => c.CreatedDate)
@@ -21,13 +22,12 @@
 		.OrderBy(c => c.CreatedDate);
 
 		foreach (var comment in recentComments)
-		{ ////// null here
+		{
 			<partial name="_SingleComment" model="comment" />
 		}
 	}
+	else
+	{
+		<small class="text-muted no-comments">No comments yet</small>
+	}
 </div>
-
-@if (Model.Comments == null || !Model.Comments.Any())
-{
-	<small class="text-muted no-comments">No comments yet</small>
-}

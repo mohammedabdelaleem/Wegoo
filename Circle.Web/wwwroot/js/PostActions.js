@@ -31,11 +31,9 @@ $(document).on("submit", ".like-form", function (e) {
 
 
 
-
 /////////////////////////////////////////////
 //  ADD COMMENT
 /////////////////////////////////////////////
-
 $(document).on("submit", ".comment-form", function (eo) {
     eo.preventDefault();
 
@@ -43,7 +41,7 @@ $(document).on("submit", ".comment-form", function (eo) {
     let post = form.closest(".post-card");
     let postId = form.find("input[name='PostId']").val();
 
-    let container = post.find("[data-comments-container]");
+    let container = post.find(".comments-container");
     let commentsList = container.find(".comments-list");
 
     if (!commentsList.length) {
@@ -88,23 +86,32 @@ $(document).on("submit", ".comment-form", function (eo) {
         form.find("textarea").val("").css("height", "40px");
 
         let countDiv = container.find(".comments-count");
-        let newCount = (parseInt(countDiv.attr("data-count") || "0") + 1);
 
-        countDiv.attr("data-count", newCount);
-        countDiv.text(newCount + " comments");
+        let count = parseInt(countDiv.attr("data-count"));
+        if (isNaN(count)) count = 0;
 
-        // ✅ sync everywhere
+        let newCount = count + 1;
+
+        //  sync ALL posts (feed + modal)
+        $(`.post-card[data-postid='${postId}']`)
+            .find(".comments-count")
+            .each(function () {
+                $(this)
+                    .attr("data-count", newCount)
+                    .text(newCount + " comments");
+            });
+
+        //  sync icon
         $(`.post-card[data-postid='${postId}']`)
             .find("[id^='comments-count-']")
             .text(newCount);
 
+        // scroll
         if (commentsList[0]) {
             commentsList.scrollTop(commentsList[0].scrollHeight);
         }
 
-        if ($("#postDetailsModal").hasClass("show")) {
-            refreshPostModal(postId);
-       }
+        //  NO refreshPostModal here
 
     }).always(() => {
         submitBtn.prop("disabled", false);
@@ -112,46 +119,67 @@ $(document).on("submit", ".comment-form", function (eo) {
 });
 
 
+
+
+
 /////////////////////////////////////////////
 // 👁 VIEW / HIDE COMMENTS
 /////////////////////////////////////////////
-$(document).on("click", ".view-toggle", function () {
 
+// don't call the server again [GetPostComments, GetRecentComments]
+$(document).on("click", ".view-toggle", function () {
     let btn = $(this);
     let postId = btn.data("postid");
 
-    let container = btn.closest("[data-comments-container]");
+    let container = btn.closest(".comments-container");
     let commentsList = container.find(".comments-list");
-
-    if (!commentsList.length) {
-        console.warn("comments-list not found for post:", postId);
-        return;
-    }
 
     let showingAll = btn.data("showing-all") || false;
 
-    let url = showingAll
-        ? "/Comment/GetRecentComments"
-        : "/Comment/GetPostComments";
+    console.log("container:", container);
+    console.log("showingAll:", showingAll);
 
-    $.get(url, { postId }, function (res) {
+    console.log("psot id :", postId);
 
-        commentsList.html(res);
 
-        btn.text(showingAll ? "View all comments" : "Hide comments");
-        btn.data("showing-all", !showingAll);
 
-        if (commentsList[0]) {
-            commentsList.scrollTop(commentsList[0].scrollHeight);
-        }
+    if (!showingAll) {
+        console.log("CALLING GetPostComments");
+        $.ajax({
+            url: "/Comment/GetPostComments",
+            type: "GET",
+            data: { postId: postId },
+            success: function (result) {
+                commentsList.html(result);
+                btn.text("Hide comments");
+                btn.data("showing-all", true);
+            }
+        });
 
-    });
+    } else {
+        console.log("CALLING GetRecentComments");
+        $.ajax({
+            url: "/Comment/GetRecentComments",
+            type: "GET",
+            data: { postId: postId },
+            success: function (result) {
+                commentsList.html(result);
+                btn.text("View all commentssss");
+                btn.data("showing-all", false);
+            }
+        });
+    }
 });
+
+
+
 
 
 /////////////////////////////////////////////
 // 🗑 DELETE COMMENT
 /////////////////////////////////////////////
+
+
 $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting the comment the time ago for all comments for the post is disapear and show after x miliseconds
     e.preventDefault();
 
@@ -190,24 +218,6 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
 /////////////////////////////////////////////
 // 🔖 FAVOURITE
 /////////////////////////////////////////////
-//$(document).on("click", ".fav-btn", function () {
-
-//  const postId = $(this).data("postid");
-
-//  $.post("/Post/TogglePostFavourite", { PostId: postId }, function (res) {
-
-//    // update ALL icons safely
-//    $(`.fav-btn[data-postid='${postId}']`)
-//      .removeClass("fa-regular fa-solid")
-//      .addClass(res.isFavourite ? "fa-solid" : "fa-regular");
-
-//      if ($("#postDetailsModal").hasClass("show")) {
-//          refreshPostModal(postId);
-//      }  });
-//});
-
-
-
 $(document).on("click", ".fav-btn", function () {
 
     const icon = $(this);
@@ -273,9 +283,82 @@ $(document).on("click", ".post-visable-btn", function (e) {
 /////////////////////////////////////////////
 // 🚩 REPORT
 /////////////////////////////////////////////
+
+//Sometimes dropdown + modal conflict
+$(document).on("click", "[data-bs-toggle='modal']", function () {
+    $('.dropdown-menu').removeClass('show');
+});
+//closes dropdown before modal opens
+
+
+//ONE modal + dynamic PostId ==> inject postId
 $(document).on("click", ".report-btn", function () {
-  const postId = $(this).data("postid");
-  $("#ReportModal input[name='PostId']").val(postId);
+    const postId = $(this).data("postid");
+    $("#ReportModal input[name='PostId']").val(postId);
+});
+
+//Auto focus textarea when modal opens
+$('#ReportModal').on('shown.bs.modal', function () {
+    $(this).find('textarea').focus();
+});
+
+// Disable button while submitting
+$("#reportForm").on("submit", function () {
+    $(this).find("button[type='submit']")
+        .prop("disabled", true)
+        .text("Reporting...");
+});
+
+////////////////////////////////////////////////////////////////
+// hide post from this user
+$(document).on("submit", "#reportForm", function (e) {
+    e.preventDefault();
+
+    var form = $(this);
+    form.find("button[type='submit']").prop("disabled", true);
+
+    var postId = form.find("input[name='PostId']").val();
+    var formData = form.serialize();
+
+    $.ajax({
+        url: "/Report/AddPostReport",
+        type: "POST",
+        data: formData,
+        success: function (res) {
+
+            if (res.alreadyReported) {
+                toastr.error(res.message, "Reported", {
+                    timeOut: 3000,
+                    closeButton: true,
+                    progressBar: true
+                });
+                return;
+            }
+
+            if (res.success) {
+
+                // Hide post smoothly
+                $("#post-" + postId).fadeOut(300, function () {
+                    $(this).remove();
+                });
+
+                // close modal
+                $("#ReportModal").modal("hide");
+
+                toastr.error(res.message, "Reported", {
+                    timeOut: 3000,
+                    closeButton: true,
+                    progressBar: true
+                });
+            }
+        },
+        error: function () {
+            console.log("Error reporting post");
+
+            // 🔁 enable again if failed
+            form.find("button[type='submit']").prop("disabled", false);
+        }
+    });
 });
 
 /////////////////////////////////////////////
