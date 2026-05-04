@@ -7,7 +7,7 @@ namespace Wegoo.Web.ViewModels;
 
 public class RegisterRequestVm
 {
-	[Required, StringLength(50,MinimumLength =2)]
+	[Required, StringLength(50,MinimumLength =3)]
 	public string FullName { get; set; }
 
 	[Required, Length(2, 225), EmailAddress]
@@ -26,6 +26,12 @@ public class RegisterRequestVm
 
 	[Required, Length(2, 225)]
 	public string Phone { get; set; }
+
+	[Required, Length(2, 500)]
+	public string Bio { get; set; }
+
+
+	public string? TempImage { get; set; }
 
 
 	[ValidateNever]

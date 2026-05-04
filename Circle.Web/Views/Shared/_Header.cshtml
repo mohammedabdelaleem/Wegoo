@@ -8,11 +8,12 @@
     <nav class="navbar navbar-light bg-light px-4 my-nav gap-5">
 
         <!-- Logo -->
-        <div class="navbar-brand d-flex align-items-center gap-3">
-            <img src="~/Uploads/images/logo.png" class="my-logo rounded-5" />
-            <h3 class="my-title mb-0 fs-2 ">Wegoo</h3>
-        </div>
-
+        <a asp-controller="Home" asp-action="Index" class="text-decoration-none">
+            <div class="navbar-brand d-flex align-items-center gap-3">
+                <img src="~/Uploads/images/logo.png" class="my-logo rounded-5" />
+                <h3 class="my-title mb-0 fs-2 ">Wegoo</h3>
+            </div>
+        </a>
         <!-- Search -->
         <form class="frm-search flex-grow-1 mx-5 ">
             <div class="position-relative ">
@@ -43,14 +44,15 @@
 
                 <div class="profile-img">
                   <a asp-controller="Account" asp-action="Index" >
-                    <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" class="profile rounded-circle" />
+                    <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" 
+                    class="profile rounded-circle" />
                     </a>
                   </div>
 
                 <!-- Dropdown -->
                 <div class="profile-dropdown">
 
-                    <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-3 overflow-hidden">
 
                         <div>
                            <a asp-controller="Account" asp-action="Index" >

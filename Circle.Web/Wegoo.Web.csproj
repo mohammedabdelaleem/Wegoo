@@ -4,6 +4,7 @@
     <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>a6fa78ba-a034-4d64-b451-36a8f1a09a0a</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,6 +23,7 @@
   <ItemGroup>
     <Folder Include="Views\Post\" />
     <Folder Include="wwwroot\Uploads\Stories\" />
+    <Folder Include="wwwroot\Uploads\Temp\" />
   </ItemGroup>
 
 </Project>

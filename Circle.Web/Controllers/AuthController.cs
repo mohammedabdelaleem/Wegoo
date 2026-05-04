@@ -33,6 +33,12 @@ public class AuthController
 	{
 		if (!ModelState.IsValid)
 		{
+			if (file != null)
+			{
+				var tempImage = await _fileService.UploadImageAsync(file, "Temp", cancellationToken:cancellationToken);
+				model.RegisterReq.TempImage = tempImage; 
+			}
+
 			model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
 			return View(model);
 		}
@@ -40,6 +46,13 @@ public class AuthController
 		if (await _userManager.Users.AnyAsync(x => x.Email == model.RegisterReq.Email, cancellationToken))
 		{
 			ModelState.AddModelError("Email.Duplicate", "This Email Is Found");
+			
+			if (file != null)
+			{
+				var tempImage = await _fileService.UploadImageAsync(file, "Temp", cancellationToken: cancellationToken);
+				model.RegisterReq.TempImage = tempImage;
+			}
+
 			model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
 			return View(model);
 		}
@@ -57,6 +70,7 @@ public class AuthController
 			Email = model.RegisterReq.Email,
 			UserName = model.RegisterReq.Email,
 			PhoneNumber = model.RegisterReq.Phone,
+			Bio= model.RegisterReq.Bio,
 			ImageName = imageName,
 			CreatedAt = DateTime.UtcNow,
 		};
