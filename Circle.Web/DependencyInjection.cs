@@ -59,6 +59,7 @@ public static class DependencyInjection
 		services.AddIdentity<ApplicationUser, ApplicationRole>()
 			.AddEntityFrameworkStores<AppDbContext>()
 				.AddDefaultTokenProviders();
+		/* enabling features like: password reset,email confirmation,change email,2FA codes*/
 
 		services.Configure<IdentityOptions>(options =>
 		{

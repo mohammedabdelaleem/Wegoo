@@ -36,6 +36,14 @@ namespace Wegoo.Infrastructure.Persistance
 			builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
 			base.OnModelCreating(builder);
+
+			////customize the entity table names identity
+			//builder.Entity<ApplicationUser>().ToTable("Users");
+			//builder.Entity<ApplicationRole>().ToTable("Roles");
+			//builder.Entity<IdentityUserRole<string>>().ToTable("UserRoles");
+			//builder.Entity<IdentityUserRole<string>>().ToTable("UserRoles");
+			//builder.Entity<IdentityUserRole<string>>().ToTable("UserRoles");
+
 		}
 
 
