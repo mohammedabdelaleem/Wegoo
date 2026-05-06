@@ -136,3 +136,7 @@ h5 {
   margin-top: 8px;
   font-size: 14px;
 }
+
+.disabled-input:hover {
+    cursor:not-allowed;
+}

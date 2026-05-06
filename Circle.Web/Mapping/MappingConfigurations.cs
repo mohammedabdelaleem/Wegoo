@@ -39,5 +39,9 @@ public class MappingConfigurations : IRegister
             .Ignore(nameof(ApplicationUser.Stories));
 
 
-        }
+		config.NewConfig<UpdateProfileVM, ApplicationUser>()
+			.Ignore(nameof(ApplicationUser.Email));
+
+
+		}
 }

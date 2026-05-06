@@ -13,5 +13,8 @@ public class LoginRequestVm
 	[RegularExpression(RegexPatterns.Password)]
 	public string Password { get; set; }
 
-	
+
+	public  bool RememberMe { get; set; }
+
+
 }

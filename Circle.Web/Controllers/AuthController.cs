@@ -1,5 +1,9 @@
 ﻿
 
+//using System.Security.Claims;
+
+using System.Security.Claims;
+
 namespace Wegoo.Web.Controllers;
 
 public class AuthController
@@ -7,13 +11,15 @@ public class AuthController
 	SignInManager<ApplicationUser> signInManager,
 	RoleManager<ApplicationRole> roleManager,
 	IEmailService emailService,
-	IFileService fileService) : BaseController(userManager)
+	IFileService fileService,
+	AuthenticationService authService) : BaseController(userManager)
 {
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 	private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
 	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
 	private readonly IEmailService _emailService = emailService;
 	private readonly IFileService _fileService = fileService;
+	private readonly AuthenticationService _authService = authService;
 
 	public async Task<IActionResult> Register(string returnUrl = null)
 	{
@@ -29,14 +35,14 @@ public class AuthController
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> Register(RegisterVm model,IFormFile? file, string returnUrl = null, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> Register(RegisterVm model, IFormFile? file, string returnUrl = null, CancellationToken cancellationToken = default)
 	{
 		if (!ModelState.IsValid)
 		{
 			if (file != null)
 			{
-				var tempImage = await _fileService.UploadImageAsync(file, "Temp", cancellationToken:cancellationToken);
-				model.RegisterReq.TempImage = tempImage; 
+				var tempImage = await _fileService.UploadImageAsync(file, "Temp", cancellationToken: cancellationToken);
+				model.RegisterReq.TempImage = tempImage;
 			}
 
 			model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
@@ -46,7 +52,7 @@ public class AuthController
 		if (await _userManager.Users.AnyAsync(x => x.Email == model.RegisterReq.Email, cancellationToken))
 		{
 			ModelState.AddModelError("Email.Duplicate", "This Email Is Found");
-			
+
 			if (file != null)
 			{
 				var tempImage = await _fileService.UploadImageAsync(file, "Temp", cancellationToken: cancellationToken);
@@ -58,10 +64,10 @@ public class AuthController
 		}
 
 
-		string imageName=string.Empty;
+		string imageName = string.Empty;
 		if (file != null)
-			 imageName = await _fileService.UploadImageAsync(file, "Users", cancellationToken: cancellationToken);
-		
+			imageName = await _fileService.UploadImageAsync(file, "Users", cancellationToken: cancellationToken);
+
 
 		// create new user
 		var user = new ApplicationUser
@@ -70,7 +76,7 @@ public class AuthController
 			Email = model.RegisterReq.Email,
 			UserName = model.RegisterReq.Email,
 			PhoneNumber = model.RegisterReq.Phone,
-			Bio= model.RegisterReq.Bio,
+			Bio = model.RegisterReq.Bio,
 			ImageName = imageName,
 			CreatedAt = DateTime.UtcNow,
 		};
@@ -145,7 +151,6 @@ public class AuthController
 		return View("ConfirmEmailFailed");
 	}
 
-
 	public IActionResult Login(string returnUrl = null)
 	{
 		ViewBag.ReturnUrl = returnUrl;
@@ -175,18 +180,22 @@ public class AuthController
 			await _userManager.SetLockoutEnabledAsync(user, true);
 		}
 
+		// adding fullname to user claims ==> logged in user has full name at his claims 
+		await _authService.UpdateUserClaimsAsync(user);	
+		
+
 		var loginResult = await _signInManager.PasswordSignInAsync(
-			user.UserName!,
-			request.Password,
-			isPersistent: true,   // Keep the user logged in
-			lockoutOnFailure: true // Count failed attempts toward lockout
-		);
+				user.UserName!,
+				request.Password,
+				isPersistent: request.RememberMe,   // Keep the user logged in if and only if he want this
+				lockoutOnFailure: true // Count failed attempts toward lockout
+			);
 
 		if (loginResult.Succeeded)
 		{
 
-	  if(await _userManager.IsInRoleAsync(user,DefaultRoles.Admin))
-		return RedirectToAction("Index","Home", new {area=DefaultRoles.Admin});
+			if (await _userManager.IsInRoleAsync(user, DefaultRoles.Admin))
+				return RedirectToAction("Index", "Home", new { area = DefaultRoles.Admin });
 
 			return string.IsNullOrEmpty(returnUrl) ? Redirect("~/") : Redirect(returnUrl);
 		}
@@ -217,11 +226,11 @@ public class AuthController
 		return View(request);
 	}
 
-
+	
 	public async Task<IActionResult> Logout()
 	{
 		await _signInManager.SignOutAsync();
-		return Redirect("~/");
+		return RedirectToAction(nameof(Login));
 	}
 
 	public IActionResult AccessDenied()

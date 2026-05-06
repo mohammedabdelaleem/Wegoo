@@ -44,6 +44,7 @@ public static class DependencyInjection
 		services.AddScoped<IFileService, FileService>();
 
 		services.AddScoped<IUnitOfWork, UnitOfWork>();
+		services.AddScoped<AuthenticationService>();
 		#endregion
 
 
@@ -54,7 +55,7 @@ public static class DependencyInjection
 
 	private static IServiceCollection AddAuthConfig(this IServiceCollection services, IConfiguration configuration)
 	{
-
+		//services.ConfigureApplicationCookie(
 
 		services.AddIdentity<ApplicationUser, ApplicationRole>()
 			.AddEntityFrameworkStores<AppDbContext>()
@@ -77,7 +78,7 @@ public static class DependencyInjection
 			options.Lockout.MaxFailedAccessAttempts = 3;
 			options.Lockout.AllowedForNewUsers = true;
 
-
+			
 		});
 
 
@@ -118,7 +119,7 @@ public static class DependencyInjection
 
 			option.Cookie.Name = "Cookie";
 			option.Cookie.HttpOnly = true;
-			option.ExpireTimeSpan = TimeSpan.FromMinutes(800);
+			option.ExpireTimeSpan = TimeSpan.FromDays(7);
 			option.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
 			option.SlidingExpiration = true;
 		});
