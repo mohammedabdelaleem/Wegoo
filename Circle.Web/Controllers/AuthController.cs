@@ -238,7 +238,7 @@ public class AuthController
 		return RedirectToAction(nameof(Login));
 	}
 
-
+	//todo: linking emails for the same user 
 	public async Task<IActionResult> ExternalLogin(string provider)
 	{
         
