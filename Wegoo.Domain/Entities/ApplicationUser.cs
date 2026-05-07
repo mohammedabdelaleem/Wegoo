@@ -16,7 +16,7 @@ public class ApplicationUser : IdentityUser
 
 
 	[Display(Name = "Image Name")]
-	public string ImageName { get; set; } = string.Empty;
+	public string ImageName { get; set; } = "profile.jpg";
 
 	public bool IsDisabled { get; set; }
 

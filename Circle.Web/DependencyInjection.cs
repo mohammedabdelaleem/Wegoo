@@ -150,6 +150,16 @@ public static class DependencyInjection
                 options.ClientId = configuration["Auth:GitHub:ClientId"] ?? "";
                 options.ClientSecret = configuration["Auth:GitHub:ClientSecret"] ?? "";
                 options.CallbackPath = "/signin-github";
+            })
+			.AddFacebook(options =>
+            {
+
+                //var id = configuration["Auth:GitHub:ClientId"] ?? "";
+                //var id2 = configuration["Auth:GitHub:ClientSecret"] ?? "";
+
+                options.ClientId = configuration["Auth:Facebook:ClientId"] ?? "";
+                options.ClientSecret = configuration["Auth:Facebook:ClientSecret"] ?? "";
+                options.CallbackPath = "/signin-facebook";
             });
 
         return services;

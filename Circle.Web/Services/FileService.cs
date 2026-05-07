@@ -14,7 +14,7 @@ public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 			Directory.CreateDirectory(uploadedPath);
 
 		// Delete old file if provided
-		if (!string.IsNullOrEmpty(oldFileName))
+		if (!string.IsNullOrEmpty(oldFileName) && oldFileName.ToLower()!= "profile.jpg".ToLower())
 		{
 			var oldFilePath = Path.Combine(uploadedPath, oldFileName);
 			if (File.Exists(oldFilePath))

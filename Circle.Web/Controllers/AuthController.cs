@@ -72,19 +72,21 @@ public class AuthController
 		string imageName = string.Empty;
 		if (file != null)
 			imageName = await _fileService.UploadImageAsync(file, "Users", cancellationToken: cancellationToken);
+		else
+			imageName = "profile.jpg";
+		
 
-
-		// create new user
-		var user = new ApplicationUser
-		{
-			FullName = model.RegisterReq.FullName,
-			Email = model.RegisterReq.Email,
-			UserName = model.RegisterReq.Email,
-			PhoneNumber = model.RegisterReq.Phone,
-			Bio = model.RegisterReq.Bio,
-			ImageName = imageName,
-			CreatedAt = DateTime.UtcNow,
-		};
+			// create new user
+			var user = new ApplicationUser
+			{
+				FullName = model.RegisterReq.FullName,
+				Email = model.RegisterReq.Email,
+				UserName = model.RegisterReq.Email,
+				PhoneNumber = model.RegisterReq.Phone,
+				Bio = model.RegisterReq.Bio,
+				ImageName = imageName,
+				CreatedAt = DateTime.UtcNow,
+			};
 
 		var result = await _userManager.CreateAsync(user, model.RegisterReq.Password);
 
@@ -239,13 +241,12 @@ public class AuthController
 	}
 
 	//todo: linking emails for the same user 
+	//todo:facebook when i return into home ; i need my phone where all accounts found 
 	public async Task<IActionResult> ExternalLogin(string provider)
 	{
-        
         var redirectUrl = Url.Action(action: nameof(ExternalLoginCallback), controller: "Auth");  
 		var properties = _signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl); 
 		
-
         return Challenge(properties, provider); 
     }
 
@@ -293,9 +294,9 @@ public class AuthController
                 return RedirectToAction(nameof(Login));
 
             
-            await _userManager.AddLoginAsync(user, info);
+            await _userManager.AddLoginAsync(user, info); // insert into AspNetUserLogins
 
-           
+
             await _userManager.AddToRoleAsync(user, DefaultRoles.Member);
             await _userManager.AddClaimAsync(user,
                 new Claim(SharedData.CustomeClaims.FullName, user.FullName));

@@ -775,7 +775,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Comments");
+                    b.ToTable("Comments", (string)null);
 
                     b.HasData(
                         new
@@ -1135,7 +1135,7 @@ namespace Wegoo.Infrastructure.Migrations
                     b.HasIndex("UserId", "PostId")
                         .IsUnique();
 
-                    b.ToTable("Favourites");
+                    b.ToTable("Favourites", (string)null);
 
                     b.HasData(
                         new
@@ -1482,7 +1482,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Hashtags");
+                    b.ToTable("Hashtags", (string)null);
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.HiddenPost", b =>
@@ -1517,7 +1517,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasIndex("UserId", "PostId");
 
-                    b.ToTable("HiddenPosts");
+                    b.ToTable("HiddenPosts", (string)null);
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Like", b =>
@@ -1551,7 +1551,7 @@ namespace Wegoo.Infrastructure.Migrations
                     b.HasIndex("UserId", "PostId")
                         .IsUnique();
 
-                    b.ToTable("Likes");
+                    b.ToTable("Likes", (string)null);
 
                     b.HasData(
                         new
@@ -1912,7 +1912,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Posts");
+                    b.ToTable("Posts", (string)null);
 
                     b.HasData(
                         new
@@ -2065,7 +2065,7 @@ namespace Wegoo.Infrastructure.Migrations
                     b.HasIndex("HashtagId", "PostId")
                         .IsUnique();
 
-                    b.ToTable("PostHashtags");
+                    b.ToTable("PostHashtags", (string)null);
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Report", b =>
@@ -2103,7 +2103,7 @@ namespace Wegoo.Infrastructure.Migrations
                     b.HasIndex("UserId", "PostId")
                         .IsUnique();
 
-                    b.ToTable("Reports");
+                    b.ToTable("Reports", (string)null);
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Story", b =>
@@ -2138,7 +2138,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Stories");
+                    b.ToTable("Stories", (string)null);
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.ApplicationRole", b =>
