@@ -8,12 +8,12 @@ using System.Threading.Tasks;
 using Wegoo.Domain.Entities;
 
 namespace Wegoo.Utilities.Abstractions.Consts;
-public class AuthenticationService
+public class AuthService
 {
 	private readonly UserManager<ApplicationUser> _userManager;
 	private readonly SignInManager<ApplicationUser> _signInManager;
 
-	public AuthenticationService(
+	public AuthService(
 		UserManager<ApplicationUser> userManager,
 		SignInManager<ApplicationUser> signInManager)
 	{

@@ -154,15 +154,15 @@
 
 							<span class="text-muted">Or continue with</span>
 							<div class="d-flex gap-2 mt-3">
-								<button type="button" class="btn btn-outline-primary w-50">
+								<a asp-controller="Auth" asp-action="ExternalLogin" asp-route-provider="Google" class="btn btn-outline-primary w-50">
 									<i class="fa-brands fa-google me-2"></i>Google
-								</button>
-								<button type="button" class="btn btn-dark w-50">
+								</a>
+								<a asp-controller="Auth" asp-action="ExternalLogin" asp-route-provider="GitHub" class="btn btn-dark w-50">
 									<i class="fa-brands fa-github me-2"></i>GitHub
-								</button>
-								<button type="button" class="btn btn-primary w-50">
-									<i class="fa-brands fa-facebook me-2"></i>facebook
-								</button>
+								</a>
+								<a asp-controller="Auth" asp-action="ExternalLogin" asp-route-provider="Facebook" class="btn btn-primary w-50">
+									<i class="fa-brands fa-facebook me-2"></i>Facebook
+								</a>
 							</div>
 						</div>
 					</form>

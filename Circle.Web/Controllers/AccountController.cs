@@ -17,12 +17,12 @@ public class AccountController(
     UserManager<ApplicationUser> userManager,
     IFileService fileService,
     AppDbContext appDbContext,
-    AuthenticationService authService) : BaseController(userManager)
+    AuthService authService) : BaseController(userManager)
 {
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IFileService _fileService = fileService;
     private readonly AppDbContext _context = appDbContext;
-	private readonly AuthenticationService _authService = authService;
+	private readonly AuthService _authService = authService;
 
 	public async Task<IActionResult> Index()
     {

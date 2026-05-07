@@ -2,7 +2,12 @@
 
 //using System.Security.Claims;
 
+using Humanizer;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.Elfie.Serialization;
 using System.Security.Claims;
+using System.Security.Principal;
 
 namespace Wegoo.Web.Controllers;
 
@@ -12,14 +17,14 @@ public class AuthController
 	RoleManager<ApplicationRole> roleManager,
 	IEmailService emailService,
 	IFileService fileService,
-	AuthenticationService authService) : BaseController(userManager)
+	AuthService authService) : BaseController(userManager)
 {
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 	private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
 	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
 	private readonly IEmailService _emailService = emailService;
 	private readonly IFileService _fileService = fileService;
-	private readonly AuthenticationService _authService = authService;
+	private readonly AuthService _authService = authService;
 
 	public async Task<IActionResult> Register(string returnUrl = null)
 	{
@@ -233,7 +238,76 @@ public class AuthController
 		return RedirectToAction(nameof(Login));
 	}
 
-	public IActionResult AccessDenied()
+
+	public async Task<IActionResult> ExternalLogin(string provider)
+	{
+        
+        var redirectUrl = Url.Action(action: nameof(ExternalLoginCallback), controller: "Auth");  
+		var properties = _signInManager.ConfigureExternalAuthenticationProperties(provider, redirectUrl); 
+		
+
+        return Challenge(properties, provider); 
+    }
+
+    public async Task<IActionResult> ExternalLoginCallback()
+    {
+        var info = await _signInManager.GetExternalLoginInfoAsync();
+
+        if (info == null)
+            return RedirectToAction(nameof(Login));
+
+        var provider = info.LoginProvider;
+        var providerKey = info.ProviderKey;
+
+      
+        var user = await _userManager.FindByLoginAsync(provider, providerKey);
+
+        if (user == null)
+        {
+            // Try get email : problem with github ==> null
+            var email = info.Principal.FindFirstValue(ClaimTypes.Email);
+
+            // fallback if null
+            if (string.IsNullOrEmpty(email))
+            {
+                email = $"{providerKey}@{provider}.local";
+                //I don’t have a real email, so I’ll generate a safe internal one
+                //your REAL identity is this: (provider, providerKey) NOT email. 
+                //Email is just: UI field ,optional metadata
+                //Later: ask user to add real email(optional) ;Instead of forcing it during OAuth - GitHub ≠ guaranteed email provider
+            }
+
+
+            user = new ApplicationUser
+            {
+                Email = email,
+                UserName = email,
+                FullName = info.Principal.FindFirstValue(ClaimTypes.Name),
+                EmailConfirmed = true,
+                CreatedAt = DateTime.UtcNow,
+            };
+
+            var result = await _userManager.CreateAsync(user);
+
+            if (!result.Succeeded)
+                return RedirectToAction(nameof(Login));
+
+            
+            await _userManager.AddLoginAsync(user, info);
+
+           
+            await _userManager.AddToRoleAsync(user, DefaultRoles.Member);
+            await _userManager.AddClaimAsync(user,
+                new Claim(SharedData.CustomeClaims.FullName, user.FullName));
+        }
+
+
+        await _signInManager.SignInAsync(user, isPersistent: false);
+
+        return RedirectToAction("Index", "Home");
+    }
+
+    public IActionResult AccessDenied()
 	{
 		return View();
 	}

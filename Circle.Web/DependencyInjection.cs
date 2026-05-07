@@ -31,7 +31,11 @@ public static class DependencyInjection
 		services.AddApplicationCookieConfig();
 
 
-		services.AddOptions<EmailSettings>()
+		// adding external authentication like google - github - facebook
+		services.AddExternalAuthentication(configuration);
+
+
+        services.AddOptions<EmailSettings>()
 					.BindConfiguration(nameof(EmailSettings))
 					.ValidateDataAnnotations()
 					.ValidateOnStart();
@@ -44,7 +48,7 @@ public static class DependencyInjection
 		services.AddScoped<IFileService, FileService>();
 
 		services.AddScoped<IUnitOfWork, UnitOfWork>();
-		services.AddScoped<AuthenticationService>();
+		services.AddScoped<AuthService>();
 		#endregion
 
 
@@ -110,7 +114,7 @@ public static class DependencyInjection
 		return services;
 	}
 
-	private static IServiceCollection AddApplicationCookieConfig(this IServiceCollection services)
+	private static IServiceCollection AddApplicationCookieConfig(this IServiceCollection services )
 	{
 		services.ConfigureApplicationCookie(option =>
 		{
@@ -127,7 +131,31 @@ public static class DependencyInjection
 		return services;
 	}
 
-	private static IServiceCollection AddMappsterrConfig(this IServiceCollection services)
+
+    private static IServiceCollection AddExternalAuthentication(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+			.AddGoogle(options =>
+			{
+                options.ClientId = configuration["Auth:Google:ClientId"]??"";
+				options.ClientSecret = configuration["Auth:Google:ClientSecret"] ??"";
+				options.CallbackPath = "/signin-google";
+			})
+			.AddGitHub(options =>
+            {
+
+				//var id = configuration["Auth:GitHub:ClientId"] ?? "";
+				//var id2 = configuration["Auth:GitHub:ClientSecret"] ?? "";
+
+                options.ClientId = configuration["Auth:GitHub:ClientId"] ?? "";
+                options.ClientSecret = configuration["Auth:GitHub:ClientSecret"] ?? "";
+                options.CallbackPath = "/signin-github";
+            });
+
+        return services;
+    }
+
+    private static IServiceCollection AddMappsterrConfig(this IServiceCollection services)
 	{
 		var mappingConfigurations = TypeAdapterConfig.GlobalSettings;
 		mappingConfigurations.Scan(Assembly.GetExecutingAssembly());
