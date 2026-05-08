@@ -8,8 +8,10 @@
 
 <div data-bs-toggle="modal" data-bs-target="#createStatusModal"
      class="create-post d-flex align-items-center p-2 border rounded" style="cursor:pointer; gap:10px;">
-
-    <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" class="post-avatar rounded-circle" width="50" height="50" />
+   
+     <a asp-controller="User" asp-action="Details" asp-route-userId="Model.UserId">
+      <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" class="post-avatar rounded-circle" width="50" height="50" />
+    </a>
 
     <div class="post-input flex-grow-1 border rounded-pill px-3 py-2 text-muted">
         What do you have in mind?

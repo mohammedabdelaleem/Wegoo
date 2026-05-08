@@ -1,4 +1,5 @@
 ﻿using Wegoo.Application.Interfaces;
+using Wegoo.Domain.Entities.NessessaryVM;
 
 namespace Wegoo.Infrastructure.Repository;
 public class PostRepository : GenericRepository<Post>, IPostRepository
@@ -10,7 +11,7 @@ public class PostRepository : GenericRepository<Post>, IPostRepository
 		this._context = context;
 	}
 
-    public async Task<List<Post>> GetAllUserPostFavouritesAsync(string userId, CancellationToken cancellationToken)
+    public async Task<List<PostFavouriteCreationVM>> GetAllUserPostFavouritesAsync(string userId, CancellationToken cancellationToken)
     {
         var userFavourites = await _context.Favourites
 			    .AsNoTracking()
@@ -18,8 +19,11 @@ public class PostRepository : GenericRepository<Post>, IPostRepository
                 .Include(x => x.Post)
                 .ThenInclude(x => x.User)
                 .OrderByDescending(x => x.CreatedDate)
-                .Select(x=>x.Post)
+                .Select(x=>new PostFavouriteCreationVM {Post= x.Post,FavouriteTime= x.CreatedDate })
 				.ToListAsync(cancellationToken) ?? [];
+
+
+
 
 		return userFavourites;
     }

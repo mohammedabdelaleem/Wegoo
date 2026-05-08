@@ -3,6 +3,7 @@
 @inject UserManager<ApplicationUser> _userManager
 
 @{
+	var signinuser = Context.Items["CurrentUser"] as ApplicationUser;
 	var signinuserId = Context.Items["CurrentUserId"] as string;
     var isModal = ViewData["IsModal"] as bool? ?? false;
 }
@@ -13,19 +14,22 @@
 	<!-- HEADER -->
 	<div class="post-header d-flex align-items-center justify-content-between">
 
+<a asp-controller="User" asp-action="Details" asp-route-userId="@Model.UserId" class="text-decoration-none">
 		<div class="d-flex align-items-center">
-			<img class="header-img" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
+			
+			  <img class="header-img" src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")" />
+		
 
 			<div class="ms-3">
 
-				<div class="fw-bold">@Model.User.FullName</div>
+				<div class="fw-bold text-dark">@Model.User.FullName</div>
 				<small class="text-muted post-time" data-time="@Model.CreatedDate.ToString("o")"></small>
 				@*  "o" = ISO 8601 format
                             2026-03-28T18:30:00.0000000Z *@
 
 			</div>
 		</div>
-
+			</a>
 		<div class="dropdown dropstart">
 			<button class="ellipsis dropdown-toggle" id="postManagement" data-bs-toggle="dropdown" aria-expanded="false">
 				<i class="fa-solid fa-ellipsis"></i>
@@ -140,7 +144,7 @@
 		  class="comment-form d-flex align-items-center gap-2">
 
 		<partial name="_CommentAction" model="@new CommentVM {
-                            PostId = Model.Id, UserProfileImageName = _userManager.GetUserAsync(User).Result?.ImageName}" />
+                            PostId = Model.Id, UserProfileImageName = signinuser.ImageName,UserId=signinuserId }" />
 	</form>
 
 

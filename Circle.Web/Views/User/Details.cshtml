@@ -1,0 +1,246 @@
+﻿@model UserDetailsVM
+
+@{
+    ViewData["Title"] = "User Details Page";
+    var signInUserId = Context.Items["CurrentUserId"] as string;
+}
+
+<div class="container-fluid">
+    <div class="row">
+
+      
+        <div class="col-lg-2 px-0">
+            <partial name="_Sidebar" model="SidebarOptions.Feed" />
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="col-lg-10">
+
+            <!-- PROFILE HEADER -->
+            <div class="profile-header card border-0 shadow-sm rounded-4 p-4 mt-3 mb-4">
+
+                <div class="d-flex align-items-center gap-4 flex-wrap">
+
+                    <!-- PROFILE IMAGE -->
+                    <div class="profile-avatar">
+                        <img src="~/Uploads/Users/@(Model.User.ImageName ?? "x.png")"
+                             class="rounded-circle"
+                             alt="Profile Image" />
+                    </div>
+
+                    <!-- USER INFO -->
+                    <div class="flex-grow-1">
+
+                        <h3 class="fw-bold mb-1">
+                            @Model.User.FullName
+                        </h3>
+
+                        <p class="text-muted mb-3">
+                            @Model.User.UserName
+                        </p>
+
+                        <!-- STATS -->
+                        <div class="d-flex gap-4 flex-wrap">
+
+                            <div>
+                                <span class="fw-bold">
+                                    @(Model.Posts?.Count() ?? 0)
+                                </span>
+                                <span class="text-muted">Posts</span>
+                            </div>
+
+                            <div>
+                                <span class="fw-bold">245</span>
+                                <span class="text-muted">Followers</span>
+                            </div>
+
+                            <div>
+                                <span class="fw-bold">180</span>
+                                <span class="text-muted">Following</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- ACTION BUTTON -->
+                    @if (Model.User.Id != signInUserId)
+                   {
+                     <div>
+                        <button class="btn btn-dark rounded-pill px-4">
+                            Follow
+                        </button>
+                    </div>
+                   }
+
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="row g-2">
+
+                <!-- POSTS -->
+                <div class="col-lg-8">
+
+                    <partial name="_Posts"
+                             model="@new HomeVM { Posts = Model.Posts , ShowCreateFirstPost=false}" />
+
+                </div>
+
+                <!-- RIGHT SIDEBAR -->
+                <div class="col-lg-4">
+
+                    <div class="right-sidebar sticky-top" style="top:20px;">
+
+                        <partial name="_Followers" />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<partial name="_CreatePost" model="new PostVM()" />
+
+
+
+<style>
+
+    .profile-header {
+        background: #fff;
+    }
+
+    .profile-avatar img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border: 4px solid #f1f1f1;
+    }
+
+    @@media(max-width:768px) {
+
+        .profile-header {
+            text-align: center;
+        }
+
+            .profile-header .d-flex {
+                justify-content: center;
+            }
+
+        .profile-avatar img {
+            width: 90px;
+            height: 90px;
+        }
+    }
+
+</style>
+
+@section Scripts {
+    <script src="~/js/sidebar.js"></script>
+    <script src="~/js/post.js"></script>
+    <script src="~/js/timeago.js"></script>
+    <script src="~/js/PostActions.js"></script>
+
+    <script src="~/js/deleteItem.js"></script>
+
+
+}
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* @model UserDetailsVM
+
+@{
+    ViewData["Title"] = "User Details Page";
+    // var signInUser = Context.Items["CurrentUser"] as ApplicationUser;
+}
+
+<div class="row">
+
+    <div class="col-md-2 p-0 ">
+        <partial name="_Sidebar" model="SidebarOptions.Feed" />
+    </div>
+
+
+  <div class="row col-md-10">
+
+
+
+
+       
+
+        <div class=" row col-md-12 d-flex align-items-center justify-content-start gap-2">
+
+            <!-- avatar -->
+          <img src="#" alt="Alternate Text" />
+            
+
+            <!-- User info -->
+            <div>
+                <p class="mb-0 fw-bold">@Model.User.FullName</p>
+                <p class="text-muted">@Model.User.UserName</p>
+            </div>
+
+        </div>
+
+        <div class="row col-md-12">
+
+            <div class="col-md-6">
+
+
+                
+                <partial name="_Posts" model="@new HomeVM { Posts = Model.Posts }" />
+
+
+            </div>
+
+            <div class="col-md-4 py-2 ">
+
+                <div class="right-sidebar">
+
+                 
+                    <partial name="_Followers" />
+
+                </div>
+
+            </div>
+
+        </div>
+  </div>
+   
+
+
+
+
+   
+</div>
+
+
+
+@section Scripts {
+    <script src="~/js/sidebar.js"></script>
+    <script src="~/js/post.js"></script>
+    <script src="~/js/timeago.js"></script>
+    <script src="~/js/PostActions.js"></script>
+
+    <script src="~/js/deleteItem.js"></script>
+
+
+} *@

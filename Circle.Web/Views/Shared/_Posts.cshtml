@@ -1,4 +1,5 @@
 ﻿@model HomeVM
+
 @inject UserManager<ApplicationUser> _userManager
 
 @{
@@ -16,13 +17,18 @@
 			</div>
 
 			<h5>No posts yet</h5>
-			<p class="text-muted">
+
+			@if (Model.ShowCreateFirstPost)
+			{
+				<p class="text-muted">
 				Be the first to share something with your friends 🚀
 			</p>
 
 			<button class="btn btn-primary mt-2" id="openPostModalBtn" data-bs-toggle="modal" data-bs-target="#createStatusModal">
 				Create your first post
 			</button>
+			}
+			
 
 		</div>
 	}

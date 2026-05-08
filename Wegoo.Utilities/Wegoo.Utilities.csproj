@@ -19,11 +19,16 @@
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
 	<PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="9.0.0" />
+	<PackageReference Include="SharpGrip.FluentValidation.AutoValidation.Mvc" Version="2.0.0" />
 	<PackageReference Include="Stripe.net" Version="49.0.0" />
   </ItemGroup>
   
   <ItemGroup>
     <ProjectReference Include="..\Wegoo.Domain\Wegoo.Domain.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Folder Include="Abstractions\Contracts\" />
   </ItemGroup>
 
 </Project>

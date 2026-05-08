@@ -44,7 +44,7 @@ public class CommentController(
              c => c.PostId == postId,
             include: q => q.Include(x => x.User),
             orderByExpression: x => x.CreatedDate,
-            order: SharedData.OrderBy.Ascending,
+            order: SharedData.OrderBy.Descending,
             cancellationToken: cancellationToken
         );
 

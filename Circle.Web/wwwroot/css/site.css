@@ -466,10 +466,11 @@ header {
 
 /* Avatar */
 .header-img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #869498;
 }
 
 /* Ellipsis */

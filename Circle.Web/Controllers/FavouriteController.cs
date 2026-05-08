@@ -18,7 +18,8 @@ public class FavouriteController(
     public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {
 		var userId = User.GetUserId()!;
-        var favouritePostsForUser = await _unitOfWork.Post.GetAllUserPostFavouritesAsync(userId, cancellationToken);
+        var favouritePostsForUser = 
+            await _unitOfWork.Post.GetAllUserPostFavouritesAsync(userId, cancellationToken);
         return View(favouritePostsForUser);
     }
 }

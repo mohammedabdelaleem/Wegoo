@@ -9,7 +9,7 @@
   <ItemGroup>
 	<PackageReference Include="Microsoft.AspNetCore.Identity" Version="2.3.1" />
 	<PackageReference Include="Microsoft.Extensions.Identity.Stores" Version="9.0.9" />
-	<FrameworkReference Include="Microsoft.AspNetCore.App"  />
+	<FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   
 </Project>

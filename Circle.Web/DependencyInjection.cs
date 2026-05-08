@@ -4,12 +4,13 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
-using Wegoo.Infrastructure.Repository;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Persistance;
+using Wegoo.Infrastructure.Repository;
 using Wegoo.Mvc.Services;
 using Wegoo.Utilities.Abstractions.Consts;
+using Wegoo.Web.Services;
 
 namespace Wegoo.Mvc;
 
@@ -46,8 +47,9 @@ public static class DependencyInjection
 		#region Adding Custome Services
 		services.AddTransient<IEmailService, EmailService>();
 		services.AddScoped<IFileService, FileService>();
+        services.AddScoped<IUserService, UserService>();
 
-		services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 		services.AddScoped<AuthService>();
 		#endregion
 

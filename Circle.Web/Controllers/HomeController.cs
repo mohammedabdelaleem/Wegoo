@@ -43,8 +43,9 @@ namespace Wegoo.Web.Controllers
 		   include: q => q.Include(x => x.User)
 					   .Include(x => x.Likes)
 					   .Include(x => x.Favourites)
-					   .Include(x => x.Comments.OrderByDescending(c => c.CreatedDate))
-						.ThenInclude(x => x.User),
+                       .Include(p => p.Comments
+						   .OrderByDescending(c => c.CreatedDate))
+						   .ThenInclude(c => c.User),
 
 		   orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending
 			,

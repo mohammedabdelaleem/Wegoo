@@ -16,12 +16,12 @@
 <div class="comments-list">
 	@if (Model.Comments?.Any() == true)
 	{
-		var recentComments = Model.Comments
-		.OrderByDescending(c => c.CreatedDate)
-		.Take(3)
-		.OrderBy(c => c.CreatedDate);
+		@* var recentComments = Model.Comments; *@
+		@* .OrderByDescending(c => c.CreatedDate)
+		.Take(3); *@
+		@* .OrderBy(c => c.CreatedDate); *@
 
-		foreach (var comment in recentComments)
+		foreach (var comment in Model.Comments)
 		{
 			<partial name="_SingleComment" model="comment" />
 		}

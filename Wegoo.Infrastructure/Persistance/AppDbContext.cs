@@ -19,7 +19,8 @@ namespace Wegoo.Infrastructure.Persistance
 		public DbSet<Hashtag> Hashtags { get; set; }
 		public DbSet<PostHashtag> PostHashtags { get; set; }
 
-		protected override void OnModelCreating(ModelBuilder builder)
+        public DbSet<ApplicationUser> Users { get; set; }
+        protected override void OnModelCreating(ModelBuilder builder)
 		{
 
 			// change on delete behaviour
