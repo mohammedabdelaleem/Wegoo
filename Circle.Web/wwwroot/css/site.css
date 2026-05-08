@@ -365,16 +365,25 @@ header {
     }
 
 
-
+/*
+  ======================
+ Friends
+  ======================
+*/
+.friend-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid #212121;
+}
 /*
   ======================
   Create Post section
   ======================
 */
-
 .heart-btn {
-    border: unset;
-    background: unset;
+  border: unset;
+  background: unset;
 }
 
 .create-post {
