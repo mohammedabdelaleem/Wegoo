@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Abstractions\Contracts\**" />
+    <EmbeddedResource Remove="Abstractions\Contracts\**" />
+    <None Remove="Abstractions\Contracts\**" />
+  </ItemGroup>
+
+  <ItemGroup>
 	<PackageReference Include="Mapster" Version="7.4.0" />
 	<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="9.0.9" />
 	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
@@ -25,10 +31,6 @@
   
   <ItemGroup>
     <ProjectReference Include="..\Wegoo.Domain\Wegoo.Domain.csproj" />
-  </ItemGroup>
-  
-  <ItemGroup>
-    <Folder Include="Abstractions\Contracts\" />
   </ItemGroup>
 
 </Project>

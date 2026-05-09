@@ -10,7 +10,7 @@
     <div class="comment-body">
         <div class="comment-bubble">
             <div class="fw-bold comment-user  " >
-                <a asp-controller="User" asp-action="Details" asp-route-userId="Model.UserId">@Model.User.FullName</a>
+                <a asp-controller="User" asp-action="Details" asp-route-userId="@Model.UserId">@Model.User.FullName</a>
             </div>
             <div class="comment-text " style="padding-top:3px">@Model.Content</div>
         </div>

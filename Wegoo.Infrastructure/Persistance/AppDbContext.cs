@@ -18,8 +18,12 @@ namespace Wegoo.Infrastructure.Persistance
 		public DbSet<HiddenPost> HiddenPosts { get; set; }
 		public DbSet<Hashtag> Hashtags { get; set; }
 		public DbSet<PostHashtag> PostHashtags { get; set; }
+		public DbSet<Friendship> Friendships { get; set; }
+		public DbSet<FriendshipRequest> FriendshipRequests { get; set; }
 
         public DbSet<ApplicationUser> Users { get; set; }
+
+
         protected override void OnModelCreating(ModelBuilder builder)
 		{
 

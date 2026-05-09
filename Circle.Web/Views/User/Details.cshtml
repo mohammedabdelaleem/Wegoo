@@ -91,15 +91,9 @@
 
                     <div class="right-sidebar sticky-top" style="top:20px;">
 
-                      
-
-
-
-
-
                         <div class="widget">
 
-                            <h6 class="widget-title"><i class="fa-solid fa-user-group"></i>Friends</h6>
+                            <h6 class="widget-title friends"><i class="fa-solid fa-user-group"></i>Friends</h6>
                             
                             <section class="d-flex align-items-center justify-content-evenly gap-2 flex-wrap p-1">
 
@@ -130,22 +124,6 @@
 
                         </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                     </div>
 
                 </div>
@@ -173,6 +151,16 @@
         object-fit: cover;
         border: 4px solid #f1f1f1;
     }
+
+    .widget-title.friends {
+      font-size:30px
+    }
+
+    .widget-title.friends i{
+       color:royalblue;
+       margin-right:3px
+    }
+
 
     @@media(max-width:768px) {
 
@@ -202,98 +190,3 @@
 
 
 }
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@* @model UserDetailsVM
-
-@{
-    ViewData["Title"] = "User Details Page";
-    // var signInUser = Context.Items["CurrentUser"] as ApplicationUser;
-}
-
-<div class="row">
-
-    <div class="col-md-2 p-0 ">
-        <partial name="_Sidebar" model="SidebarOptions.Feed" />
-    </div>
-
-
-  <div class="row col-md-10">
-
-
-
-
-       
-
-        <div class=" row col-md-12 d-flex align-items-center justify-content-start gap-2">
-
-            <!-- avatar -->
-          <img src="#" alt="Alternate Text" />
-            
-
-            <!-- User info -->
-            <div>
-                <p class="mb-0 fw-bold">@Model.User.FullName</p>
-                <p class="text-muted">@Model.User.UserName</p>
-            </div>
-
-        </div>
-
-        <div class="row col-md-12">
-
-            <div class="col-md-6">
-
-
-                
-                <partial name="_Posts" model="@new HomeVM { Posts = Model.Posts }" />
-
-
-            </div>
-
-            <div class="col-md-4 py-2 ">
-
-                <div class="right-sidebar">
-
-                 
-                    <partial name="_Followers" />
-
-                </div>
-
-            </div>
-
-        </div>
-  </div>
-   
-
-
-
-
-   
-</div>
-
-
-
-@section Scripts {
-    <script src="~/js/sidebar.js"></script>
-    <script src="~/js/post.js"></script>
-    <script src="~/js/timeago.js"></script>
-    <script src="~/js/PostActions.js"></script>
-
-    <script src="~/js/deleteItem.js"></script>
-
-
-} *@

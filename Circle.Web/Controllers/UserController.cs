@@ -30,6 +30,7 @@ public class UserController(
             return NotFound();
 
         
+        // i can do this separatly inside user service but i prefere this option i did it before 
         var hiddenPostsForSigninUser = (await _unitOfWork.HiddenPost.GetAllAsync(
             x => x.UserId == signinUserId,
             cancellationToken: cancellationToken))

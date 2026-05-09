@@ -3,51 +3,47 @@
 namespace Wegoo.Utilities.Abstractions.Consts;
 
 public static class SharedData
+{
+    public enum SettingsPhotoes
     {
-	public enum SettingsPhotoes
-	{
-		Logo = 1 , 
-		MiddleBanner = 2,          
-		LastBanner = 3
-	} 
+        Logo = 1,
+        MiddleBanner = 2,
+        LastBanner = 3
+    }
 
-	public const string StateManagementKey = "Cart";
-	public const string MainTitle = "Dashboard_X";
+    public const string StateManagementKey = "Cart";
+    public const string MainTitle = "Dashboard_X";
 
-  public const string DefaultImageName = "x.png";
-	public const string ProfileImageName = "profile.jpg";
-	//public const string DummyUserId = "x.png";
+    public const string DefaultImageName = "x.png";
+    public const string ProfileImageName = "profile.jpg";
 
-	public enum OrderBy
-  {
-    Ascending, Descending
-  }
+    public enum OrderBy
+    {
+        Ascending,
+        Descending
+    }
 
-	public class Status
-	{
-		public const string Pending = "Pending";
-		public const string Approved = "Approved";
-		public const string CheckedIn = "CheckedIn";
-		public const string Completed = "Completed";
-		public const string Cancelled = "Cancelled";
-		public const string Refunded = "Refunded";
+    public class FriendshipRequestStatus
+    {
+        public const string Pending = "Pending";
+        public const string Accepted = "Accepted";
+        public const string Rejected = "Rejected";
+        public const string Cancelled = "Cancelled";
 
-	}
-	public enum SidebarOptions
-	{
-		Feed , 
-		Favourites ,
-		Friends , 
-		Settings
-	}
+    }
+    public enum SidebarOptions
+    {
+        Feed,
+        Favourites,
+        Friends,
+        Settings
+    }
 
 
-
-  
-	public static class CustomeClaims
-	{
-		public static string FullName = "FullName";
-	}
+    public static class CustomeClaims
+    {
+        public static string FullName = "FullName";
+    }
 
 
 
