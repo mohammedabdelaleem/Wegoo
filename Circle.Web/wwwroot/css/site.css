@@ -328,19 +328,43 @@ header {
 }
 
 /* Button */
-.follow-btn {
-    background-color: #0d6efd;
-    border: none;
-    color: white;
-    border-radius: 20px;
-    font-weight: 500;
-    padding: 5px 14px;
-    transition: 0.2s ease;
+/* Shared Button Style */
+.follow-btn,
+.pending-btn {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
 }
 
-    .follow-btn:hover {
-        background-color: #0b5ed7;
-    }
+
+/* Follow Button */
+.follow-btn {
+  background-color: #0d6efd;
+  border: none;
+  color: white;
+}
+  .follow-btn:active {
+    transform: scale(0.96);
+  }
+  .follow-btn:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-1px);
+  }
+
+
+/* Pending Button */
+.pending-btn {
+  border: 1px solid #d0d7de;
+  background: #f8f9fa;
+  color: #495057;
+  cursor: not-allowed;
+}
+
+  .pending-btn:hover {
+    background: #edf2f7;
+  }
 
 /* Trends */
 .trend-item {
@@ -824,3 +848,6 @@ header {
 .post-clickable{
   cursor:pointer;
 }
+
+
+

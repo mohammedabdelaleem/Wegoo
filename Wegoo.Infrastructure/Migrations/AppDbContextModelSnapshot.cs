@@ -1485,7 +1485,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasIndex("ReciverId");
 
-                    b.HasIndex("SenderId");
+                    b.HasIndex("SenderId", "ReciverId");
 
                     b.ToTable("Friendships");
                 });
@@ -1527,7 +1527,7 @@ namespace Wegoo.Infrastructure.Migrations
 
                     b.HasIndex("ReciverId");
 
-                    b.HasIndex("SenderId");
+                    b.HasIndex("SenderId", "ReciverId");
 
                     b.ToTable("FriendshipRequests");
                 });

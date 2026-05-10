@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Wegoo.Application.Interfaces;
 using Wegoo.Infrastructure.Repository;
@@ -6,6 +7,7 @@ using Wegoo.Utilities.Extensions;
 
 namespace Wegoo.Web.Controllers;
 
+[Authorize]
 public class StoryController
     (
       IUnitOfWork unitOfWork,

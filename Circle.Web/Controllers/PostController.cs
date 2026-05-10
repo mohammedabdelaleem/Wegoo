@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Wegoo.Application.Interfaces;
@@ -8,6 +9,7 @@ using Wegoo.Utilities.Extensions;
 
 namespace Wegoo.Web.Controllers;
 
+[Authorize]
 public class PostController(
 
       IUnitOfWork unitOfWork,

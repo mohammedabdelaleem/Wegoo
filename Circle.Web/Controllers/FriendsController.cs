@@ -1,13 +1,43 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Wegoo.Utilities.Extensions;
+using Wegoo.Web.Services;
 
 namespace Wegoo.Web.Controllers;
 
-public class FriendsController(UserManager<ApplicationUser> userManager) : BaseController(userManager)
+[Authorize]
+public class FriendsController(
+    UserManager<ApplicationUser> userManager,
+    IFriendshipService friendshipService) : BaseController(userManager)
 {
     private readonly UserManager<ApplicationUser> _userManager = userManager;
+    private readonly IFriendshipService _friendshipService = friendshipService;
 
     public IActionResult Index()
     {
         return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SendFriendRequest(string reciverId, CancellationToken cancellationToken = default)
+    {
+        var userId = User.GetUserId();
+
+        var isSucceed = await _friendshipService.SendFriendRequestAsync(userId, reciverId, cancellationToken);
+
+        return isSucceed ? Ok(new 
+        {
+            success = true,
+            message = "Friend request Added Successfully"
+        })
+            : 
+            
+            BadRequest(new
+        {
+            success = false,
+            message = "Friend request already exists"
+        }); 
+        
     }
 }

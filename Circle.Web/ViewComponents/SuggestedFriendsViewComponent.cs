@@ -1,9 +1,32 @@
-﻿namespace Wegoo.Web.ViewComponents;
+﻿using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+using Wegoo.Domain.DTOs;
+using Wegoo.Utilities.Extensions;
+using Wegoo.Web.Services;
 
-public class SuggestedFriendsViewComponent : ViewComponent
+namespace Wegoo.Web.ViewComponents;
+
+public class SuggestedFriendsViewComponent(IFriendshipService frindshipService) : ViewComponent
 {
-   public async Task<IViewComponentResult> InvokeAsync()
+    private readonly IFriendshipService _frindshipService = frindshipService;
+
+    public async Task<IViewComponentResult> InvokeAsync(CancellationToken cancellationToken=default)
     {
-        return View();
+
+        // Dto vs VM
+        var userId = ((ClaimsPrincipal)User).GetUserId();
+        var suggestedFriendsForTheCurrentUserDto = await _frindshipService.GetSuggestedFriendsAsync(userId, cancellationToken);
+
+
+        var suggestedFriendsForTheCurrentUserVm = suggestedFriendsForTheCurrentUserDto
+            .Select(u => new SuggestedFriendVm
+            {
+                UserId = u.UserId,
+                FullName = u.FullName,
+                ImageName = u.ImageName,
+                FriendsCount = u.FriendsCount
+            }).ToList();
+
+        return View(suggestedFriendsForTheCurrentUserVm);
     }
 }

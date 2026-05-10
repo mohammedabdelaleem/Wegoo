@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
 using Wegoo.Application.Interfaces;
@@ -6,6 +7,7 @@ using Wegoo.Web.Services;
 
 namespace Wegoo.Web.Controllers;
 
+[Authorize]
 public class UserController(
     IUnitOfWork unitOfWork,
     UserManager<ApplicationUser> userManager,

@@ -1,8 +1,12 @@
 ﻿@inject UserManager<ApplicationUser> _userManager
 @{
-    // var signinUser = Context.Items["CurrentUser"] as ApplicationUser;
-    
-    var signinUser = await _userManager.FindByEmailAsync(User.Identity.Name);
+    //var signinUser = Context.Items["CurrentUser"] as ApplicationUser; // problem is this is the _Layout.cshtml
+    //var signinUser = await _userManager.FindByEmailAsync(User.Identity.Name); // search using username - user could edit it
+
+    //var signinUser = await _userManager.GetUserAsync(User); // this is the optimal solution now
+
+    var userFullname = User.FindFirst(SharedData.CustomeClaims.FullName)?.Value;
+    var userImagename =User.FindFirst(SharedData.CustomeClaims.ImageName)?.Value;
 }
 
 <!DOCTYPE html>
@@ -56,11 +60,11 @@
                     <li class="nav-item nav-profile dropdown">
                         <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-bs-toggle="dropdown" aria-expanded="false">
                             <div class="nav-profile-img">
-                                <img src="~/Uploads/Users/@signinUser.ImageName" alt="image">
+                                <img src="~/Uploads/Users/@userImagename" alt="image">
                                 <span class="availability-status online"></span>
                             </div>
                             <div class="nav-profile-text">
-                                <p class="mb-1 text-black">@signinUser.FullName</p>
+                                <p class="mb-1 text-black">@userFullname</p>
                             </div>
                         </a>
                         <div class="dropdown-menu navbar-dropdown" aria-labelledby="profileDropdown">
@@ -405,12 +409,12 @@
                     <li class="nav-item nav-profile">
                         <a href="#" class="nav-link">
                             <div class="nav-profile-image">
-                                <img src="~/Uploads/Users/@signinUser.ImageName" alt="image">
+                                <img src="~/Uploads/Users/@userImagename" alt="image">
                                 <span class="login-status online"></span>
                                 <!--change to offline or busy as needed-->
                             </div>
                             <div class="nav-profile-text d-flex flex-column">
-                                <span class="font-weight-bold mb-2">@signinUser.FullName</span>
+                                <span class="font-weight-bold mb-2">@userFullname</span>
                                 <span class="text-secondary text-small">Adminstrator</span>
                             </div>
                             <i class="mdi mdi-bookmark-check text-success nav-profile-badge"></i>

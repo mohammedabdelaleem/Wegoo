@@ -200,8 +200,14 @@ public class AuthController
 
 		if (loginResult.Succeeded)
 		{
+            // adding imporatant user claims instead of loading the whole user
+            await _userManager.AddClaimAsync(user,
+                new Claim(SharedData.CustomeClaims.FullName, user.FullName));
 
-			if (await _userManager.IsInRoleAsync(user, DefaultRoles.Admin))
+            await _userManager.AddClaimAsync(user, new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
+
+
+            if (await _userManager.IsInRoleAsync(user, DefaultRoles.Admin))
 				return RedirectToAction("Index", "Home", new { area = DefaultRoles.Admin });
 
 			return string.IsNullOrEmpty(returnUrl) ? Redirect("~/") : Redirect(returnUrl);
@@ -298,8 +304,11 @@ public class AuthController
 
 
             await _userManager.AddToRoleAsync(user, DefaultRoles.Member);
-            await _userManager.AddClaimAsync(user,
+           
+			// adding imporatant user claims instead of loading the whole user
+			await _userManager.AddClaimAsync(user,
                 new Claim(SharedData.CustomeClaims.FullName, user.FullName));
+			await _userManager.AddClaimAsync(user, new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
         }
 
 

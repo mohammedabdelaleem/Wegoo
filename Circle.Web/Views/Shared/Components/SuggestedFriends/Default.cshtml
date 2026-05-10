@@ -1,64 +1,35 @@
-﻿<div class="widget Friends">
+﻿@model IEnumerable<SuggestedFriendVm>
+
+<div class="widget Friends">
     <h6 class="widget-title ">People You May You VC<i class="fa-solid fa-users ms-2"></i></h6>
 
-    <section class="follower-card d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-            <div class="ms-3">
-                <div class="fw-bold">Mohamed Ali</div>
-                <small class="text-muted">1.2K Friends</small>
+    @foreach (var user in Model)
+    {
+        <section class="follower-card d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <img class="custom-img" src="~/Uploads/Users/@user.ImageName"  />
+                <div class="ms-3">
+                    <div class="fw-bold">@user.FullName</div>
+                    <small class="text-muted">@user.FriendsCountDisplay</small>
+                </div>
             </div>
-        </div>
 
-        <button class="follow-btn">Follow</button>
-    </section>
-
-    <section class="follower-card d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-            <div class="ms-3">
-                <div class="fw-bold">Youssef Semry</div>
-                <small class="text-muted">5K Friends</small>
-            </div>
-        </div>
-
-        <button class="follow-btn">Follow</button>
-    </section>
-
-    <section class="follower-card d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-            <div class="ms-3">
-                <div class="fw-bold">Mohamed Adham</div>
-                <small class="text-muted">1.2K Friends</small>
-            </div>
-        </div>
-
-        <button class="follow-btn">Follow</button>
-    </section>
-
-    <section class="follower-card d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-            <div class="ms-3">
-                <div class="fw-bold">Abdallah Soliman</div>
-                <small class="text-muted">1.8K Friends</small>
-            </div>
-        </div>
-
-        <button class="follow-btn">Follow</button>
-    </section>
-
-    <section class="follower-card d-flex align-items-center justify-content-between">
-        <div class="d-flex align-items-center">
-            <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-            <div class="ms-3">
-                <div class="fw-bold">Akram Ali</div>
-                <small class="text-muted">11K Friends</small>
-            </div>
-        </div>
-
-        <button class="follow-btn">Follow</button>
-    </section>
-
+            @if (user.IsPending)
+            {
+                <button class="pending-btn" disabled>
+                    Pending
+                </button>
+            }
+            else
+            {
+                <button class="follow-btn"
+                        data-userid="@user.UserId">
+                    Add Friend
+                </button>
+            }
+        </section>
+    }  
 </div>
+
+@section Scripts {
+}

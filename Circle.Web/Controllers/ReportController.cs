@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Wegoo.Application.Interfaces;
 using Wegoo.Utilities.Extensions;
 
 namespace Wegoo.Web.Controllers;
 
+[Authorize]
 public class ReportController(
       IUnitOfWork unitOfWork,
       UserManager<ApplicationUser> userManager) : BaseController(userManager)

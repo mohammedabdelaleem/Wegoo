@@ -43,6 +43,7 @@ public static class SharedData
     public static class CustomeClaims
     {
         public static string FullName = "FullName";
+        public static string ImageName = "ImageName";
     }
 
 

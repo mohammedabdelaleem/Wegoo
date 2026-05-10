@@ -4,6 +4,7 @@ public class FriendshipRequsetConfigurations : IEntityTypeConfiguration<Friendsh
 {
 	public void Configure(EntityTypeBuilder<FriendshipRequest> builder)
 	{
+        builder.HasIndex(x => new { x.SenderId, x.ReciverId });
 
         builder.HasOne(x => x.Sender)
             .WithMany()
@@ -14,6 +15,7 @@ public class FriendshipRequsetConfigurations : IEntityTypeConfiguration<Friendsh
             .WithMany()
             .HasForeignKey(x => x.ReciverId)
             .OnDelete(DeleteBehavior.NoAction); // need to be difference --> not cascading
+
 
     }
 }

@@ -48,7 +48,7 @@ public static class DependencyInjection
 		services.AddTransient<IEmailService, EmailService>();
 		services.AddScoped<IFileService, FileService>();
         services.AddScoped<IUserService, UserService>();
-        services.AddScoped<IFrindshipService, FrindshipService>();
+        services.AddScoped<IFriendshipService, FriendshipService>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 		services.AddScoped<AuthService>();
