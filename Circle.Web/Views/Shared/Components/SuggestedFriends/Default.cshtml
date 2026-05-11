@@ -1,8 +1,9 @@
 ﻿@model IEnumerable<SuggestedFriendVm>
 
 <div class="widget Friends">
-    <h6 class="widget-title ">People You May You VC<i class="fa-solid fa-users ms-2"></i></h6>
-
+    <h6 class="widget-title ">People You May You <i class="fa-solid fa-users ms-2"></i></h6>
+    @* later make this title as a link and show all suggested users *@
+    
     @foreach (var user in Model)
     {
         <section class="follower-card d-flex align-items-center justify-content-between">
@@ -31,5 +32,3 @@
     }  
 </div>
 
-@section Scripts {
-}

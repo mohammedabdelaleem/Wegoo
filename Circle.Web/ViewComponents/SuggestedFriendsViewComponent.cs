@@ -24,7 +24,8 @@ public class SuggestedFriendsViewComponent(IFriendshipService frindshipService) 
                 UserId = u.UserId,
                 FullName = u.FullName,
                 ImageName = u.ImageName,
-                FriendsCount = u.FriendsCount
+                FriendsCount = u.FriendsCount,
+                IsPending = u.IsPending
             }).ToList();
 
         return View(suggestedFriendsForTheCurrentUserVm);

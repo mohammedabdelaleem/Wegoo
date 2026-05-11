@@ -194,6 +194,10 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             .Take(50)
             .ToListAsync(cancellationToken);
 
+        var suggestedfriendsss = suggestedFriends.Where(x=>x.IsPending).ToList(); 
+
+
+
         return suggestedFriends
             .OrderBy(_ => Random.Shared.Next())
             .Take(6);
