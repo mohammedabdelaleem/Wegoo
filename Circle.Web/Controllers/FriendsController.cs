@@ -13,9 +13,22 @@ public class FriendsController(
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IFriendshipService _friendshipService = friendshipService;
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
     {
-        return View();
+        var userId = User.GetUserId();
+
+        var vm = new FriendsPageVm
+        {
+            AllFriends = await _friendshipService
+               .GetAllFriendsAsync(userId, cancellationToken),
+
+            SuggestedFriends = await _friendshipService.GetSuggestedFriendsAsync(userId,cancellationToken),
+
+            FriendRequests = await _friendshipService
+               .GetFriendRequestsAsync(userId, cancellationToken)
+        };
+
+        return View(vm);
     }
 
     [HttpPost]
@@ -40,4 +53,7 @@ public class FriendsController(
         }); 
         
     }
+
+
+
 }

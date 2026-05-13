@@ -1,4 +1,13 @@
-﻿
+﻿@* Views/Friends
+│
+├── Index.cshtml
+├── _FriendCard.cshtml
+├── _AllFriends.cshtml
+├── _SuggestedFriends.cshtml
+├── _SentRequests.cshtml
+├── _ReceivedRequests.cshtml *@
+
+@model FriendsPageVm
 @{
     ViewData["Title"] = "Friends Page";
     var signInUser = Context.Items["CurrentUser"] as ApplicationUser;
@@ -15,6 +24,204 @@
     <div class="col-md-6">
        
     
+      @* friends  *@
+
+      
+
+        <div class="container mt-4">
+
+            <div class="friends-container">
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-4" id="friendsTabs">
+
+                    <li class="nav-item">
+                        <button class="nav-link active"
+                                data-bs-toggle="tab"
+                                data-bs-target="#all-friends">
+
+                            All Friends
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                data-bs-toggle="tab"
+                                data-bs-target="#suggested">
+
+                            Suggested
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                data-bs-toggle="tab"
+                                data-bs-target="#requests">
+
+                            Requests
+                        </button>
+                    </li>
+
+                </ul>
+
+
+                <!-- Tabs Content -->
+                <div class="tab-content">
+
+                    <!-- All Friends -->
+                    <div class="tab-pane fade show active"
+                         id="all-friends">
+
+                        @if (Model.AllFriends.Any())
+                        {
+                            <div class="friends-grid">
+
+                                @foreach (var friend in Model.AllFriends)
+                                {
+                                    <div class="friend-card">
+
+                                        <img src="~/Uploads/Users/@friend.ImageName"
+                                             class="friend-img" />
+
+                                        <div class="p-3">
+
+                                            <h6 class="mb-1">
+                                                @friend.FullName
+                                            </h6>
+
+                                            <small class="text-muted">
+                                                @friend.MutualFriendsCount mutual friends
+                                            </small>
+
+                                            <button class="btn btn-danger w-100 mt-3">
+                                                Remove Friend
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="empty-friends text-center py-5">
+
+                                <i class="fa-solid fa-user-group empty-icon"></i>
+
+                                <h5 class="mt-3">
+                                    No friends yet
+                                </h5>
+
+                                <p class="text-muted">
+                                    Start adding friends to connect with people.
+                                </p>
+
+                            </div>
+                        }
+
+                    </div>
+
+
+                    <!-- Suggested -->
+                    <div class="tab-pane fade"
+                         id="suggested">
+
+                        <div class="friends-grid">
+
+                            @foreach (var user in Model.SuggestedFriends)
+                            {
+                                <div class="friend-card">
+
+                                    <img src="~/Uploads/Users/@user.ImageName"
+                                         class="friend-img" />
+
+                                    <div class="p-3">
+
+                                        <h6 class="mb-1">
+                                            @user.FullName
+                                        </h6>
+
+                                        <small class="text-muted">
+                                            @user.MutualFriendsDisplay
+                                        </small>
+
+                                        @if (user.IsPending)
+                                        {
+                                            <button class="pending-btn w-100 mt-3"
+                                                    disabled>
+
+                                                Pending
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button class="follow-btn w-100 mt-3"
+                                                    data-userid="@user.UserId">
+
+                                                Add Friend
+                                            </button>
+                                        }
+
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Requests -->
+                    <div class="tab-pane fade"
+                         id="requests">
+
+                        <div class="friends-grid">
+
+                            @foreach (var request in Model.FriendRequests)
+                            {
+                                <div class="friend-card">
+
+                                    <img src="~/Uploads/Users/@request.ImageName"
+                                         class="friend-img" />
+
+                                    <div class="p-3">
+
+                                        <h6 class="mb-3">
+                                            @request.FullName
+                                        </h6>
+
+                                        <div class="d-flex gap-2">
+
+                                            <button class="btn btn-primary w-100 accept-btn"
+                                                    data-requestid="@request.RequestId">
+
+                                                Accept
+                                            </button>
+
+                                            <button class="btn btn-light w-100 reject-btn"
+                                                    data-requestid="@request.RequestId">
+
+                                                Delete
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+      @* /////////////// *@
 
         @Html.AntiForgeryToken()
         @* Required for ANY POST (including AJAX) *@
@@ -50,3 +257,7 @@
     <script src="~/js/friendship.js"></script>
 
 }
+
+@section Styles {
+    <link href="~/css/frineds.css" rel="stylesheet" />
+            }

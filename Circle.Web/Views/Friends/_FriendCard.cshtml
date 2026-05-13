@@ -1,0 +1,38 @@
+﻿<div class="friend-card">
+
+    <img src="~/Uploads/Users/@Model.ImageName"
+         class="friend-img" />
+
+    <div class="friend-body">
+
+        <h6>@Model.FullName</h6>
+
+        <small>
+            @Model.MutualFriendsCount mutual friends
+        </small>
+
+        <div class="friend-actions">
+
+            @if (Model.IsFriend)
+            {
+                <button class="remove-btn">
+                    Remove Friend
+                </button>
+            }
+            else if (Model.IsPending)
+            {
+                <button class="pending-btn" disabled>
+                    Pending
+                </button>
+            }
+            else
+            {
+                <button class="follow-btn"
+                        data-userid="@Model.UserId">
+                    Add Friend
+                </button>
+            }
+
+        </div>
+    </div>
+</div>
