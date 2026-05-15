@@ -54,7 +54,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         var requestExists = await _context.FriendshipRequests
             .AnyAsync(r =>
 
-                (
+                ((
                     r.SenderId == senderId &&
                     r.ReciverId == reciverId
                 )
@@ -64,7 +64,14 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
                 (
                     r.SenderId == reciverId &&
                     r.ReciverId == senderId
-                ),
+                ))
+                &&
+                r.Status == Pending 
+                ,
+
+
+
+
 
                 cancellationToken);
 

@@ -103,7 +103,7 @@ $(document).on("click", ".remove-friend", function () {
 
   const button = $(this);
 
-  const friendId = button.data("userid");
+  const friendId = button.data("friendid");
 
   $.ajax({
 
