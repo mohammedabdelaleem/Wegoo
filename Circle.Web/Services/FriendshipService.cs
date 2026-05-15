@@ -1,10 +1,6 @@
-﻿using AspNetCoreGeneratedDocument;
-using Mapster;
-using System.Threading.Tasks;
-using Wegoo.Domain.DTOs;
+﻿using Wegoo.Domain.DTOs;
 using Wegoo.Infrastructure.Persistance;
 using static Wegoo.Utilities.Abstractions.Consts.SharedData.FriendshipRequestStatus;
-
 
 namespace Wegoo.Web.Services;
 
@@ -12,54 +8,70 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
 {
     private readonly AppDbContext _context = context;
 
-    public async Task<bool> SendFriendRequestAsync(string senderId, string reciverId, CancellationToken cancellationToken = default)
+    public async Task<bool> SendFriendRequestAsync(
+        string senderId,
+        string reciverId,
+        CancellationToken cancellationToken = default)
     {
-        // check not the same user
-        if (string.IsNullOrWhiteSpace(senderId) || string.IsNullOrWhiteSpace(reciverId) || senderId == reciverId)
+        // invalid request
+        if (string.IsNullOrWhiteSpace(senderId) ||
+            string.IsNullOrWhiteSpace(reciverId) ||
+            senderId == reciverId)
             return false;
 
-        //check users exists 
-        //var senderExists = await _context.Users.AnyAsync(u => u.Id == senderId);
-        //var reciverExists = await _context.Users.AnyAsync(u => u.Id == reciverId);
-        //if (!senderExists || !reciverExists)
-        //return false;
-
+        // check users exist
         var usersExist = await _context.Users
-       .Where(u => u.Id == senderId || u.Id == reciverId)
-       .CountAsync(cancellationToken);
+            .Where(u =>
+                u.Id == senderId ||
+                u.Id == reciverId)
+            .CountAsync(cancellationToken);
 
         if (usersExist != 2)
             return false;
 
-        // already Friends
+        // already friends
         var alreadyFriends = await _context.Friendships
-         .AnyAsync(f =>
-             (f.SenderId == senderId &&
-              f.ReciverId == reciverId) ||
+            .AnyAsync(f =>
 
-             (f.SenderId == reciverId &&
-              f.ReciverId == senderId),
-              cancellationToken);
+                (
+                    f.SenderId == senderId &&
+                    f.ReciverId == reciverId
+                )
+
+                ||
+
+                (
+                    f.SenderId == reciverId &&
+                    f.ReciverId == senderId
+                ),
+
+                cancellationToken);
 
         if (alreadyFriends)
             return false;
 
-        //request already Exists
+        // request already exists
         var requestExists = await _context.FriendshipRequests
-       .AnyAsync(r =>
-           (
-               r.SenderId == senderId &&
-               r.ReciverId == reciverId
-           ) ||
-           (
-               r.SenderId == reciverId &&
-               r.ReciverId == senderId
-           ),
-           cancellationToken);
+            .AnyAsync(r =>
+
+                (
+                    r.SenderId == senderId &&
+                    r.ReciverId == reciverId
+                )
+
+                ||
+
+                (
+                    r.SenderId == reciverId &&
+                    r.ReciverId == senderId
+                ),
+
+                cancellationToken);
 
         if (requestExists)
             return false;
 
+        // create request
         var request = new FriendshipRequest
         {
             SenderId = senderId,
@@ -77,19 +89,20 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
     }
 
     public async Task ManageFriendshipRequstAsync(
-    int requestId,
-    string newStatus,
-    CancellationToken cancellationToken = default)
+        int requestId,
+        string newStatus,
+        CancellationToken cancellationToken = default)
     {
         await using var transaction =
-            await _context.Database.BeginTransactionAsync(cancellationToken);
+            await _context.Database
+                .BeginTransactionAsync(cancellationToken);
 
         try
         {
             var friendshipRequest = await _context.FriendshipRequests
-                .SingleOrDefaultAsync(x =>
-                    x.Id == requestId &&
-                    x.Status == Pending,
+                .SingleOrDefaultAsync(r =>
+                    r.Id == requestId &&
+                    r.Status == Pending,
                     cancellationToken);
 
             if (friendshipRequest == null)
@@ -99,29 +112,33 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             if (newStatus == Accepted)
             {
                 var alreadyFriends = await _context.Friendships
-                    .AnyAsync(x =>
+                    .AnyAsync(f =>
 
-                        (x.SenderId == friendshipRequest.SenderId &&
-                         x.ReciverId == friendshipRequest.ReciverId)
+                        (
+                            f.SenderId == friendshipRequest.SenderId &&
+                            f.ReciverId == friendshipRequest.ReciverId
+                        )
 
-                         ||
+                        ||
 
-                        (x.SenderId == friendshipRequest.ReciverId &&
-                         x.ReciverId == friendshipRequest.SenderId),
+                        (
+                            f.SenderId == friendshipRequest.ReciverId &&
+                            f.ReciverId == friendshipRequest.SenderId
+                        ),
 
-                         cancellationToken);
+                        cancellationToken);
 
                 if (!alreadyFriends)
                 {
-                    var newFriendship = new Friendship
+                    var friendship = new Friendship
                     {
                         SenderId = friendshipRequest.SenderId,
                         ReciverId = friendshipRequest.ReciverId,
-                        CreatedDate = DateTime.UtcNow,
+                        CreatedDate = DateTime.UtcNow
                     };
 
                     await _context.Friendships
-                        .AddAsync(newFriendship, cancellationToken);
+                        .AddAsync(friendship, cancellationToken);
                 }
             }
 
@@ -138,147 +155,272 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             throw;
         }
     }
-    
-    public async Task RemoveFriendshipAsync(string senderId, string reciverId, CancellationToken cancellationToken = default)
+
+    public async Task RemoveFriendshipAsync(
+        string senderId,
+        string reciverId,
+        CancellationToken cancellationToken = default)
     {
-        var friendshipDb = await _context.Friendships
-                            .SingleOrDefaultAsync(x => (x.SenderId == senderId && x.ReciverId == reciverId), cancellationToken);
+        var friendship = await _context.Friendships
+            .SingleOrDefaultAsync(f =>
 
-        if (friendshipDb != null)
-        {
-            _context.Friendships.Remove(friendshipDb);
-            await _context.SaveChangesAsync(cancellationToken);
-        }
-    }
-    
-    public async Task<IEnumerable<SuggestedFriendVm>> GetSuggestedFriendsAsync(
-     string userId,
-     CancellationToken cancellationToken = default)
-    {
-        // existing friends only
-        var excludedUserIds = await _context.Friendships
-            .Where(f =>
-                f.SenderId == userId ||
-                f.ReciverId == userId)
-            .Select(f => f.SenderId == userId
-                ? f.ReciverId
-                : f.SenderId)
-            .ToListAsync(cancellationToken);
-
-        excludedUserIds.Add(userId);
-
-
-        // pending requests
-        var pendingRequestsIds = await _context.FriendshipRequests
-            .Where(r =>
-                (r.SenderId == userId ||
-                 r.ReciverId == userId) &&
-                 r.Status == Pending)
-            .Select(r => r.SenderId == userId
-                ? r.ReciverId
-                : r.SenderId)
-            .ToListAsync(cancellationToken);
-
-
-        // user friends 
-        var currentUserFriendsIds = await GetUserFriendsIdsAsync(userId, cancellationToken);
-
-
-        var suggestedFriends = await _context.Users
-            .AsNoTracking()
-            .Where(u => !excludedUserIds.Contains(u.Id))
-            .Select(u => new SuggestedFriendVm
-            {
-                UserId = u.Id,
-                FullName = u.FullName,
-                ImageName = u.ImageName,
-
-                IsPending = pendingRequestsIds.Contains(u.Id),
-                MutualFriendsCount = _context.Friendships
-            .Count(f =>
-
-                // suggested user friendships
                 (
-                    f.SenderId == u.Id &&
-                    currentUserFriendsIds.Contains(f.ReciverId)
+                    f.SenderId == senderId &&
+                    f.ReciverId == reciverId
                 )
 
                 ||
 
                 (
-                    f.ReciverId == u.Id &&
-                    currentUserFriendsIds.Contains(f.SenderId)
-                ))
-            })
-    .Take(30)
-    .ToListAsync(cancellationToken);
-    
-        return suggestedFriends
-                .OrderBy(_ => Random.Shared.Next())
-                //.Take(6)
-                .ToList();
+                    f.SenderId == reciverId &&
+                    f.ReciverId == senderId
+                ),
+
+                cancellationToken);
+
+        if (friendship == null)
+            return;
+
+        _context.Friendships.Remove(friendship);
+
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<IEnumerable<SuggestedFriendVm>>
+    GetSuggestedFriendsAsync(
+        string userId,
+        int size,
+        List<Friendship> allFriendships,
+        CancellationToken cancellationToken = default)
+    {
+        var currentUserFriendsIds =
+            GetFriendsOfUser(userId, allFriendships)
+            .ToHashSet();
+
+        // exclude current user + current friends
+        var excludedUserIds = currentUserFriendsIds.ToList();
+        excludedUserIds.Add(userId);
+
+        // pending requests
+        var pendingRequestsIds = await _context.FriendshipRequests
+            .Where(r =>
+
+                (
+                    r.SenderId == userId ||
+                    r.ReciverId == userId
+                )
+
+                &&
+
+                r.Status == Pending)
+
+            .Select(r =>
+                r.SenderId == userId
+                    ? r.ReciverId
+                    : r.SenderId)
+
+            .ToHashSetAsync(cancellationToken);
+
+        // STEP 1 => LOAD USERS
+        var users = await _context.Users
+            .AsNoTracking()
+            .Where(u => !excludedUserIds.Contains(u.Id))
+            .ToListAsync(cancellationToken);
+
+        // STEP 2 => MAP IN MEMORY
+        var result = users.Select(u => new SuggestedFriendVm
+        {
+            UserId = u.Id,
+            FullName = u.FullName,
+            ImageName = u.ImageName,
+
+            IsPending = pendingRequestsIds.Contains(u.Id),
+
+            MutualFriendsCount =
+                CalculateMutualFriendsCount(
+                    u.Id,
+                    currentUserFriendsIds,
+                    allFriendships)
+        })
+        .OrderBy(_ => Random.Shared.Next())
+        .Take(size > 0 ? size : 5)
+        .ToList();
+
+        return result;
     }
 
     public async Task<IEnumerable<FriendRequestVm>>
-    GetFriendRequestsAsync(
-    string userId,
-    CancellationToken cancellationToken = default)
+    GetRecivedFriendRequestsAsync(
+        string userId,
+        List<Friendship> allFriendships,
+        CancellationToken cancellationToken = default)
     {
-        return await _context.FriendshipRequests
+        var currentUserFriendsIds =
+            GetFriendsOfUser(userId, allFriendships)
+            .ToHashSet();
+
+        // STEP 1 => LOAD REQUESTS
+        var requests = await _context.FriendshipRequests
             .AsNoTracking()
+            .Include(r => r.Sender)
             .Where(r =>
                 r.ReciverId == userId &&
                 r.Status == Pending)
-            .Select(r => new FriendRequestVm
-            {
-                RequestId = r.Id,
-
-                UserId = r.Sender.Id,
-
-                FullName = r.Sender.FullName,
-
-                ImageName = r.Sender.ImageName
-            })
             .ToListAsync(cancellationToken);
+
+        // STEP 2 => MAP IN MEMORY
+        var result = requests.Select(r => new FriendRequestVm
+        {
+            RequestId = r.Id,
+
+            UserId = r.SenderId,
+
+            FullName = r.Sender.FullName,
+
+            ImageName = r.Sender.ImageName,
+
+            MutualFriendsCount =
+                CalculateMutualFriendsCount(
+                    r.SenderId,
+                    currentUserFriendsIds,
+                    allFriendships)
+        })
+        .ToList();
+
+        return result;
     }
 
-
-    public async Task<IEnumerable<FriendCardVm>> GetAllFriendsAsync(string userId,CancellationToken cancellationToken = default)
+    public async Task<IEnumerable<FriendRequestVm>>
+    GetSentFriendRequestsAsync(
+        string userId,
+        List<Friendship> allFriendships,
+        CancellationToken cancellationToken = default)
     {
-        var friends = await _context.Friendships
+        var currentUserFriendsIds =
+            GetFriendsOfUser(userId, allFriendships)
+            .ToHashSet();
+
+        // STEP 1 => LOAD REQUESTS
+        var requests = await _context.FriendshipRequests
             .AsNoTracking()
+            .Include(r => r.Reciver)
+            .Where(r =>
+                r.SenderId == userId &&
+                r.Status == Pending)
+            .ToListAsync(cancellationToken);
+
+        // STEP 2 => MAP IN MEMORY
+        var result = requests.Select(r => new FriendRequestVm
+        {
+            RequestId = r.Id,
+
+            UserId = r.ReciverId,
+
+            FullName = r.Reciver.FullName,
+
+            ImageName = r.Reciver.ImageName,
+
+            MutualFriendsCount =
+                CalculateMutualFriendsCount(
+                    r.ReciverId,
+                    currentUserFriendsIds,
+                    allFriendships)
+        })
+        .ToList();
+
+        return result;
+    }
+
+    public async Task<IEnumerable<FriendCardVm>>
+    GetAllFriendsForUserAsync(
+        string userId,
+        List<Friendship> allFriendships,
+        CancellationToken cancellationToken = default)
+    {
+        var currentUserFriendsIds =
+            GetFriendsOfUser(userId, allFriendships)
+            .ToHashSet();
+
+        // STEP 1 => LOAD FRIENDSHIPS
+        var friendships = await _context.Friendships
+            .AsNoTracking()
+            .Include(f => f.Sender)
+            .Include(f => f.Reciver)
             .Where(f =>
                 f.SenderId == userId ||
                 f.ReciverId == userId)
-            .Select(f => new FriendCardVm
-            {
-                UserId = f.SenderId == userId
-                    ? f.Reciver.Id
-                    : f.Sender.Id,
+            .ToListAsync(cancellationToken);
 
-                FullName = f.SenderId == userId
+        // STEP 2 => MAP IN MEMORY
+        var result = friendships.Select(f => new FriendCardVm
+        {
+            UserId =
+                f.SenderId == userId
+                    ? f.ReciverId
+                    : f.SenderId,
+
+            FullName =
+                f.SenderId == userId
                     ? f.Reciver.FullName
                     : f.Sender.FullName,
 
-                ImageName = f.SenderId == userId
+            ImageName =
+                f.SenderId == userId
                     ? f.Reciver.ImageName
                     : f.Sender.ImageName,
 
-                MutualFriendsCount = 0
-            })
-            .ToListAsync(cancellationToken);
+            MutualFriendsCount =
+                CalculateMutualFriendsCount(
+                    f.SenderId == userId
+                        ? f.ReciverId
+                        : f.SenderId,
+                    currentUserFriendsIds,
+                    allFriendships)
+        })
+        .ToList();
 
-        return friends;
+        return result;
     }
-    
 
-
-    private async Task<IEnumerable<string>> GetUserFriendsIdsAsync(string userId, CancellationToken cancellationToken=default)
+    public async Task<List<Friendship>>
+    GetAllFriendshipsAsync(
+        CancellationToken cancellationToken = default)
     {
         return await _context.Friendships
-            .Where(x => x.SenderId == userId || x.ReciverId == userId)
-            .Select(x => x.SenderId == userId ? x.ReciverId : x.SenderId)
+            .AsNoTracking()
             .ToListAsync(cancellationToken);
     }
 
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    private List<string> GetFriendsOfUser(
+        string userId,
+        List<Friendship> friendships)
+    {
+        return friendships
+            .Where(f =>
+                f.SenderId == userId ||
+                f.ReciverId == userId)
+
+            .Select(f =>
+                f.SenderId == userId
+                    ? f.ReciverId
+                    : f.SenderId)
+
+            .ToList();
+    }
+
+    private int CalculateMutualFriendsCount(
+        string targetUserId,
+        HashSet<string> currentUserFriendsIds,
+        List<Friendship> allFriendships)
+    {
+        var targetUserFriendsIds =
+            GetFriendsOfUser(targetUserId, allFriendships)
+            .ToHashSet();
+
+        return currentUserFriendsIds
+            .Count(targetUserFriendsIds.Contains);
+    }
 }

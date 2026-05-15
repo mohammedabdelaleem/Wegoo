@@ -56,12 +56,20 @@
                     <li class="nav-item">
                         <button class="nav-link"
                                 data-bs-toggle="tab"
-                                data-bs-target="#requests">
+                                data-bs-target="#recivedRequests">
 
-                            Requests
+                            Recived Requests
                         </button>
                     </li>
 
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                data-bs-toggle="tab"
+                                data-bs-target="#sentRequests">
+
+                            Sent Requests
+                        </button>
+                    </li>
                 </ul>
 
 
@@ -93,7 +101,10 @@
                                                 @friend.MutualFriendsCount mutual friends
                                             </small>
 
-                                            <button class="btn btn-danger w-100 mt-3">
+                                            <button 
+                                              class="btn btn-danger w-100 mt-3 remove-friend"
+                                              data-senderId="@friend."
+                                            >
                                                 Remove Friend
                                             </button>
 
@@ -148,8 +159,7 @@
 
                                         @if (user.IsPending)
                                         {
-                                            <button class="pending-btn w-100 mt-3"
-                                                    disabled>
+                                            <button class="pending-btn w-100 mt-3">
 
                                                 Pending
                                             </button>
@@ -172,13 +182,13 @@
                     </div>
 
 
-                    <!-- Requests -->
+                    <!-- recived Requests -->
                     <div class="tab-pane fade"
-                         id="requests">
+                         id="recivedRequests">
 
                         <div class="friends-grid">
 
-                            @foreach (var request in Model.FriendRequests)
+                            @foreach (var request in Model.RecivedFriendRequests)
                             {
                                 <div class="friend-card">
 
@@ -191,6 +201,10 @@
                                             @request.FullName
                                         </h6>
 
+                                        <small class="text-muted">
+                                            @request.MutualFriendsDisplay
+                                        </small>
+
                                         <div class="d-flex gap-2">
 
                                             <button class="btn btn-primary w-100 accept-btn"
@@ -198,6 +212,47 @@
 
                                                 Accept
                                             </button>
+
+                                            <button class="btn btn-light w-100 reject-btn"
+                                                    data-requestid="@request.RequestId">
+
+                                                Delete
+                                            </button>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- sent Requests -->
+                    <div class="tab-pane fade"
+                         id="sentRequests">
+
+                        <div class="friends-grid">
+
+                            @foreach (var request in Model.SentFriendRequests)
+                            {
+                                <div class="friend-card">
+
+                                    <img src="~/Uploads/Users/@request.ImageName"
+                                         class="friend-img" />
+
+                                    <div class="p-3">
+
+                                        <h6 class="mb-3">
+                                            @request.FullName
+                                        </h6>
+
+                                        <small class="text-muted">
+                                            @request.MutualFriendsDisplay
+                                        </small>
+
+                                        <div class="d-flex gap-2">
 
                                             <button class="btn btn-light w-100 reject-btn"
                                                     data-requestid="@request.RequestId">

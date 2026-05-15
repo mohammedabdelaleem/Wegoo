@@ -12,20 +12,20 @@ public class SuggestedFriendsViewComponent(IFriendshipService frindshipService) 
 
     public async Task<IViewComponentResult> InvokeAsync(CancellationToken cancellationToken=default)
     {
-
+        var allFriends = await _frindshipService.GetAllFriendshipsAsync(cancellationToken);
         // Dto vs VM
         var userId = ((ClaimsPrincipal)User).GetUserId();
-        var suggestedFriendsForTheCurrentUserDto = await _frindshipService.GetSuggestedFriendsAsync(userId, cancellationToken);
+        var suggestedFriendsForTheCurrentUserDto = await _frindshipService.GetSuggestedFriendsAsync(userId, size:6, allFriends, cancellationToken);
 
 
         var suggestedFriendsForTheCurrentUserVm = suggestedFriendsForTheCurrentUserDto
-            .Select(u => new SuggestedFriendVm
+            .Select(x => new SuggestedFriendVm
             {
-                UserId = u.UserId,
-                FullName = u.FullName,
-                ImageName = u.ImageName,
-                //FriendsCount = u.FriendsCount,
-                IsPending = u.IsPending
+                UserId = x.UserId,
+                FullName = x.FullName,
+                ImageName = x.ImageName,
+                IsPending = x.IsPending,
+                MutualFriendsCount = x.MutualFriendsCount
             }).ToList();
 
         return View(suggestedFriendsForTheCurrentUserVm);

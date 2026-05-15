@@ -8,11 +8,19 @@ public interface IFriendshipService
     public Task ManageFriendshipRequstAsync(int requestId, string newStatus, CancellationToken cancellationToken = default);
     Task RemoveFriendshipAsync(string senderId, string reciverId, CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<SuggestedFriendVm>> GetSuggestedFriendsAsync(string userId, CancellationToken cancellationToken=default);
-    //Task<IEnumerable<FriendshipRequest>> GetSentFriendshipRequestAsync(string userId, CancellationToken cancellationToken = default);
-    Task<IEnumerable<FriendCardVm>> GetAllFriendsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<IEnumerable<SuggestedFriendVm>> GetSuggestedFriendsAsync(string userId, int size, List<Friendship> allFriendships, CancellationToken cancellationToken=default);
+    Task<IEnumerable<FriendCardVm>> GetAllFriendsForUserAsync(string userId, List<Friendship> allFriendships, CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<FriendRequestVm>> GetFriendRequestsAsync(
+    Task<IEnumerable<FriendRequestVm>> GetSentFriendRequestsAsync(
     string userId,
+    List<Friendship> allFriendships,
     CancellationToken cancellationToken = default);
+
+    Task<IEnumerable<FriendRequestVm>> GetRecivedFriendRequestsAsync(
+    string userId,
+    List<Friendship> allFriendships,
+    CancellationToken cancellationToken = default);
+
+    Task<List<Friendship>> GetAllFriendshipsAsync(
+    CancellationToken cancellationToken);
 }

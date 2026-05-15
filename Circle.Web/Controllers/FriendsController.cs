@@ -16,23 +16,27 @@ public class FriendsController(
     public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
     {
         var userId = User.GetUserId();
+        var allFriends = await _friendshipService.GetAllFriendshipsAsync(cancellationToken);
+
 
         var vm = new FriendsPageVm
         {
             AllFriends = await _friendshipService
-               .GetAllFriendsAsync(userId, cancellationToken),
+               .GetAllFriendsForUserAsync(userId, allFriends,cancellationToken),
 
-            SuggestedFriends = await _friendshipService.GetSuggestedFriendsAsync(userId,cancellationToken),
+            SuggestedFriends = await _friendshipService.GetSuggestedFriendsAsync(userId,30, allFriends, cancellationToken),
 
-            FriendRequests = await _friendshipService
-               .GetFriendRequestsAsync(userId, cancellationToken)
+            RecivedFriendRequests = await _friendshipService
+               .GetRecivedFriendRequestsAsync(userId, allFriends, cancellationToken),
+
+            SentFriendRequests = await _friendshipService
+               .GetSentFriendRequestsAsync(userId, allFriends, cancellationToken)
         };
 
         return View(vm);
     }
 
     [HttpPost]
-    [ValidateAntiForgeryToken]
     public async Task<IActionResult> SendFriendRequest(string reciverId, CancellationToken cancellationToken = default)
     {
         var userId = User.GetUserId();
@@ -54,6 +58,40 @@ public class FriendsController(
         
     }
 
+    [HttpPost]
+    public async Task<IActionResult> ManageFriendshipRequest(
+    int requestId,
+    string newStatus,
+    CancellationToken cancellationToken = default)
+    {
+        await _friendshipService.ManageFriendshipRequstAsync(
+            requestId,
+            newStatus,
+            cancellationToken);
 
+        return Ok(new
+        {
+            success = true,
+            status = newStatus
+        });
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> RemoveFriend(
+    string friendId,
+    CancellationToken cancellationToken)
+    {
+        var currentUserId = User.GetUserId();
+
+        await _friendshipService.RemoveFriendshipAsync(
+            currentUserId,
+            friendId,
+            cancellationToken);
+
+        return Ok(new
+        {
+            success = true
+        });
+    }
 
 }

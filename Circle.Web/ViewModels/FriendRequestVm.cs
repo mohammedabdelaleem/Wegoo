@@ -9,4 +9,14 @@ public class FriendRequestVm
     public string FullName { get; set; } = default!;
 
     public string? ImageName { get; set; }
+
+    // working on matual friends like facebook i prefer this 
+    public int MutualFriendsCount { get; set; }
+    public string MutualFriendsDisplay =>
+    MutualFriendsCount switch
+    {
+        0 => "No mutual friends",
+        1 => "1 mutual friend",
+        _ => $"{MutualFriendsCount} mutual friends"
+    };
 }
