@@ -9,7 +9,7 @@
 <div data-bs-toggle="modal" data-bs-target="#createStatusModal"
      class="create-post d-flex align-items-center p-2 border rounded" style="cursor:pointer; gap:10px;">
    
-     <a asp-controller="User" asp-action="Details" asp-route-userId="Model.UserId">
+    <a asp-controller="User" asp-action="Details" asp-route-userId="@signInUser.Id">
       <img src="~/Uploads/Users/@(signInUser.ImageName ?? "profile.jpg")" class="post-avatar rounded-circle" width="50" height="50" />
     </a>
 

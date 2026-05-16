@@ -14,4 +14,5 @@ public interface IUserService
         Expression<Func<ApplicationUser, bool>>? predicate = null,
         Func<IQueryable<ApplicationUser>, IQueryable<ApplicationUser>>? include = null,
         CancellationToken cancellationToken = default);
+
 }

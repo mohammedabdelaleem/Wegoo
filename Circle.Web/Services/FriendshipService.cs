@@ -231,7 +231,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         // STEP 1 => LOAD USERS
         var users = await _context.Users
             .AsNoTracking()
-            .Where(u => !excludedUserIds.Contains(u.Id))
+            .Where(u => !excludedUserIds.Contains(u.Id) && u.Id != DefaultUsers.DummyUserId)
             .ToListAsync(cancellationToken);
 
         // STEP 2 => MAP IN MEMORY
@@ -401,7 +401,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
     // =========================================================
     // HELPERS
     // =========================================================
-    private List<string> GetFriendsOfUser(
+    public List<string> GetFriendsOfUser(
         string userId,
         List<Friendship> friendships)
     {

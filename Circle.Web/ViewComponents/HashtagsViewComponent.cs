@@ -9,7 +9,7 @@ public class HashtagsViewComponent(IUnitOfWork unitOfWork) : ViewComponent // mi
     public async Task<IViewComponentResult> InvokeAsync(CancellationToken cancellationToken=default)
     {
         var hashtags = await _unitOfWork.Hashtag.GetAllAsync(
-            x=>x.CreatedDate >= DateTime.UtcNow.AddDays(-7),
+            x=>x.CreatedDate >= DateTime.UtcNow.AddDays(-70), // i need to make this last 7 days
             orderByExpression: x=>x.Count,
             order:SharedData.OrderBy.Descending,
             cancellationToken:cancellationToken);

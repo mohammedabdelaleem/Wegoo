@@ -11,11 +11,13 @@ namespace Wegoo.Web.Controllers;
 public class UserController(
     IUnitOfWork unitOfWork,
     UserManager<ApplicationUser> userManager,
-    IUserService userService) : BaseController(userManager)
+    IUserService userService,
+    IFriendshipService friendshipService) : BaseController(userManager)
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IUserService _userService = userService;
+    private readonly IFriendshipService _friendshipService = friendshipService;
 
     public async Task<IActionResult> Details(
         string userId,
@@ -66,10 +68,22 @@ public class UserController(
 
             cancellationToken: cancellationToken);
 
+        var allFriends = await _friendshipService.GetAllFriendshipsAsync(cancellationToken);
+
+        var userfriends = await _friendshipService
+                        .GetAllFriendsForUserAsync(userId, allFriends);
+
+        var userFriendsImages = userfriends.Select(x => new FriendImageVm
+        {
+            FriendId = x.UserId,
+            ImageName = x.ImageName
+        }).ToList();
+
         var vm = new UserDetailsVM
         {
             User = user,
-            Posts = userPosts
+            Posts = userPosts,
+            FrinedsImages = userFriendsImages
         };
 
         return View(vm);

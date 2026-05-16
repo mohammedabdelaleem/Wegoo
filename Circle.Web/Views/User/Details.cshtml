@@ -8,7 +8,7 @@
 <div class="container-fluid">
     <div class="row">
 
-      
+
         <div class="col-lg-2 px-0">
             <partial name="_Sidebar" model="SidebarOptions.Feed" />
         </div>
@@ -64,13 +64,13 @@
 
                     <!-- ACTION BUTTON -->
                     @if (Model.User.Id != signInUserId)
-                   {
-                     <div>
-                        <button class="btn btn-dark rounded-pill px-4">
-                            Follow
-                        </button>
-                    </div>
-                   }
+                    {
+                        <div>
+                            <button class="btn btn-dark rounded-pill px-4">
+                                Follow
+                            </button>
+                        </div>
+                    }
 
                 </div>
             </div>
@@ -82,7 +82,7 @@
                 <div class="col-lg-8">
 
                     <partial name="_Posts"
-                             model="@new HomeVM { Posts = Model.Posts , ShowCreateFirstPost=false}" />
+                             model="@new HomeVM { Posts = Model.Posts, ShowCreateFirstPost = false }" />
 
                 </div>
 
@@ -94,33 +94,22 @@
                         <div class="widget">
 
                             <h6 class="widget-title friends"><i class="fa-solid fa-user-group"></i>Friends</h6>
-                            
-                            <section class="d-flex align-items-center justify-content-evenly gap-2 flex-wrap p-1">
 
-                          
-                                <div class="friend-card">
-                                    <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-                                </div>
+                            <section class="d-flex align-items-center justify-content-start gap-2 flex-wrap p-1">
 
-                                <div class="friend-card">
-                                    <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-                                </div>
-                                <div class="friend-card">
-                                    <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-                                </div>
+                                @foreach (var friendImage in Model.FrinedsImages)
+                                {
+                                    <div class="friend-card">
+                                        <a asp-controller="User" asp-action="Details" asp-route-userId="@friendImage.FriendId">
+                                            <img class="custom-img" src="~/Uploads/Users/@friendImage.ImageName" />
+                                        </a>
 
-                                <div class="friend-card">
-                                    <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-                                </div>
-                                <div class="friend-card">
-                                    <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-                                </div>
-                                <div class="friend-card">
-                                    <img class="custom-img" src="~/Uploads/Users/profile.jpg" alt="profile img" />
-                                </div>
+                                    </div>
+                                }
+
                             </section>
 
-                           
+
 
                         </div>
 
@@ -153,13 +142,13 @@
     }
 
     .widget-title.friends {
-      font-size:30px
+        font-size: 30px
     }
 
-    .widget-title.friends i{
-       color:royalblue;
-       margin-right:3px
-    }
+        .widget-title.friends i {
+            color: royalblue;
+            margin-right: 3px
+        }
 
 
     @@media(max-width:768px) {
