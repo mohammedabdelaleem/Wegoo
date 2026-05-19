@@ -22,7 +22,7 @@ namespace Wegoo.Infrastructure.Persistance
 		public DbSet<FriendshipRequest> FriendshipRequests { get; set; }
 
         public DbSet<ApplicationUser> Users { get; set; }
-
+        public DbSet<Follow> Follows { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
 		{

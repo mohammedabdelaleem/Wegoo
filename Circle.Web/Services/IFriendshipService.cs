@@ -23,4 +23,13 @@ public interface IFriendshipService
 
     Task<List<Friendship>> GetAllFriendshipsAsync(
     CancellationToken cancellationToken);
+
+    List<string> GetFriendsOfUser(
+        string userId,
+        List<Friendship> friendships);
+
+    int CalculateMutualFriendsCount(
+        string targetUserId,
+        HashSet<string> currentUserFriendsIds,
+        List<Friendship> allFriendships);
 }

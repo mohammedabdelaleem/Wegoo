@@ -59,7 +59,7 @@ $("#profileForm").on("submit", function (e) {
         .removeClass("d-none")
         .text(res.message)
         .fadeIn()
-        .delay(1500)
+        .delay(3000)
         .fadeOut();
 
       //  update UI (optional)

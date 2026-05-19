@@ -604,7 +604,7 @@ header {
     font-size: 13px;
     transition: 0.2s;
 }
-
+empty-posts
     .comment-btn:hover {
         background: #0b5ed7;
     }
@@ -615,7 +615,7 @@ header {
     padding: 40px 20px;
     border-radius: 15px;
     box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-    margin-top: 20px;
+/*    margin-top: 20px;*/
 }
 
 .empty-icon {

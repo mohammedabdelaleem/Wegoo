@@ -65,6 +65,7 @@ public class AccountController(
         return Ok(new { success = true });
     }
 
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> UpdateProfileInfo(
@@ -86,19 +87,16 @@ public class AccountController(
         //user.Bio = updateProfile.Bio;
 
 
-            updateProfile.Adapt(user);
+        updateProfile.Adapt(user);
 
 		await _authService.UpdateUserClaimsAsync(user);
 
 		var result = await _userManager.UpdateAsync(user);
 
-
         if (!result.Succeeded)
         {
             return BadRequest(result.Errors);
         }
-
-
 
         return Ok(new
         {

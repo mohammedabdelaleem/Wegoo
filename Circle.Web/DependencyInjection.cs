@@ -51,6 +51,7 @@ public static class DependencyInjection
         services.AddScoped<IFriendshipService, FriendshipService>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<IFollowService, FollowService>();
 		services.AddScoped<AuthService>();
 		#endregion
 

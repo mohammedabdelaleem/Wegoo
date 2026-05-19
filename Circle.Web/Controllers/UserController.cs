@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using AspNetCoreGeneratedDocument;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -12,12 +13,14 @@ public class UserController(
     IUnitOfWork unitOfWork,
     UserManager<ApplicationUser> userManager,
     IUserService userService,
-    IFriendshipService friendshipService) : BaseController(userManager)
+    IFriendshipService friendshipService,
+    IFollowService followService) : BaseController(userManager)
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IUserService _userService = userService;
     private readonly IFriendshipService _friendshipService = friendshipService;
+    private readonly IFollowService _followService = followService;
 
     public async Task<IActionResult> Details(
         string userId,
@@ -79,11 +82,20 @@ public class UserController(
             ImageName = x.ImageName
         }).ToList();
 
+
+        // is following 
+        //follower  following 
+        //
+        var isFollowing = await _followService.IsFollowingAsync(signinUserId,userId); 
+        
         var vm = new UserDetailsVM
         {
             User = user,
             Posts = userPosts,
-            FrinedsImages = userFriendsImages
+            FrinedsImages = userFriendsImages,
+            IsFollowing = await _followService.IsFollowingAsync(signinUserId, userId),
+            FollowersCount = await _followService.GetFollowersCountAsync(user.Id),
+            FollowingsCount = await _followService.GetFollowingCountAsync(user.Id)
         };
 
         return View(vm);

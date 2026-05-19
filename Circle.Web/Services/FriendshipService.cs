@@ -190,6 +190,14 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
 
         _context.Friendships.Remove(friendship);
 
+        var requests = await _context.FriendshipRequests.Where(
+                r => (r.SenderId == friendship.SenderId && r.ReciverId == friendship.ReciverId) &&
+                (r.ReciverId == friendship.SenderId && r.SenderId == friendship.ReciverId))
+                .ToListAsync(cancellationToken);
+
+        if(requests.Any())
+            _context.RemoveRange(requests);
+
         await _context.SaveChangesAsync(cancellationToken);
     }
 
@@ -418,7 +426,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             .ToList();
     }
 
-    private int CalculateMutualFriendsCount(
+    public int CalculateMutualFriendsCount(
         string targetUserId,
         HashSet<string> currentUserFriendsIds,
         List<Friendship> allFriendships)

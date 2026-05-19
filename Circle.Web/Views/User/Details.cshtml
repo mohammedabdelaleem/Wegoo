@@ -17,7 +17,7 @@
         <div class="col-lg-10">
 
             <!-- PROFILE HEADER -->
-            <div class="profile-header card border-0 shadow-sm rounded-4 p-4 mt-3 mb-4">
+            <div class="profile-header card border-0 shadow-sm rounded-4 p-4 mt-3 mb-2">
 
                 <div class="d-flex align-items-center gap-4 flex-wrap">
 
@@ -50,12 +50,13 @@
                             </div>
 
                             <div>
-                                <span class="fw-bold">245</span>
-                                <span class="text-muted">Followers</span>
+                                @* @Model.FollowersCountDisplay *@
+                                <span class="fw-bold">@Model.FollowersCount</span>
+                                <span class="text-muted">Followers</span> 
                             </div>
 
                             <div>
-                                <span class="fw-bold">180</span>
+                                <span class="fw-bold">@Model.FollowingsCount</span>
                                 <span class="text-muted">Following</span>
                             </div>
 
@@ -63,11 +64,20 @@
                     </div>
 
                     <!-- ACTION BUTTON -->
-                    @if (Model.User.Id != signInUserId)
+                    @if (Model.User.Id != signInUserId && !Model.IsFollowing)
                     {
                         <div>
-                            <button class="btn btn-dark rounded-pill px-4">
+                            <button class="btn btn-dark rounded-pill px-4 follow-btn"
+                                    data-userid="@Model.User.Id">
                                 Follow
+                            </button>
+                        </div>
+                    }else
+                    {
+                        <div>
+                            <button class="btn btn-dark rounded-pill px-4 following-btn"
+                                    data-userid="@Model.User.Id">
+                                Following
                             </button>
                         </div>
                     }
@@ -76,7 +86,7 @@
             </div>
 
             <!-- CONTENT -->
-            <div class="row g-2">
+            <div class="row g-2 ">
 
                 <!-- POSTS -->
                 <div class="col-lg-8">
@@ -89,7 +99,7 @@
                 <!-- RIGHT SIDEBAR -->
                 <div class="col-lg-4">
 
-                    <div class="right-sidebar sticky-top" style="top:20px;">
+                    <div class="right-sidebar sticky-top" style="">
 
                         <div class="widget">
 
@@ -165,6 +175,25 @@
             width: 90px;
             height: 90px;
         }
+
+        .follow-btn {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-weight: 600;
+        }
+
+        .following-btn {
+            background: #eef1f4;
+            color: #333;
+            border: 1px solid #d0d7de;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-weight: 600;
+        }
+        
     }
 
 </style>
@@ -176,6 +205,6 @@
     <script src="~/js/PostActions.js"></script>
 
     <script src="~/js/deleteItem.js"></script>
-
+    <script src="~/js/follow.js"></script>
 
 }
