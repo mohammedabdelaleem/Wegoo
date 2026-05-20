@@ -187,6 +187,33 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
     var commentId = btn.data("commentid");
     var postId = btn.data("postid");
 
+
+
+  // alert 
+  const isDarkMode = false;
+
+  const swalTheme = {
+    background: isDarkMode ? "#1e1e2f" : "#ffffff",
+    textColor: isDarkMode ? "#dcdcdc" : "#333",
+    confirmButtonColor: isDarkMode ? "#4a90e2" : "#3085d6",
+    cancelButtonColor: isDarkMode ? "#e74c3c" : "#d33",
+  };
+
+  Swal.fire({
+    title: "Are you sure?",
+    text: "You won't be able to revert this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, delete it!",
+    background: swalTheme.background,
+    color: swalTheme.textColor,
+    confirmButtonColor: swalTheme.confirmButtonColor,
+    cancelButtonColor: swalTheme.cancelButtonColor
+  }).then((result) => {
+
+
+    if (!result.isConfirmed) return;
+
     $.ajax({
         url: "/Comment/RemovePostComment",
         type: "POST",
@@ -205,15 +232,16 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
             if ($("#postDetailsModal").hasClass("show")) {
                 refreshPostModal(postId);
             }
-        },
+      },
+
         error: function () {
-            console.log("Error deleting comment");
-        }
+          toastr.error("Something went wrong");
+      }
     });
 
+  });
+})
 
-
-});
 
 /////////////////////////////////////////////
 // 🔖 FAVOURITE
