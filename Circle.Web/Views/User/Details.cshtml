@@ -103,26 +103,88 @@
 
                         <div class="widget">
 
-                            <h6 class="widget-title friends"><i class="fa-solid fa-user-group"></i>Friends</h6>
+                            <h6 class="widget-title friends">
+                                <i class="fa-solid fa-user-group"></i>
+                                Friends
+                            </h6>
 
-                            <section class="d-flex align-items-center justify-content-start gap-2 flex-wrap p-1">
+                            @if (Model.FrinedsImages != null && Model.FrinedsImages.Any())
+                            {
+                                <section class="d-flex align-items-center justify-content-start gap-2 flex-wrap p-1">
 
-                                @foreach (var friendImage in Model.FrinedsImages)
-                                {
-                                    <div class="friend-card">
-                                        <a asp-controller="User" asp-action="Details" asp-route-userId="@friendImage.FriendId">
-                                            <img class="custom-img" src="~/Uploads/Users/@friendImage.ImageName" />
-                                        </a>
+                                    @foreach (var friendImage in Model.FrinedsImages)
+                                    {
+                                        <div class="friend-card">
 
-                                    </div>
-                                }
+                                            <a asp-controller="User"
+                                               asp-action="Details"
+                                               asp-route-userId="@friendImage.UserId">
 
-                            </section>
+                                                <img class="custom-img"
+                                                     src="~/Uploads/Users/@friendImage.ImageName" />
 
+                                            </a>
 
+                                        </div>
+                                    }
+
+                                </section>
+                            }
+                            else
+                            {
+                                <div class="empty-state-sm">
+
+                                    <i class="fa-solid fa-user-group empty-icon"></i>
+
+                                    <p>No friends yet</p>
+
+                                </div>
+                            }
 
                         </div>
 
+
+                        <div class="widget mt-4">
+
+                            <h6 class="widget-title friends">
+                                <i class="fa-solid fa-hand-holding-hand"></i>
+                                Followers
+                            </h6>
+
+                            @if (Model.FollowersImages != null && Model.FollowersImages.Any())
+                            {
+                                <section class="d-flex align-items-center justify-content-start gap-2 flex-wrap p-1">
+
+                                    @foreach (var followerImage in Model.FollowersImages)
+                                    {
+                                        <div class="friend-card">
+
+                                            <a asp-controller="User"
+                                               asp-action="Details"
+                                               asp-route-userId="@followerImage.UserId">
+
+                                                <img class="custom-img"
+                                                     src="~/Uploads/Users/@followerImage.ImageName" />
+
+                                            </a>
+
+                                        </div>
+                                    }
+
+                                </section>
+                            }
+                            else
+                            {
+                                <div class="empty-state-sm">
+
+                                    <i class="fa-solid fa-hand-holding-hand empty-icon"></i>
+
+                                    <p>No followers yet</p>
+
+                                </div>
+                            }
+
+                        </div>
                     </div>
 
                 </div>
@@ -160,6 +222,24 @@
             margin-right: 3px
         }
 
+    .empty-state-sm {
+        padding: 20px 10px;
+        text-align: center;
+        width: 100%;
+        color: #6c757d;
+    }
+
+        .empty-state-sm .empty-icon {
+            font-size: 26px;
+            margin-bottom: 10px;
+            opacity: .7;
+        }
+
+        .empty-state-sm p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
 
     @@media(max-width:768px) {
 

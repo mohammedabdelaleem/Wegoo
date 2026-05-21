@@ -76,16 +76,23 @@ public class UserController(
         var userfriends = await _friendshipService
                         .GetAllFriendsForUserAsync(userId, allFriends);
 
-        var userFriendsImages = userfriends.Select(x => new FriendImageVm
+        var userFriendsImages = userfriends.Select(x => new UserImageVm
         {
-            FriendId = x.UserId,
+            UserId = x.UserId,
             ImageName = x.ImageName
         }).ToList();
 
 
+        var userFollowers = await _followService.GetFollowersAsync(userId, allFriends, cancellationToken);
+        var userFollowersImages= userFollowers.Select(x => new UserImageVm
+        {
+            UserId = x.UserId,
+            ImageName = x.ImageName
+        }).ToList();
+
         // is following 
         //follower  following 
-        //
+
         var isFollowing = await _followService.IsFollowingAsync(signinUserId,userId); 
         
         var vm = new UserDetailsVM
@@ -93,6 +100,7 @@ public class UserController(
             User = user,
             Posts = userPosts,
             FrinedsImages = userFriendsImages,
+            FollowersImages = userFollowersImages,
             IsFollowing = await _followService.IsFollowingAsync(signinUserId, userId),
             FollowersCount = await _followService.GetFollowersCountAsync(user.Id),
             FollowingsCount = await _followService.GetFollowingCountAsync(user.Id)

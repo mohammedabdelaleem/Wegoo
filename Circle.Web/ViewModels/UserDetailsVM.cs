@@ -5,7 +5,8 @@ public class UserDetailsVM
 {
     public ApplicationUser User { get; set; } = default!;
     public List<Post> Posts { get; set; } = [];
-    public IEnumerable<FriendImageVm> FrinedsImages { get; set; } = [];
+    public IEnumerable<UserImageVm> FrinedsImages { get; set; } = [];
+    public IEnumerable<UserImageVm> FollowersImages { get; set; } = [];
     public bool IsFollowing { get; set; }
 
     public int FollowersCount { get; set; }

@@ -1,7 +1,7 @@
 ﻿namespace Wegoo.Web.ViewModels;
 
-public class FriendImageVm
+public class UserImageVm
 {
-    public string FriendId { get; set; }
+    public string UserId { get; set; }
     public string ImageName { get; set; }
 }
