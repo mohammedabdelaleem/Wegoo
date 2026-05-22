@@ -3,20 +3,17 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
-using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Wegoo.Infrastructure.Persistance;
 
 #nullable disable
 
-namespace Wegoo.Infrastructure.Migrations
+namespace Wegoo.Infrastructure.Infrastructure.Persistance.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260430191020_homy")]
-    partial class homy
+    partial class AppDbContextModelSnapshot : ModelSnapshot
     {
-        /// <inheritdoc />
-        protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -268,7 +265,6 @@ namespace Wegoo.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Bio")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -829,7 +825,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1002,
+                            Id = 6,
                             Content = "Amazing!",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -838,7 +834,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1003,
+                            Id = 7,
                             Content = "So cool 😎",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -847,7 +843,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1004,
+                            Id = 8,
                             Content = "Interesting idea",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -856,7 +852,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1005,
+                            Id = 9,
                             Content = "Well explained",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -865,7 +861,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1006,
+                            Id = 10,
                             Content = "Good job 👍",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -874,7 +870,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1007,
+                            Id = 11,
                             Content = "Nice effort",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -883,7 +879,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1008,
+                            Id = 12,
                             Content = "Very clear",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -892,7 +888,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1009,
+                            Id = 13,
                             Content = "Helpful 👍",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -901,7 +897,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1010,
+                            Id = 14,
                             Content = "Awesome!",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -910,7 +906,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1011,
+                            Id = 15,
                             Content = "Keep it up",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -919,7 +915,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1012,
+                            Id = 16,
                             Content = "Nice explanation",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -928,7 +924,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1013,
+                            Id = 17,
                             Content = "Loved it ❤️",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -937,7 +933,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1014,
+                            Id = 18,
                             Content = "Great!",
                             CreatedBy = "Admin",
                             CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -946,7 +942,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1015,
+                            Id = 19,
                             Content = "This is really useful!",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -955,7 +951,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1016,
+                            Id = 20,
                             Content = "I like this idea",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -964,7 +960,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1017,
+                            Id = 21,
                             Content = "Very creative 👏",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -973,7 +969,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1018,
+                            Id = 22,
                             Content = "Nice details!",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -982,7 +978,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1019,
+                            Id = 23,
                             Content = "Thanks for sharing",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -991,7 +987,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1020,
+                            Id = 24,
                             Content = "Helpful content 👍",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1000,7 +996,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1021,
+                            Id = 25,
                             Content = "Well written",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1009,7 +1005,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1022,
+                            Id = 26,
                             Content = "Clear explanation",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1018,7 +1014,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1023,
+                            Id = 27,
                             Content = "Awesome post!",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1027,7 +1023,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1024,
+                            Id = 28,
                             Content = "Keep posting 🔥",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1036,25 +1032,25 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1025,
+                            Id = 29,
                             Content = "Very insightful",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PostId = 1001,
+                            PostId = 10,
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011"
                         },
                         new
                         {
-                            Id = 1026,
+                            Id = 30,
                             Content = "Loved the explanation",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PostId = 1001,
+                            PostId = 10,
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012"
                         },
                         new
                         {
-                            Id = 1027,
+                            Id = 31,
                             Content = "Brilliant 👌",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1063,7 +1059,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1028,
+                            Id = 32,
                             Content = "Nice structure",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1072,7 +1068,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1029,
+                            Id = 33,
                             Content = "Very informative",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1081,7 +1077,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1030,
+                            Id = 34,
                             Content = "Good explanation 👍",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1090,7 +1086,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1031,
+                            Id = 35,
                             Content = "Nice one!",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1099,7 +1095,7 @@ namespace Wegoo.Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 1032,
+                            Id = 36,
                             Content = "Keep improving 💪",
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -1417,7 +1413,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
-                            PostId = 10,
+                            PostId = 9,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1425,7 +1421,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1433,7 +1429,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1441,7 +1437,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1449,11 +1445,129 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
                         });
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.Follow", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FollowerId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("FollowingId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FollowingId");
+
+                    b.HasIndex("FollowerId", "FollowingId");
+
+                    b.ToTable("Follows");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.Friendship", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ReciverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReciverId");
+
+                    b.HasIndex("SenderId", "ReciverId");
+
+                    b.ToTable("Friendships");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.FriendshipRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CreatedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ReciverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ReciverId");
+
+                    b.HasIndex("SenderId", "ReciverId");
+
+                    b.ToTable("FriendshipRequests");
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Hashtag", b =>
@@ -1833,7 +1947,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
-                            PostId = 10,
+                            PostId = 9,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1841,7 +1955,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1849,7 +1963,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1857,7 +1971,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -1865,7 +1979,7 @@ namespace Wegoo.Infrastructure.Migrations
                         new
                         {
                             UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
-                            PostId = 1001,
+                            PostId = 10,
                             CreatedBy = "admin",
                             CreatedDate = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Id = 0
@@ -2270,6 +2384,63 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Navigation("Post");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.Follow", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "Follower")
+                        .WithMany()
+                        .HasForeignKey("FollowerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "Following")
+                        .WithMany()
+                        .HasForeignKey("FollowingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Follower");
+
+                    b.Navigation("Following");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.Friendship", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "Reciver")
+                        .WithMany()
+                        .HasForeignKey("ReciverId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Reciver");
+
+                    b.Navigation("Sender");
+                });
+
+            modelBuilder.Entity("Wegoo.Domain.Entities.FriendshipRequest", b =>
+                {
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "Reciver")
+                        .WithMany()
+                        .HasForeignKey("ReciverId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Wegoo.Domain.Entities.ApplicationUser", "Sender")
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Reciver");
+
+                    b.Navigation("Sender");
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Like", b =>

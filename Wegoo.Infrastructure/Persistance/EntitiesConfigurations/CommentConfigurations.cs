@@ -56,7 +56,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 
 	new Comment
 	{
-		Id = 1002,
+		Id = 6,
 		Content = "Amazing!",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
 		PostId = 6,
@@ -65,7 +65,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1003,
+		Id = 7,
 		Content = "So cool 😎",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
 		PostId = 7,
@@ -74,7 +74,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1004,
+		Id = 8,
 		Content = "Interesting idea",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
 		PostId = 8,
@@ -83,7 +83,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1005,
+		Id = 9,
 		Content = "Well explained",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
 		PostId = 9,
@@ -92,7 +92,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1006,
+		Id = 10,
 		Content = "Good job 👍",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
 		PostId = 10,
@@ -102,7 +102,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 
 	new Comment
 	{
-		Id = 1007,
+		Id = 11,
 		Content = "Nice effort",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
 		PostId = 1,
@@ -111,7 +111,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1008,
+		Id = 12,
 		Content = "Very clear",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
 		PostId = 2,
@@ -120,7 +120,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1009,
+		Id = 13,
 		Content = "Helpful 👍",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
 		PostId = 3,
@@ -129,7 +129,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1010,
+		Id = 14,
 		Content = "Awesome!",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
 		PostId = 4,
@@ -138,7 +138,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1011,
+		Id = 15,
 		Content = "Keep it up",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
 		PostId = 5,
@@ -148,7 +148,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 
 	new Comment
 	{
-		Id = 1012,
+		Id = 16,
 		Content = "Nice explanation",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
 		PostId = 6,
@@ -157,7 +157,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1013,
+		Id = 17,
 		Content = "Loved it ❤️",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
 		PostId = 7,
@@ -166,7 +166,7 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1014,
+		Id = 18,
 		Content = "Great!",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
 		PostId = 8,
@@ -175,35 +175,35 @@ public class CommentConfigurations : IEntityTypeConfiguration<Comment>
 	},
 	new Comment
 	{
-		Id = 1015,
+		Id = 19,
 		Content = "This is really useful!",
 		UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
 		PostId = 1
 	},
-	new Comment { Id = 1016, Content = "I like this idea", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002", PostId = 2 },
+	new Comment { Id = 20, Content = "I like this idea", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002", PostId = 2 },
 
-	new Comment { Id = 1017, Content = "Very creative 👏", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003", PostId = 3 },
-	new Comment { Id = 1018, Content = "Nice details!", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004", PostId = 4 },
-	new Comment { Id = 1019, Content = "Thanks for sharing", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005", PostId = 5 },
+	new Comment { Id = 21, Content = "Very creative 👏", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003", PostId = 3 },
+	new Comment { Id = 22, Content = "Nice details!", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004", PostId = 4 },
+	new Comment { Id = 23, Content = "Thanks for sharing", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005", PostId = 5 },
 
-	new Comment { Id = 1020, Content = "Helpful content 👍", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006", PostId = 6 },
-	new Comment { Id = 1021, Content = "Well written", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007", PostId = 7 },
-	new Comment { Id = 1022, Content = "Clear explanation", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008", PostId = 8 },
+	new Comment { Id = 24, Content = "Helpful content 👍", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006", PostId = 6 },
+	new Comment { Id = 25, Content = "Well written", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007", PostId = 7 },
+	new Comment { Id = 26, Content = "Clear explanation", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008", PostId = 8 },
 
-	new Comment { Id = 1023, Content = "Awesome post!", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009", PostId = 9 },
-	new Comment { Id = 1024, Content = "Keep posting 🔥", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010", PostId = 10 },
+	new Comment { Id = 27, Content = "Awesome post!", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009", PostId = 9 },
+	new Comment { Id = 28, Content = "Keep posting 🔥", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010", PostId = 10 },
 
-	new Comment { Id = 1025, Content = "Very insightful", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011", PostId = 1001 },
-	new Comment { Id = 1026, Content = "Loved the explanation", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012", PostId = 1001 },
+	new Comment { Id = 29, Content = "Very insightful", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011", PostId = 10 },
+	new Comment { Id = 30, Content = "Loved the explanation", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012", PostId = 10 },
 
-	new Comment { Id = 1027, Content = "Brilliant 👌", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013", PostId = 1 },
-	new Comment { Id = 1028, Content = "Nice structure", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014", PostId = 2 },
+	new Comment { Id = 31, Content = "Brilliant 👌", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013", PostId = 1 },
+	new Comment { Id = 32, Content = "Nice structure", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014", PostId = 2 },
 
-	new Comment { Id = 1029, Content = "Very informative", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015", PostId = 3 },
-	new Comment { Id = 1030, Content = "Good explanation 👍", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016", PostId = 4 },
+	new Comment { Id = 33, Content = "Very informative", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015", PostId = 3 },
+	new Comment { Id = 34, Content = "Good explanation 👍", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016", PostId = 4 },
 
-	new Comment { Id = 1031, Content = "Nice one!", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c", PostId = 5 },
-	new Comment { Id = 1032, Content = "Keep improving 💪", UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b", PostId = 6 }
+	new Comment { Id = 35, Content = "Nice one!", UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c", PostId = 5 },
+	new Comment { Id = 36, Content = "Keep improving 💪", UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b", PostId = 6 }
 
 );
 	}

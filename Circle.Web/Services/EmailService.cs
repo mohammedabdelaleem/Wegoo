@@ -6,7 +6,7 @@ public class EmailService(IOptions<EmailSettings> options) : IEmailService
 {
 	private readonly EmailSettings _options = options.Value;
 
-	public async Task SendEmailAsync(string toEmail, string subject, string body)
+    public async Task SendEmailAsync(string toEmail, string subject, string body)
 	{
 		var message = new MailMessage(_options.From, toEmail, subject, body);
 		message.IsBodyHtml = true;

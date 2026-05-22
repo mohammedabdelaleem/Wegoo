@@ -10,3 +10,4 @@ public class ReportRepository : GenericRepository<Report>, IReportRepository
 
 	
 }
+	

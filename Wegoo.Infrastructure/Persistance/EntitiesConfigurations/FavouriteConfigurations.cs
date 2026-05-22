@@ -214,13 +214,13 @@ public class FavouriteConfigurations : IEntityTypeConfiguration<Favourite>
 	new Favourite { Id = 0, UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b", PostId = 9 },
 
 	// Post 10 extra
-	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001", PostId = 10 },
+	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001", PostId = 9 },
 
 	// Special Post 1001 🔥
-	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002", PostId = 1001 },
-	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003", PostId = 1001 },
-	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004", PostId = 1001 },
-	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005", PostId = 1001 }
+	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002", PostId = 10},
+	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003", PostId = 10},
+	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004", PostId = 10},
+	new Favourite { Id = 0, UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005", PostId = 10}
 
 );	
 	}
