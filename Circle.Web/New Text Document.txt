@@ -1,0 +1,25 @@
+{
+  "StripeKeys": {
+    "SecretKey": "",
+    "PublishableKey": ""
+  },
+  "EmailSettings": {
+    "From": "wegooadmin@gmail.com",
+    "Username": "wegooadmin@gmail.com",
+    "Password": "dsoc mdea evvr mwat"
+  },
+  "Auth": {
+    "Google": {
+      "ClientId": "922381369037-0tu52s1gmk4bi597slpipqlu4ino49c0.apps.googleusercontent.com",
+      "ClientSecret": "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"
+    },
+    "GitHub": {
+      "ClientId": "Iv23licEZxuZPMHqGDgA",
+      "ClientSecret": "81d9e4579612c56179e12be6ee41a4875c660b2c"
+    },
+    "Facebook": {
+      "ClientId": "1549250986776145",
+      "ClientSecret": "b15044ee9091583b72e4d11fbafbfd11"
+    }
+  }
+}
