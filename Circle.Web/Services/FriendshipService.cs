@@ -68,11 +68,6 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
                 &&
                 r.Status == Pending 
                 ,
-
-
-
-
-
                 cancellationToken);
 
         if (requestExists)
@@ -147,6 +142,10 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
                     await _context.Friendships
                         .AddAsync(friendship, cancellationToken);
                 }
+
+                // follow after friendship automatically
+                // sender become the follower of reciever
+                await AddFollowAsync(friendshipRequest.SenderId, friendshipRequest.ReciverId, cancellationToken);
             }
 
             friendshipRequest.Status = newStatus;
@@ -199,6 +198,10 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             _context.RemoveRange(requests);
 
         await _context.SaveChangesAsync(cancellationToken);
+
+        //remove following for the sender 
+        await RemoveFollowAsync(senderId, reciverId, cancellationToken);
+
     }
 
     public async Task<IEnumerable<SuggestedFriendVm>>
@@ -438,4 +441,70 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         return currentUserFriendsIds
             .Count(targetUserFriendsIds.Contains);
     }
+
+    // adding and removing follow here ; to prevent circular service calling exception
+    private async Task AddFollowAsync(
+string followerId,
+string followingId,
+CancellationToken cancellationToken = default)
+    {
+        if (followerId == followingId)
+            return;
+
+        var followDb = await _context.Follows
+            .SingleOrDefaultAsync(x =>
+
+                x.FollowerId == followerId &&
+                x.FollowingId == followingId,
+
+                cancellationToken);
+
+
+        if (followDb == null)
+        {
+            // follow
+            var newFollow = new Follow
+            {
+                FollowerId = followerId,
+                FollowingId = followingId,
+                CreatedDate = DateTime.UtcNow
+            };
+
+            await _context.Follows
+                .AddAsync(newFollow, cancellationToken);
+
+            await _context.SaveChangesAsync(cancellationToken);
+
+        }
+    }
+
+
+    private async Task RemoveFollowAsync(
+   string followerId,
+   string followingId,
+   CancellationToken cancellationToken = default)
+    {
+        if (followerId == followingId)
+            return;
+
+        var followDb = await _context.Follows
+            .SingleOrDefaultAsync(x =>
+
+                x.FollowerId == followerId &&
+                x.FollowingId == followingId,
+
+                cancellationToken);
+
+
+        // unfollow
+        if (followDb != null)
+        {
+            _context.Follows.Remove(followDb);
+
+            await _context.SaveChangesAsync(cancellationToken);
+        }
+    }
+
+
+
 }

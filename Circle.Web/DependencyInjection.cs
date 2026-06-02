@@ -47,11 +47,14 @@ public static class DependencyInjection
 		#region Adding Custome Services
 		services.AddTransient<IEmailService, EmailService>();
 		services.AddScoped<IFileService, FileService>();
+
         services.AddScoped<IUserService, UserService>();
+
         services.AddScoped<IFriendshipService, FriendshipService>();
+        services.AddScoped<IFollowService, FollowService>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-        services.AddScoped<IFollowService, FollowService>();
+
         services.AddScoped<INotificationService, NotificationService>();
 		services.AddScoped<AuthService>();
 		#endregion

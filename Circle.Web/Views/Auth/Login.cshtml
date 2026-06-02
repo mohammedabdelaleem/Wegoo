@@ -26,9 +26,16 @@
                         </div>
 
                         <div class="mb-3">
-                            <input asp-for="Password" type="password"
-                                   class="form-control form-control-lg"
-                                   placeholder="Password">
+                          <div class="position-relative">
+                                <input asp-for="Password" type="password"
+                                       class="form-control form-control-lg"
+                                       placeholder="Password"
+                                       id="passwordInput">
+
+                                <i class="fa-solid fa-eye toggle-password-login"
+                                   onclick="togglePassword('passwordInput', this)"></i>
+
+                          </div>
                             <span asp-validation-for="Password" class="text-danger small"></span>
                         </div>
 
@@ -73,4 +80,23 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+            // 🔥 Password
+        const password = document.getElementById("passwordInput");
+     
+        function togglePassword(id, icon) {
+            const input = document.getElementById(id);
+
+            const isHidden = input.type === "password";
+            input.type = isHidden ? "text" : "password";
+
+            icon.classList.toggle("fa-eye");
+            icon.classList.toggle("fa-eye-slash");
+
+            icon.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        }
+
+
+    </script>
 }

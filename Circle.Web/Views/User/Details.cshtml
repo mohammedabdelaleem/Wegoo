@@ -64,23 +64,28 @@
                     </div>
 
                     <!-- ACTION BUTTON -->
-                    @if (Model.User.Id != signInUserId && !Model.IsFollowing)
+                    @if (Model.User.Id != signInUserId)
                     {
-                        <div>
-                            <button class="btn btn-dark rounded-pill px-4 follow-btn"
-                                    data-userid="@Model.User.Id">
-                                Follow
-                            </button>
-                        </div>
-                    }else
-                    {
-                        <div>
-                            <button class="btn btn-dark rounded-pill px-4 following-btn"
-                                    data-userid="@Model.User.Id">
-                                Following
-                            </button>
-                        </div>
+                        @if (!Model.IsFollowing)
+                        {
+                            <div>
+                                <button class="btn btn-dark rounded-pill px-4 follow-btn"
+                                        data-userid="@Model.User.Id">
+                                    Follow
+                                </button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div>
+                                <button class="btn btn-dark rounded-pill px-4 following-btn"
+                                        data-userid="@Model.User.Id">
+                                    Following
+                                </button>
+                            </div>
+                        }
                     }
+                  
 
                 </div>
             </div>

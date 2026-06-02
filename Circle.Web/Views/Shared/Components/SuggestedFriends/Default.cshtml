@@ -9,7 +9,7 @@
         <section class="follower-card d-flex align-items-center justify-content-between">
             <div class="d-flex align-items-center">
               <a asp-controller="User" asp-action="Details" asp-route-userId="@user.UserId">
-                    <img class="custom-img" src="~/Uploads/Users/@user.ImageName" />
+                    <img class="custom-img" src="~/Uploads/Users/@(!string.IsNullOrEmpty(user.ImageName) ? user.ImageName : "profile.jpg")" />
               </a>
               
                 <div class="ms-3">

@@ -26,7 +26,7 @@
         </li>
 
         <li>
-            <a asp-controller="Friends" class="nav-link custom-link @(Model == SidebarOptions.Friends ? "active-link" : "")">
+            <a asp-controller="Friends"  asp-action="Index" class="nav-link custom-link @(Model == SidebarOptions.Friends ? "active-link" : "")">
                 <i class="fa-solid fa-user-group" style="color:#32A8C3"></i>
                 <span>Friends</span>
             </a>

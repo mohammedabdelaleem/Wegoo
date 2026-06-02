@@ -29,4 +29,14 @@ public interface IFollowService
         string currentUserId,
         string targetUserId,
         CancellationToken cancellationToken = default);
+
+//    Task AddFollowAsync(
+//string followerId,
+//string followingId,
+//CancellationToken cancellationToken = default);
+
+//    Task RemoveFollowAsync(
+// string followerId,
+// string followingId,
+// CancellationToken cancellationToken = default);
 }

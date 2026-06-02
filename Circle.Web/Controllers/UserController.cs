@@ -104,6 +104,7 @@ public class UserController(
             IsFollowing = await _followService.IsFollowingAsync(signinUserId, userId),
             FollowersCount = await _followService.GetFollowersCountAsync(user.Id),
             FollowingsCount = await _followService.GetFollowingCountAsync(user.Id)
+            
         };
 
         return View(vm);

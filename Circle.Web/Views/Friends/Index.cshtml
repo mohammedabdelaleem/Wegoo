@@ -88,8 +88,10 @@
                                 {
                                     <div class="friend-card">
 
-                                        <img src="~/Uploads/Users/@friend.ImageName"
-                                             class="friend-img" />
+                                        <a asp-controller="User" asp-action="Details" asp-route-userId="@friend.UserId">
+                                          <img src="~/Uploads/Users/@friend.ImageName"
+                                                   class="friend-img" />
+                                        </a>
 
                                         <div class="p-3">
 
@@ -143,9 +145,10 @@
                             {
                                 <div class="friend-card">
 
-                                    <img src="~/Uploads/Users/@user.ImageName"
-                                         class="friend-img" />
-
+                                    <a asp-controller="User" asp-action="Details" asp-route-userId="@user.UserId">
+                                        <img src="~/Uploads/Users/@user.ImageName"
+                                             class="friend-img" />
+                                    </a>
                                     <div class="p-3">
 
                                         <h6 class="mb-1">
@@ -191,9 +194,10 @@
                             {
                                 <div class="friend-card">
 
-                                    <img src="~/Uploads/Users/@request.ImageName"
-                                         class="friend-img" />
-
+                                    <a asp-controller="User" asp-action="Details" asp-route-userId="@request.UserId">
+                                        <img src="~/Uploads/Users/@request.ImageName"
+                                             class="friend-img" />
+                                    </a>
                                     <div class="p-3">
 
                                         <h6 class="mb-3">
@@ -238,8 +242,10 @@
                             {
                                 <div class="friend-card">
 
-                                    <img src="~/Uploads/Users/@request.ImageName"
-                                         class="friend-img" />
+                                    <a asp-controller="User" asp-action="Details" asp-route-userId="@request.UserId">
+                                        <img src="~/Uploads/Users/@request.ImageName"
+                                             class="friend-img" />
+                                    </a>
 
                                     <div class="p-3">
 
