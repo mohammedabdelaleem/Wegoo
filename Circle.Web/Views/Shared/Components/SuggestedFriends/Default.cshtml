@@ -13,7 +13,7 @@
               </a>
               
                 <div class="ms-3">
-                    <div class="fw-bold">@user.FullName</div>
+                    <div class="fw-bold">@(user.FullName.Length > 10 ? user.FullName.Substring(0, 11)+"..." : user.FullName)</div>
                     <small class="text-muted"> @user.MutualFriendsCount mutual friends</small>
                 </div>
             </div>

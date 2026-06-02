@@ -3,8 +3,12 @@
   // the bridge between user and post
     public class Report : BaseEntity
     {
-		public string Reason { get; set; }
-		public string UserId { get; set; }
+
+        [MaxLength(500)]
+        public string Reason { get; set; }
+
+        [MaxLength(255)]
+        public string UserId { get; set; }
         public int PostId { get; set; }
 
         public Post Post { get; set; }

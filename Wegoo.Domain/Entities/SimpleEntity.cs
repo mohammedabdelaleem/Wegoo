@@ -2,5 +2,7 @@
 public class SimpleEntity
 {
 	public int Id { get; set; }
-	public string Name { get; set; }
+
+    [MaxLength(255)]
+    public string Name { get; set; }
 }

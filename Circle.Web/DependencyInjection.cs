@@ -36,12 +36,12 @@ public static class DependencyInjection
 		services.AddExternalAuthentication(configuration);
 
 
+		services.AddSignalR();
+
         services.AddOptions<EmailSettings>()
 					.BindConfiguration(nameof(EmailSettings))
 					.ValidateDataAnnotations()
 					.ValidateOnStart();
-
-		services.Configure<StripeKeys>(configuration.GetSection(nameof(StripeKeys)));
 
 
 		#region Adding Custome Services
@@ -52,6 +52,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IFollowService, FollowService>();
+        services.AddScoped<INotificationService, NotificationService>();
 		services.AddScoped<AuthService>();
 		#endregion
 

@@ -6,9 +6,25 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 {
 	public void Configure(EntityTypeBuilder<ApplicationUser> builder)
 	{
+		builder.Property(x => x.Id)
+			.HasMaxLength(255);	
+
+        builder
+          .HasMany(x => x.Posts)
+          .WithOne(x => x.User)
+          .HasForeignKey(x => x.UserId);
+
+        builder.HasMany(x => x.Comments)
+          .WithOne(x => x.User)
+          .HasForeignKey(x => x.UserId)
+          .OnDelete(DeleteBehavior.Cascade);
 
 
-		builder.HasData(new ApplicationUser
+        builder.HasMany(x => x.Stories)
+            .WithOne(x => x.User)
+            .HasForeignKey(x => x.UserId);
+
+        builder.HasData(new ApplicationUser
 		{
 			Id = DefaultUsers.AdminId,
 			FullName = DefaultUsers.AdminName,
@@ -332,19 +348,6 @@ public class ApplicationUserConfigurations : IEntityTypeConfiguration<Applicatio
 
 		);
 
-		builder
-		  .HasMany(x => x.Posts)
-		  .WithOne(x => x.User)
-		  .HasForeignKey(x => x.UserId);
-
-		builder.HasMany(x => x.Comments)
-		  .WithOne(x => x.User)
-		  .HasForeignKey(x => x.UserId)
-		  .OnDelete(DeleteBehavior.Cascade);
-
-
-		builder.HasMany(x => x.Stories)
-			.WithOne(x => x.User)
-			.HasForeignKey(x => x.UserId);
+		
 	}
 }

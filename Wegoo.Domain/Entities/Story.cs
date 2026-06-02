@@ -8,7 +8,8 @@ namespace Wegoo.Domain.Entities
 		public string? ImgName { get; set; }
 		
 		[ForeignKey("User")]
-		public string UserId { get; set; }
+        [MaxLength(255)]
+        public string UserId { get; set; }
 		public ApplicationUser User { get; set; }
 
 		// todo: we can make story has likes and favourites and comments exactly like post : not now

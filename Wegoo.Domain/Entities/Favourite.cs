@@ -3,6 +3,7 @@
   // the bridge between user and post
     public class Favourite : BaseEntity
     {
+        [MaxLength(255)]
         public string UserId { get; set; }
         public int PostId { get; set; }
 

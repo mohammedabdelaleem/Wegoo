@@ -17,7 +17,8 @@ namespace Wegoo.Domain.Entities
 		public bool IsDeleted { get; set; }
 
 		[ForeignKey("User")]
-		public string UserId { get; set; }
+        [MaxLength(255)]
+        public string UserId { get; set; }
 		public ApplicationUser User { get; set; }
 
 		public List<Comment> Comments { get; set; } = [];

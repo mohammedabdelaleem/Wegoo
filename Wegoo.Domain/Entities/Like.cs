@@ -3,7 +3,10 @@
   // the bridge between user and post
     public class Like : BaseEntity
     {
+
+        [MaxLength(255)]
         public string UserId { get; set; }
+
         public int PostId { get; set; }
 
         public Post Post { get; set; }

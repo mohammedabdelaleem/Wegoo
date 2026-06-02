@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Wegoo.Domain.Entities;
+
+public class Notification : BaseEntity
+{
+
+    [MaxLength(100)]
+    public string Type { get; set; }
+
+    public string Message { get; set; }
+
+    [MaxLength(255)]
+    public string RecieverId { get; set; }
+
+    public bool IsRead { get; set; }
+}

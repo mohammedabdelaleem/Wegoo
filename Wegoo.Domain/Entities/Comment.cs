@@ -10,6 +10,7 @@ namespace Wegoo.Domain.Entities
     {
         public string Content { get; set; }
 
+        [MaxLength(255)]
         public string UserId { get; set; }
         public int PostId { get; set; }
 

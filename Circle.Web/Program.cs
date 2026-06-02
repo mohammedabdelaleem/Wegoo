@@ -1,5 +1,6 @@
 using Stripe;
 using Wegoo.Mvc;
+using Wegoo.Web.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,5 +38,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+
+app.MapHub<NotificationsHub>("/notificationHub");
 
 app.Run();

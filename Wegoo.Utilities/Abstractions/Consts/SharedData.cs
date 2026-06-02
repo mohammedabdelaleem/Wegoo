@@ -29,7 +29,6 @@ public static class SharedData
         public const string Accepted = "Accepted";
         public const string Rejected = "Rejected";
         public const string Cancelled = "Cancelled";
-
     }
     public enum SidebarOptions
     {
@@ -46,6 +45,16 @@ public static class SharedData
         public static string ImageName = "ImageName";
     }
 
+
+    public static class NotificationTypes
+    {
+        public readonly static string NewPost = "NewPost";
+        public readonly static string Like = "Like"; 
+        public readonly static string Favourite = "Favourite"; 
+        public readonly static string AddComment = "AddComment"; 
+        public readonly static string RemoveComment = "RemoveComment"; 
+        public readonly static string UpdateComment = "UpdateComment"; 
+    }
 
 
 }

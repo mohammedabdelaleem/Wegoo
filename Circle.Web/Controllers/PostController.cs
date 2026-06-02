@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Wegoo.Application.Interfaces;
+using Wegoo.Domain.DTOs;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Repository;
 using Wegoo.Utilities.Extensions;
+using Wegoo.Web.Services;
 
 namespace Wegoo.Web.Controllers;
 
@@ -14,13 +16,16 @@ public class PostController(
 
       IUnitOfWork unitOfWork,
       UserManager<ApplicationUser> userManager,
-	  IFileService fileService) : BaseController(userManager)
+	  IFileService fileService,
+      INotificationService notificationService
+      
+      ) : BaseController(userManager)
 {
 
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IFileService _fileService = fileService;
-
+    private readonly INotificationService _notificationService = notificationService;
 
     public async Task<IActionResult> GetPostDetails(int postId)
     {
@@ -234,6 +239,15 @@ public class PostController(
             };
 
             await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
+           
+
+            // notification
+
+            var currentpost = await _unitOfWork.Post.GetAsync(x=>x.Id == postLikeVM.PostId && !x.IsDeleted, cancellationToken: cancellationToken);
+            var notificationDto = new NewNotificationDto { Message = $"{user.FullName} Likes Your Post", RecieverId = currentpost.UserId, Type = SharedData.NotificationTypes.Like };
+            await _notificationService.AddNotification(notificationDto, cancellationToken);
+      
+        
         }
 
         await _unitOfWork.CompleteAsync(cancellationToken);
