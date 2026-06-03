@@ -25,9 +25,9 @@ public class NotificationService(AppDbContext context) : INotificationService
         await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task<int> UnReadNotificationCount(string userId, CancellationToken cancellationToken = default)
+    public async Task<int> GetUnReadNotificationCountAsync(string userId, CancellationToken cancellationToken = default)
     {
-        var unreadNotificationCount = await _context.Notifications.CountAsync(x=>x.RecieverId == userId && !x.IsRead);
+        var unreadNotificationCount = await _context.Notifications.CountAsync(x =>x.RecieverId == userId && !x.IsRead, cancellationToken: cancellationToken);
         return unreadNotificationCount;
     }
 }

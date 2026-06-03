@@ -254,17 +254,20 @@ public class PostController(
                 RecieverId = currentpost.UserId,
                 SenderName=user.FullName,
                 SenderImageName = user.ImageName,
-                Type = SharedData.NotificationTypes.Like };
+                Type = SharedData.NotificationTypes.Like,
+            };
 
             await _notificationService.AddNotification(notificationDto, cancellationToken);
+            await _unitOfWork.CompleteAsync(cancellationToken);
 
+            notificationDto.UnReadNotificationCounter = await _notificationService.GetUnReadNotificationCountAsync(currentpost.UserId, cancellationToken);
+          
             // trigger notification on event
             await _hubContext.Clients.User(currentpost.UserId)
                   .SendAsync("newNotification", notificationDto, cancellationToken: cancellationToken);
         
         }
 
-        await _unitOfWork.CompleteAsync(cancellationToken);
 
         var post = await _unitOfWork.Post.GetAsync(x => x.Id == postLikeVM.PostId
         ,

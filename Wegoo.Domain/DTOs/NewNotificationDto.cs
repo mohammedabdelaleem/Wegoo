@@ -15,4 +15,5 @@ public class NewNotificationDto
     public string SenderName { get; set; }
     public string SenderImageName { get; set; }
 
+    public int UnReadNotificationCounter { get; set; }
 }

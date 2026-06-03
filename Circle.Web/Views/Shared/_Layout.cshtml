@@ -60,6 +60,17 @@
 
     <script>
 
+      // fetching the counter for unread notifications
+        $.ajax({
+        url: "/Notification/GetUnReadNotifications",
+        type: "GET",
+        success: function (count) {
+       console.log(count)
+        $("#notificationCount").html(count);
+
+        }
+        });
+
         // define connection
         var connection = new signalR.HubConnectionBuilder()
         .withUrl("/notificationHub")/*.withAutomaticReconnect()*/
@@ -121,6 +132,7 @@
 
         </div>`;
 
+        $("#notificationCount").html(notification.unReadNotificationCounter);
         $("#notificationSection").prepend(html);
 
         });
