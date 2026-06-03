@@ -11,4 +11,8 @@ public class NewNotificationDto
     public string Message { get; set; }
     public string Type { get; set; }
     public string RecieverId { get; set; }
+
+    public string SenderName { get; set; }
+    public string SenderImageName { get; set; }
+
 }

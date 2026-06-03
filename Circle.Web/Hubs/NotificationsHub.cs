@@ -7,6 +7,9 @@ public class NotificationsHub : Hub
 
     public override Task OnConnectedAsync()
     {
+        Console.WriteLine($"ConnectionId: {Context.ConnectionId}");
+        Console.WriteLine($"UserIdentifier: {Context.UserIdentifier}");
+
         return base.OnConnectedAsync();
     }
 

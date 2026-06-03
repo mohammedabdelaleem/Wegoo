@@ -17,5 +17,10 @@ public class Notification : BaseEntity
     [MaxLength(255)]
     public string RecieverId { get; set; }
 
+    [MaxLength(255)]
+    public string SenderName { get; set; }
+    public string SenderImageName { get; set; }
+
     public bool IsRead { get; set; }
+
 }

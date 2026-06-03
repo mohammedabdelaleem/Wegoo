@@ -31,15 +31,29 @@
 
 
             <div class="dropdown position-relative">
-                <button class="notifier new" id="notificationMenu" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
-                    <i class="bell fa-solid fa-bell "></i>
-                    <span class="badge">9 </span>
+                <button class="notifier new"
+                        id="notificationMenu"
+                        data-bs-toggle="dropdown"
+                        data-bs-display="static"
+                        aria-expanded="false">
+
+                    <i class="bell fa-solid fa-bell"></i>
+
+                    <span class="badge" id="notificationCount">
+                        9
+                    </span>
                 </button>
 
-                <div id="notificationSection" class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="notificationMenu">
-                    <h3>Notifications</h3>
-                    <section class="follower-card d-flex align-items-center justify-content-between">
+                <div class="dropdown-menu dropdown-menu-end notification-dropdown"
+                     aria-labelledby="notificationMenu">
+
+                    <div class="notification-header">
+                        <h5>Notifications</h5>
+                    </div>
+
+                    <section id="notificationSection">
                     </section>
+
                 </div>
             </div>
 
@@ -58,9 +72,9 @@
                     <div class="d-flex align-items-center gap-3 overflow-hidden">
 
                         <div>
-                           <a asp-controller="Account" asp-action="Index" >
+                            <a asp-controller="Account" asp-action="Index" >
                             <img src="~/Uploads/Users/@(signInUser.ImageName?? "profile.jpg")" class="profile rounded-circle" />
-                       </a>
+                        </a>
                           </div>
 
                         <div>
@@ -94,3 +108,4 @@
 
     </nav>
 </header>
+

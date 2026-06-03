@@ -2,11 +2,14 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.AspNetCore.SignalR;
+using NuGet.Protocol.Plugins;
 using Wegoo.Application.Interfaces;
 using Wegoo.Domain.DTOs;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Repository;
 using Wegoo.Utilities.Extensions;
+using Wegoo.Web.Hubs;
 using Wegoo.Web.Services;
 
 namespace Wegoo.Web.Controllers;
@@ -17,7 +20,8 @@ public class PostController(
       IUnitOfWork unitOfWork,
       UserManager<ApplicationUser> userManager,
 	  IFileService fileService,
-      INotificationService notificationService
+      INotificationService notificationService,
+      IHubContext<NotificationsHub> hubContext
       
       ) : BaseController(userManager)
 {
@@ -26,6 +30,7 @@ public class PostController(
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IFileService _fileService = fileService;
     private readonly INotificationService _notificationService = notificationService;
+    private readonly IHubContext<NotificationsHub> _hubContext = hubContext;
 
     public async Task<IActionResult> GetPostDetails(int postId)
     {
@@ -241,12 +246,21 @@ public class PostController(
             await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
            
 
-            // notification
-
+            // notificationnnn
             var currentpost = await _unitOfWork.Post.GetAsync(x=>x.Id == postLikeVM.PostId && !x.IsDeleted, cancellationToken: cancellationToken);
-            var notificationDto = new NewNotificationDto { Message = $"{user.FullName} Likes Your Post", RecieverId = currentpost.UserId, Type = SharedData.NotificationTypes.Like };
+        
+            var notificationDto = new NewNotificationDto {
+                Message = $"{user.FullName} Likes Your Post", 
+                RecieverId = currentpost.UserId,
+                SenderName=user.FullName,
+                SenderImageName = user.ImageName,
+                Type = SharedData.NotificationTypes.Like };
+
             await _notificationService.AddNotification(notificationDto, cancellationToken);
-      
+
+            // trigger notification on event
+            await _hubContext.Clients.User(currentpost.UserId)
+                  .SendAsync("newNotification", notificationDto, cancellationToken: cancellationToken);
         
         }
 

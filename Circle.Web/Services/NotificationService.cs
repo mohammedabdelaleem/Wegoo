@@ -14,6 +14,8 @@ public class NotificationService(AppDbContext context) : INotificationService
         {
             Message = notificationDto.Message,
             RecieverId = notificationDto.RecieverId,
+            SenderName=notificationDto.SenderName,
+            SenderImageName = notificationDto.SenderImageName,
             Type = notificationDto.Type,
             CreatedDate = DateTime.UtcNow,
             UpdatedDate = DateTime.UtcNow,
