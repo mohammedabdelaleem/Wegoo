@@ -48,13 +48,13 @@ public static class DependencyInjection
 		services.AddTransient<IEmailService, EmailService>();
 		services.AddScoped<IFileService, FileService>();
 
-        services.AddScoped<IUserService, UserService>();
-
-        services.AddScoped<IPostRepository, PostRepository>();
         services.AddScoped<IFriendshipService, FriendshipService>();
         services.AddScoped<IFollowService, FollowService>();
-        services.AddScoped<IHashtagRepository, HashtagRepository>();
 
+
+        services.AddScoped<IUserService, UserService>();
+
+        services.AddScoped<IPostService, PostService>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 

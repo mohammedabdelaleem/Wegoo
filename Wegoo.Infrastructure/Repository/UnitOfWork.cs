@@ -6,10 +6,6 @@ namespace Wegoo.Infrastructure.Repository;
 public class UnitOfWork : IUnitOfWork
 {
     private readonly AppDbContext _context ;
- //   private readonly IPostRepository _postRepository;
-	////private readonly IHashtagRepository hashtagRepository;
-	////private readonly IFileService fileService;
-
 
     public IPostRepository Post { get; set; }
 	public ILikeRepository Like { get; set; }
@@ -22,24 +18,19 @@ public class UnitOfWork : IUnitOfWork
 	public IPostHashtagRepository PostHashtag { get; set; }
 
 
-	public UnitOfWork(AppDbContext context, IPostRepository postRepository,
-			IHashtagRepository hashtagRepository,IFileService fileService)
+	public UnitOfWork(AppDbContext context)
 	{
-
 		_context = context;
-		//_postRepository = postRepository;
 
-
-		Post = new PostRepository(context, hashtagRepository,fileService);
-		Like = new LikeRepository(context);
-		Comment = new CommentRepository(context);
-		Favourite = new FavouriteRepository(context);
-		Report = new ReportRepository(context);
-		HiddenPost = new HiddenPostRepository(context);
-		Story = new StoryRepository(context);
-        Hashtag = new HashtagRepository(context);
-        PostHashtag = new PostHashtagRepository(context);
-
+		Post = new PostRepository(_context);
+		Like = new LikeRepository(_context);
+		Comment = new CommentRepository(_context);
+		Favourite = new FavouriteRepository(_context);
+		Report = new ReportRepository(_context);
+		HiddenPost = new HiddenPostRepository(_context);
+		Story = new StoryRepository(_context);
+        Hashtag = new HashtagRepository(_context);
+        PostHashtag = new PostHashtagRepository(_context);
 	}
 
 	public async Task<int> CompleteAsync(CancellationToken cancellationToken = default)

@@ -18,6 +18,7 @@ $(document).on("submit", ".like-form", function (e) {
 
   let form = $(this);
   let postId = form.find("input[name='PostId']").val();
+  let postUserId = form.find("input[name='PostUserId']").val();
 
   $.post("/Post/TogglePostLike", form.serialize(), function (html) {
 

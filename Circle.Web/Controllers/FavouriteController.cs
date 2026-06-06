@@ -9,17 +9,17 @@ namespace Wegoo.Web.Controllers;
 
 [Authorize]
 public class FavouriteController(
-                    IUnitOfWork unitOfWork,
+                    IPostService postService,
                     UserManager<ApplicationUser> userManager) : BaseController(userManager)
 {
-    private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IPostService _postService = postService;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
 
     public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
     {
 		var userId = User.GetUserId()!;
         var favouritePostsForUser = 
-            await _unitOfWork.Post.GetAllUserPostFavouritesAsync(userId, cancellationToken);
+            await _postService.GetAllUserPostFavouritesAsync(userId, cancellationToken);
         return View(favouritePostsForUser);
     }
 }

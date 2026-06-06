@@ -139,6 +139,8 @@
                     <div class="tab-pane fade"
                          id="suggested">
 
+                        @if (Model.SuggestedFriends.Any())
+                        {
                         <div class="friends-grid">
 
                             @foreach (var user in Model.SuggestedFriends)
@@ -180,7 +182,23 @@
                             }
 
                         </div>
+                        }
+                        else
+                        {
+                            <div class="empty-friends text-center py-5">
 
+                                <i class="fa-solid fa-user-group empty-icon"></i>
+
+                                <h5 class="mt-3">
+                                    No Suggested friends
+                                </h5>
+
+                                <p class="text-muted">
+                                    I New Friends You Will See Here
+                                </p>
+
+                            </div>
+                        }
                     </div>
 
 
@@ -188,6 +206,8 @@
                     <div class="tab-pane fade"
                          id="recivedRequests">
 
+                        @if (Model.RecivedFriendRequests.Any())
+ {
                         <div class="friends-grid">
 
                             @foreach (var request in Model.RecivedFriendRequests)
@@ -229,13 +249,30 @@
                             }
 
                         </div>
+                        }
+                        else
+                        {
+                            <div class="empty-friends text-center py-5">
 
+                                <i class="fa-solid fa-user-group empty-icon"></i>
+
+                                <h5 class="mt-3">
+                                    No Recived FriendRequests
+                                </h5>
+
+                                <p class="text-muted">
+                                    Network Is Networth. 
+                                </p>
+
+                            </div>
+                        }
                     </div>
 
                     <!-- sent Requests -->
                     <div class="tab-pane fade"
                          id="sentRequests">
-
+                          @if (Model.AllFriends.Any())
+ {
                         <div class="friends-grid">
 
                             @foreach (var request in Model.SentFriendRequests)
@@ -272,7 +309,23 @@
                             }
 
                         </div>
+                        }
+                        else
+                        {
+                            <div class="empty-friends text-center py-5">
 
+                                <i class="fa-solid fa-user-group empty-icon"></i>
+
+                                <h5 class="mt-3">
+                                    No Sent FriendRequests
+                                </h5>
+
+                                <p class="text-muted">
+                                   Network Is Networth
+                                </p>
+
+                            </div>
+                        }
                     </div>
 
                 </div>

@@ -9,4 +9,5 @@ namespace Wegoo.Domain.DTOs;
 public class PostLikeDto
 {
     public int PostId { get; set; }
+    public string PostUserId { get; set; }
 }

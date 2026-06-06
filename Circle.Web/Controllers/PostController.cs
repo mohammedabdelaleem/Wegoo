@@ -11,6 +11,7 @@ using Wegoo.Infrastructure.Repository;
 using Wegoo.Utilities.Extensions;
 using Wegoo.Infrastructure.Hubs;
 using Wegoo.Infrastructure.Services;
+using Mapster;
 
 namespace Wegoo.Web.Controllers;
 
@@ -18,24 +19,26 @@ namespace Wegoo.Web.Controllers;
 public class PostController(
 
       IUnitOfWork unitOfWork,
+      IPostService postService,
       UserManager<ApplicationUser> userManager,
-	  IFileService fileService,
+      IFileService fileService,
       INotificationService notificationService
         ) : BaseController(userManager)
 {
 
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly IPostService _postService = postService;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
-    private readonly IFileService _fileService = fileService;
+    //private readonly IFileService _fileService = fileService;
     private readonly INotificationService _notificationService = notificationService;
 
 
     [HttpGet]
     public async Task<IActionResult> GetPostDetails(int postId)
     {
-         var post = await _unitOfWork.Post.GetPostDetailsAsync(postId);
+        var post = await _postService.GetPostDetailsAsync(postId);
 
-        if(post.Id == 0)
+        if (post.Id == 0)
             return NotFound();
 
 
@@ -73,8 +76,7 @@ public class PostController(
 
         var user = CurrentUser;
 
-       await _unitOfWork.Post.CreatePostAsync(postdto, user, cancellationToken);
-       await _unitOfWork.CompleteAsync(cancellationToken);
+        await _postService.CreatePostAsync(postdto, user, cancellationToken);
 
         return RedirectToAction(nameof(Index), "Home");
     }
@@ -88,10 +90,10 @@ public class PostController(
 
         var user = CurrentUser;
 
-      var action =  await _unitOfWork.Post.RemoveHidePostAsync(id, user, cancellationToken);
-   
-       if(action == SharedData.enPostActions.Delete)
-          {
+        var action = await _postService.RemoveHidePostAsync(id, user, cancellationToken);
+
+        if (action == SharedData.enPostActions.Delete)
+        {
             return Ok(new
             {
                 success = true,
@@ -99,10 +101,10 @@ public class PostController(
                 message = "Post deleted"
             });
         }
-        
-        else if(action == SharedData.enPostActions.Hide)// non-owner : hide 
+
+        else if (action == SharedData.enPostActions.Hide)// non-owner : hide 
         {
-          
+
             return Ok(new
             {
                 success = true,
@@ -110,7 +112,7 @@ public class PostController(
                 message = "Post hidden"
             });
         }
-       else
+        else
         {
             return BadRequest();
         }
@@ -120,14 +122,15 @@ public class PostController(
     [HttpPost]
     public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
     {
-       
+       // 8f6b2a34 - 0b19 - 4b27 - 91d0 - ec4f74f1a29c
+       // 019e9d81 - ce11 - 766d - ad67 - 5ea30f377902
         var user = CurrentUser;
 
-       var result = await _unitOfWork.Post.TogglePostLikeAsync(postLikeVM.PostId, user, cancellationToken);
+        var result = await _postService.TogglePostLikeAsync(postLikeVM.Adapt<PostLikeDto>(), user, cancellationToken);
 
         if (result.SendNotification)
         {
-         // notificationn
+            // notificationn
             var userDto = new UserNotificationDto { UserId = user.Id, FullName = user.FullName, ImageName = user.ImageName };
             await _notificationService.SendNotificationAsync(userDto, postLikeVM.PostId, cancellationToken);
 
@@ -145,7 +148,7 @@ public class PostController(
     {
         var user = CurrentUser;
 
-        bool isFavourite = await _unitOfWork.Post.TogglePostFavouriteAsync(postFavouriteVM.PostId, user, cancellationToken);
+        bool isFavourite = await _postService.TogglePostFavouriteAsync(postFavouriteVM.PostId, user, cancellationToken);
 
         return Ok(new { isFavourite });
     }
@@ -155,7 +158,7 @@ public class PostController(
     {
         var user = CurrentUser;
 
-        var result = await _unitOfWork.Post.TogglePostVisabilityAsync(postId, user, cancellationToken);
+        var result = await _postService.TogglePostVisabilityAsync(postId, user, cancellationToken);
 
         if (result == SharedData.enPostActions.None)
             return BadRequest();

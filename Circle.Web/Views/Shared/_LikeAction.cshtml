@@ -4,8 +4,9 @@
     var userId = User.GetUserId();
 }
 
-<div class="like-section" id="like-section-@Model.Id" data-postid="@Model.Id">
+<div class="like-section" id="like-section-@Model.Id" data-postid="@Model.Id" >
     <input type="hidden"  name="PostId" value="@Model.Id" />
+    <input type="hidden"  name="PostUserId" value="@Model.UserId" />
     <button type="submit" class="heart-btn"><i class="@(Model.Likes.Any(x => x.UserId == userId) ? "fa-solid active" : "fa-regular") fa-heart"></i> </button>
     <span>@Model.Likes.Count()</span>
 </div>  
