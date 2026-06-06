@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System;
 using Wegoo.Application.Interfaces;
-using Wegoo.Web.Services;
+using Wegoo.Infrastructure.Services;
 
 namespace Wegoo.Web.Controllers;
 

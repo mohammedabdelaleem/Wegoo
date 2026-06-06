@@ -2,7 +2,7 @@
 using System.Linq.Expressions;
 using Wegoo.Infrastructure.Persistance;
 
-namespace Wegoo.Web.Services;
+namespace Wegoo.Infrastructure.Services;
 
 public class UserService(AppDbContext context) : IUserService
 {

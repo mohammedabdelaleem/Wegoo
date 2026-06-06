@@ -1,4 +1,6 @@
-﻿namespace Wegoo.Web.Services;
+﻿using Wegoo.Domain.DTOs;
+
+namespace Wegoo.Infrastructure.Services;
 
 public interface IFollowService
 {
@@ -7,12 +9,12 @@ public interface IFollowService
     string followingId,
     CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<FollowUserVm>> GetFollowersAsync(
+    Task<IEnumerable<FollowUserDto>> GetFollowersAsync(
         string userId,
         List<Friendship> allFriendships,
         CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<FollowUserVm>> GetFollowingAsync(
+    Task<IEnumerable<FollowUserDto>> GetFollowingAsync(
         string userId,
         List<Friendship> allFriendships,
         CancellationToken cancellationToken = default);

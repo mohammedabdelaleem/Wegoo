@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.SignalR;
+﻿
+using Microsoft.AspNetCore.SignalR;
 
-namespace Wegoo.Web.Hubs;
+namespace Wegoo.Infrastructure.Hubs;
 
 public class NotificationsHub : Hub
 {

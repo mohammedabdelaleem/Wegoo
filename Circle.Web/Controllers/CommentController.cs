@@ -12,7 +12,6 @@ public class CommentController(
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
-    //private readonly IFileService _fileService = fileService;
 
 
 

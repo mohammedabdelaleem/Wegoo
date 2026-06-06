@@ -13,7 +13,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 	}
 
 
-	public async Task<List<T>> GetAllAsync(
+	public virtual async Task<List<T>> GetAllAsync(
 		Expression<Func<T, bool>>? predicate = null,
 		//string? include = null,
 		Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
@@ -68,7 +68,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 		return await query.ToListAsync(cancellationToken);
 	}
 
-	public async Task<IEnumerable<SimpleEntity>> GetAllInShortAsync(
+    public virtual async Task<IEnumerable<SimpleEntity>> GetAllInShortAsync(
 	Expression<Func<T, bool>>? predicate = null,
 	//string? include = null,
 	Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
@@ -108,7 +108,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 	}
 
 
-	public async Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null,
+    public virtual async Task<T?> GetAsync(Expression<Func<T, bool>>? predicate = null,
   //string? include = null,
   Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null,
 		CancellationToken cancellationToken = default)
@@ -136,7 +136,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 		return await query.SingleOrDefaultAsync(cancellationToken);
 	}
 
-	public async Task SaveAsync(T entity, string username, CancellationToken cancellationToken = default)
+    public virtual async Task SaveAsync(T entity, string username, CancellationToken cancellationToken = default)
 	{
 		if (entity.Id == 0) // so wee need to ensure T is inherited from BaseEntity
 		{
@@ -164,14 +164,14 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 
 
 
-	public bool Remove(T entity)
+    public virtual bool Remove(T entity)
 	{
 
 		dbSet.Remove(entity);
 		return true;
 	}
 
-	public bool RemoveRange(IEnumerable<T> entities)
+    public virtual bool RemoveRange(IEnumerable<T> entities)
 	{
 		dbSet.RemoveRange(entities);
 		return true;
@@ -188,7 +188,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 
 
 
-	public async Task<int> CountAsync(
+    public virtual async Task<int> CountAsync(
 		Expression<Func<T, object>>? distinctByExpression = null,
 		CancellationToken cancellationToken = default)
 	{
@@ -204,6 +204,7 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 
 
 	}
+  
 	public IQueryable<T> GetQueryable()
 	{
 		return dbSet.AsQueryable();

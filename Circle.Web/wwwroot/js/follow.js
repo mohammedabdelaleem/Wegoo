@@ -1,30 +1,39 @@
-﻿$(document).on("click", ".follow-btn", function () {
+﻿
+$(document).on("click", ".follow-btn, .following-btn", function () {
 
-  const btn = $(this);
+    const btn = $(this);
+    btn.prop("disabled", true);
 
-  $.ajax({
-    url: "/Follow/ToggleFollow",
-    type: "POST",
-    data: {
-      followingId: btn.data("userid")
-    },
+    $.ajax({
+        url: "/Follow/ToggleFollow",
+        type: "POST",
+        headers: {
+            RequestVerificationToken:
+                $('input[name="__RequestVerificationToken"]').val()
+        },
+        data: {
+            followingId: btn.data("userid")
+        },
 
-    success: function (response) {
+        success: function (response) {
+            if (response.isFollowing) {
 
-      if (response.isFollowing) {
+                btn
+                    .removeClass("follow-btn")
+                    .addClass("following-btn")
+                    .text("Following");
+            }
+            else {
 
-        btn
-          .removeClass("follow-btn")
-          .addClass("following-btn")
-          .text("Following");
-      }
-      else {
+                btn
+                    .removeClass("following-btn")
+                    .addClass("follow-btn")
+                    .text("Follow");
+            }
+        },
 
-        btn
-          .removeClass("following-btn")
-          .addClass("follow-btn")
-          .text("Follow");
-      }
-    }
-  });
+        complete: function () {
+            btn.prop("disabled", false);
+        }
+    });
 });

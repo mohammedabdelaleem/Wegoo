@@ -2,7 +2,7 @@
 using Wegoo.Infrastructure.Persistance;
 using static Wegoo.Utilities.Abstractions.Consts.SharedData.FriendshipRequestStatus;
 
-namespace Wegoo.Web.Services;
+namespace Wegoo.Infrastructure.Services;
 
 public class FriendshipService(AppDbContext context) : IFriendshipService
 {
@@ -204,7 +204,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
 
     }
 
-    public async Task<IEnumerable<SuggestedFriendVm>>
+    public async Task<IEnumerable<SuggestedFriendDto>>
     GetSuggestedFriendsAsync(
         string userId,
         int size,
@@ -246,7 +246,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             .ToListAsync(cancellationToken);
 
         // STEP 2 => MAP IN MEMORY
-        var result = users.Select(u => new SuggestedFriendVm
+        var result = users.Select(u => new SuggestedFriendDto
         {
             UserId = u.Id,
             FullName = u.FullName,
@@ -267,7 +267,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         return result;
     }
 
-    public async Task<IEnumerable<FriendRequestVm>>
+    public async Task<IEnumerable<FriendRequestDto>>
     GetRecivedFriendRequestsAsync(
         string userId,
         List<Friendship> allFriendships,
@@ -287,7 +287,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             .ToListAsync(cancellationToken);
 
         // STEP 2 => MAP IN MEMORY
-        var result = requests.Select(r => new FriendRequestVm
+        var result = requests.Select(r => new FriendRequestDto
         {
             RequestId = r.Id,
 
@@ -308,7 +308,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         return result;
     }
 
-    public async Task<IEnumerable<FriendRequestVm>>
+    public async Task<IEnumerable<FriendRequestDto>>
     GetSentFriendRequestsAsync(
         string userId,
         List<Friendship> allFriendships,
@@ -328,7 +328,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             .ToListAsync(cancellationToken);
 
         // STEP 2 => MAP IN MEMORY
-        var result = requests.Select(r => new FriendRequestVm
+        var result = requests.Select(r => new FriendRequestDto
         {
             RequestId = r.Id,
 
@@ -349,7 +349,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         return result;
     }
 
-    public async Task<IEnumerable<FriendCardVm>>
+    public async Task<IEnumerable<FriendCardDto>>
     GetAllFriendsForUserAsync(
         string userId,
         List<Friendship> allFriendships,
@@ -370,7 +370,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             .ToListAsync(cancellationToken);
 
         // STEP 2 => MAP IN MEMORY
-        var result = friendships.Select(f => new FriendCardVm
+        var result = friendships.Select(f => new FriendCardDto
         {
             UserId =
                 f.SenderId == userId

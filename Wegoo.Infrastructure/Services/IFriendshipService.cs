@@ -1,6 +1,6 @@
 ﻿using Wegoo.Domain.DTOs;
 
-namespace Wegoo.Web.Services;
+namespace Wegoo.Infrastructure.Services;
 
 public interface IFriendshipService
 {
@@ -8,15 +8,15 @@ public interface IFriendshipService
     public Task ManageFriendshipRequstAsync(int requestId, string newStatus, CancellationToken cancellationToken = default);
     Task RemoveFriendshipAsync(string senderId, string reciverId, CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<SuggestedFriendVm>> GetSuggestedFriendsAsync(string userId, int size, List<Friendship> allFriendships, CancellationToken cancellationToken = default);
-    Task<IEnumerable<FriendCardVm>> GetAllFriendsForUserAsync(string userId, List<Friendship> allFriendships, CancellationToken cancellationToken = default);
+    Task<IEnumerable<SuggestedFriendDto>> GetSuggestedFriendsAsync(string userId, int size, List<Friendship> allFriendships, CancellationToken cancellationToken = default);
+    Task<IEnumerable<FriendCardDto>> GetAllFriendsForUserAsync(string userId, List<Friendship> allFriendships, CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<FriendRequestVm>> GetSentFriendRequestsAsync(
+    Task<IEnumerable<FriendRequestDto>> GetSentFriendRequestsAsync(
     string userId,
     List<Friendship> allFriendships,
     CancellationToken cancellationToken = default);
 
-    Task<IEnumerable<FriendRequestVm>> GetRecivedFriendRequestsAsync(
+    Task<IEnumerable<FriendRequestDto>> GetRecivedFriendRequestsAsync(
     string userId,
     List<Friendship> allFriendships,
     CancellationToken cancellationToken = default);

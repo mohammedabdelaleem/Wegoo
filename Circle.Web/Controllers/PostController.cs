@@ -9,8 +9,8 @@ using Wegoo.Domain.DTOs;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Repository;
 using Wegoo.Utilities.Extensions;
-using Wegoo.Web.Hubs;
-using Wegoo.Web.Services;
+using Wegoo.Infrastructure.Hubs;
+using Wegoo.Infrastructure.Services;
 
 namespace Wegoo.Web.Controllers;
 
@@ -20,41 +20,26 @@ public class PostController(
       IUnitOfWork unitOfWork,
       UserManager<ApplicationUser> userManager,
 	  IFileService fileService,
-      INotificationService notificationService,
-      IHubContext<NotificationsHub> hubContext
-      
-      ) : BaseController(userManager)
+      INotificationService notificationService
+        ) : BaseController(userManager)
 {
 
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IFileService _fileService = fileService;
     private readonly INotificationService _notificationService = notificationService;
-    private readonly IHubContext<NotificationsHub> _hubContext = hubContext;
 
+
+    [HttpGet]
     public async Task<IActionResult> GetPostDetails(int postId)
     {
-        var post = await _unitOfWork.Post.GetAsync(
-            x => x.Id == postId,
-            include: q => q
-                .Include(p => p.User)
-                .Include(p => p.Comments).ThenInclude(c => c.User)
-                .Include(p => p.Favourites)
-                .Include(p => p.Likes)
-        );
+         var post = await _unitOfWork.Post.GetPostDetailsAsync(postId);
 
-        if (post == null)
+        if(post.Id == 0)
             return NotFound();
 
 
-
-		post.Comments = post.Comments?
-	                    .OrderByDescending(c => c.CreatedDate)
-	                    .ToList();
-
-
-
-		var html = await this.RenderViewAsync(
+        var html = await this.RenderViewAsync(
             "_SinglePost",
             post,
             true,
@@ -80,63 +65,16 @@ public class PostController(
             return RedirectToAction(nameof(Index), "Home");
         }
 
-        var userId = User.GetUserId()!;
-        var user = await _userManager.FindByIdAsync(userId)!;
-
-        var post = new Post
+        var postdto = new PostDto
         {
             Content = postVM.Content,
-            UserId = userId,
+            Image = postVM.Image,
         };
 
-        // Image
-        if (postVM.Image != null && postVM.Image.Length > 0 &&
-            postVM.Image.ContentType.Contains("image"))
-        {
-            post.ImgName = await _fileService.UploadImageAsync(postVM.Image, "Posts", cancellationToken: cancellationToken);
-        }
+        var user = CurrentUser;
 
-        // Hashtags
-        if (!string.IsNullOrEmpty(post.Content))
-        {
-            var postHashtags = post.Content.GetHashtags();
-
-            var existingTags = await _unitOfWork.Hashtag
-                .GetAllAsync(x => postHashtags.Contains(x.Title), cancellationToken: cancellationToken);
-
-            var existingTagsDict = existingTags.ToDictionary(x => x.Title);
-
-            foreach (var hashtag in postHashtags)
-            {
-                if (!existingTagsDict.TryGetValue(hashtag, out var hashtagDB))
-                {
-                    hashtagDB = new Hashtag
-                    {
-                        Title = hashtag,
-                        Count = 1
-                    };
-
-                    await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken);
-                    existingTagsDict[hashtag] = hashtagDB;
-                }
-                else
-                {
-                    hashtagDB.Count++;
-                }
-
-                post.PostHashtags.Add(new PostHashtag
-                {
-                    Post = post,
-                    Hashtag = hashtagDB //You don’t save rows. You describe a graph → EF turns it into SQL.
-                });
-            }
-        }
-
-        //  ONE SAVE ONLY
-        await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
-        await _unitOfWork.CompleteAsync(cancellationToken);
-
-        var ppp = post;
+       await _unitOfWork.Post.CreatePostAsync(postdto, user, cancellationToken);
+       await _unitOfWork.CompleteAsync(cancellationToken);
 
         return RedirectToAction(nameof(Index), "Home");
     }
@@ -148,45 +86,12 @@ public class PostController(
         // if the post owner remove 
         // else only hide
 
-        var userId = User.GetUserId()!;
-        var user = await _userManager.FindByIdAsync(userId);
+        var user = CurrentUser;
 
-        var post = await _unitOfWork.Post.GetAsync(x => x.Id == id, cancellationToken: cancellationToken);
-
-        if (post == null)
-            return BadRequest();
-
-        if (post.UserId == userId) // owner : remove
-        {
-            post.IsDeleted = true;
-            await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
-
-            // decrease post hashtags
-            if (!string.IsNullOrEmpty(post.Content))
-            {
-                var postHashtags = post.Content.GetHashtags();
-
-                foreach (var hashtag in postHashtags)
-                {
-                    var hashtagDB = await _unitOfWork.Hashtag.GetAsync(x => x.Title == hashtag, cancellationToken: cancellationToken);
-                    if (hashtagDB is not null)
-                    {
-                        if (hashtagDB.Count == 1)
-                        {
-                            _unitOfWork.Hashtag.Remove(hashtagDB);
-                        }
-                        else
-                        {
-                            hashtagDB.Count--;
-                            await _unitOfWork.Hashtag.SaveAsync(hashtagDB, user.FullName, cancellationToken: cancellationToken);
-                        } // todo: we need to handle the post counter with this ajax call
-                    }
-                }
-
-
-            }
-
-            await _unitOfWork.CompleteAsync(cancellationToken);
+      var action =  await _unitOfWork.Post.RemoveHidePostAsync(id, user, cancellationToken);
+   
+       if(action == SharedData.enPostActions.Delete)
+          {
             return Ok(new
             {
                 success = true,
@@ -194,23 +99,10 @@ public class PostController(
                 message = "Post deleted"
             });
         }
-        else // non-owner : hide 
+        
+        else if(action == SharedData.enPostActions.Hide)// non-owner : hide 
         {
-            var exists = await _unitOfWork.HiddenPost.GetAsync(x => x.UserId == userId && x.PostId == id, cancellationToken: cancellationToken);
-            if (exists == null)
-            {
-                exists = new HiddenPost
-                {
-                    PostId = id,
-                    UserId = userId,
-                };
-
-                await _unitOfWork.HiddenPost.SaveAsync(exists, user.FullName, cancellationToken);
-                await _unitOfWork.CompleteAsync(cancellationToken);
-
-            }
-
-
+          
             return Ok(new
             {
                 success = true,
@@ -218,56 +110,28 @@ public class PostController(
                 message = "Post hidden"
             });
         }
+       else
+        {
+            return BadRequest();
+        }
     }
 
 
     [HttpPost]
     public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
     {
-        var userId = User.GetUserId()!;
-        var user = await _userManager.FindByIdAsync(userId);
+       
+        var user = CurrentUser;
 
-        var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userId && l.PostId == postLikeVM.PostId, cancellationToken: cancellationToken);
+       var result = await _unitOfWork.Post.TogglePostLikeAsync(postLikeVM.PostId, user, cancellationToken);
 
-        if (like is not null)
+        if (result.SendNotification)
         {
-            _unitOfWork.Like.Remove(like);
+         // notificationn
+            var userDto = new UserNotificationDto { UserId = user.Id, FullName = user.FullName, ImageName = user.ImageName };
+            await _notificationService.SendNotificationAsync(userDto, postLikeVM.PostId, cancellationToken);
+
         }
-        else
-        {
-
-            var newLike = new Like
-            {
-                PostId = postLikeVM.PostId,
-                UserId = userId,
-
-            };
-
-            await _unitOfWork.Like.SaveAsync(newLike, user.FullName, cancellationToken);
-           
-
-            // notificationnnn
-            var currentpost = await _unitOfWork.Post.GetAsync(x=>x.Id == postLikeVM.PostId && !x.IsDeleted, cancellationToken: cancellationToken);
-        
-            var notificationDto = new NewNotificationDto {
-                Message = $"{user.FullName} Likes Your Post", 
-                RecieverId = currentpost.UserId,
-                SenderName=user.FullName,
-                SenderImageName = user.ImageName,
-                Type = SharedData.NotificationTypes.Like,
-            };
-
-            await _notificationService.AddNotification(notificationDto, cancellationToken);
-            await _unitOfWork.CompleteAsync(cancellationToken);
-
-            notificationDto.UnReadNotificationCounter = await _notificationService.GetUnReadNotificationCountAsync(currentpost.UserId, cancellationToken);
-          
-            // trigger notification on event
-            await _hubContext.Clients.User(currentpost.UserId)
-                  .SendAsync("newNotification", notificationDto, cancellationToken: cancellationToken);
-        
-        }
-
 
         var post = await _unitOfWork.Post.GetAsync(x => x.Id == postLikeVM.PostId
         ,
@@ -279,54 +143,27 @@ public class PostController(
     [HttpPost]
     public async Task<IActionResult> TogglePostFavourite(PostFavouriteVM postFavouriteVM, CancellationToken cancellationToken = default)
     {
-        var userId = User.GetUserId()!;
-        var user = await _userManager.FindByIdAsync(userId);
+        var user = CurrentUser;
 
-        var favouriteRecord = await _unitOfWork.Favourite.GetAsync(
-            x => x.UserId == userId && x.PostId == postFavouriteVM.PostId, cancellationToken: cancellationToken);
+        bool isFavourite = await _unitOfWork.Post.TogglePostFavouriteAsync(postFavouriteVM.PostId, user, cancellationToken);
 
-        if (favouriteRecord is not null)
-        {
-            _unitOfWork.Favourite.Remove(favouriteRecord);
-        }
-        else
-        {
-
-            var newFavouriteRecord = new Favourite
-            {
-                UserId = userId,
-                PostId = postFavouriteVM.PostId,
-
-            };
-
-            await _unitOfWork.Favourite.SaveAsync(newFavouriteRecord, user.FullName, cancellationToken: cancellationToken);
-        }
-        await _unitOfWork.CompleteAsync(cancellationToken);
-
-        return Ok(new { isFavourite = favouriteRecord == null });
+        return Ok(new { isFavourite });
     }
 
     [HttpPost]
     public async Task<IActionResult> TogglePostVisability(int postId, CancellationToken cancellationToken = default)
     {
-        var userId = User.GetUserId()!;
-        var user = await _userManager.FindByIdAsync(userId);
+        var user = CurrentUser;
 
-        var post = await _unitOfWork.Post.GetAsync(
-            x => x.Id == postId, cancellationToken: cancellationToken);
+        var result = await _unitOfWork.Post.TogglePostVisabilityAsync(postId, user, cancellationToken);
 
-        if (post is null)
+        if (result == SharedData.enPostActions.None)
             return BadRequest();
-
-        post.IsPrivate = !post.IsPrivate;
-
-        await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken: cancellationToken);
-        await _unitOfWork.CompleteAsync(cancellationToken);
 
         return Ok(new
         {
-            isPrivate = post.IsPrivate,
-            message = post.IsPrivate ? "Post is now Private 🔒" : "Post is now Public 🌍"
+            isPrivate = result,
+            message = result == SharedData.enPostActions.Private ? "Post is now Private 🔒" : "Post is now Public 🌍"
         });
     }
 

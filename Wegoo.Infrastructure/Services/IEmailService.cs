@@ -1,4 +1,4 @@
-﻿namespace Wegoo.Mvc.Services;
+﻿namespace Wegoo.Infrastructure.Services;
 
 public interface IEmailService
 {

@@ -16,10 +16,16 @@ public class FriendCardDto
     public string? ImageName { get; set; }
 
     public int MutualFriendsCount { get; set; }
+    public string MutualFriendsDisplay =>
+   MutualFriendsCount switch
+   {
+       0 => "No mutual friends",
+       1 => "1 mutual friend",
+       _ => $"{MutualFriendsCount} mutual friends"
+   };
+    //public bool IsFriend { get; set; }
 
-    public bool IsFriend { get; set; }
+    //public bool IsPending { get; set; }
 
-    public bool IsPending { get; set; }
-
-    public bool IsRequestReceived { get; set; }
+    //public bool IsRequestReceived { get; set; }
 }

@@ -8,9 +8,9 @@ using Wegoo.Application.Interfaces;
 using Wegoo.Domain.Entities;
 using Wegoo.Infrastructure.Persistance;
 using Wegoo.Infrastructure.Repository;
-using Wegoo.Mvc.Services;
+using Wegoo.Infrastructure.Services;
 using Wegoo.Utilities.Abstractions.Consts;
-using Wegoo.Web.Services;
+
 
 namespace Wegoo.Mvc;
 
@@ -50,8 +50,11 @@ public static class DependencyInjection
 
         services.AddScoped<IUserService, UserService>();
 
+        services.AddScoped<IPostRepository, PostRepository>();
         services.AddScoped<IFriendshipService, FriendshipService>();
         services.AddScoped<IFollowService, FollowService>();
+        services.AddScoped<IHashtagRepository, HashtagRepository>();
+
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 

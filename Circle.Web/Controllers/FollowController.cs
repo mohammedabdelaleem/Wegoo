@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Wegoo.Utilities.Extensions;
-using Wegoo.Web.Services;
+using Wegoo.Infrastructure.Services;
 
 namespace Wegoo.Web.Controllers;
 
@@ -32,3 +32,4 @@ public class FollowController(
         });
     }
 }
+

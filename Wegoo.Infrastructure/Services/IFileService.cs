@@ -1,5 +1,7 @@
 ﻿
-namespace Wegoo.Mvc.Services;
+using Microsoft.AspNetCore.Http;
+
+namespace Wegoo.Infrastructure.Services;
 
 public interface IFileService
 {

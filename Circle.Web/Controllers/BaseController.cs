@@ -31,4 +31,10 @@ public class BaseController(UserManager<ApplicationUser> userManager) : Controll
 		}
 		await next();
 	}
+
+    public ApplicationUser? CurrentUser =>
+    HttpContext?.Items["CurrentUser"] as ApplicationUser;
+
+	public string? CurrentUserId =>
+		HttpContext?.Items["CurrentUserId"] as string;
 }

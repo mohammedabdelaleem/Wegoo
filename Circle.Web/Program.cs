@@ -1,6 +1,6 @@
 using Stripe;
 using Wegoo.Mvc;
-using Wegoo.Web.Hubs;
+using Wegoo.Infrastructure.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 

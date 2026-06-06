@@ -24,10 +24,6 @@
     <ProjectReference Include="..\Wegoo.Application\Wegoo.Application.csproj" />
     <ProjectReference Include="..\Wegoo.Utilities\Wegoo.Utilities.csproj" />
   </ItemGroup>
-  
-  <ItemGroup>
-    <Folder Include="Migrations\" />
-  </ItemGroup>
 
 
 </Project>

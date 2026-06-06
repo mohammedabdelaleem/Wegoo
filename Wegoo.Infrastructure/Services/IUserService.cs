@@ -1,6 +1,6 @@
 ﻿using System.Linq.Expressions;
 
-namespace Wegoo.Web.Services;
+namespace Wegoo.Infrastructure.Services;
 
 public interface IUserService
 {

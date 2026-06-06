@@ -14,7 +14,17 @@ namespace Wegoo.Domain.DTOs;
 
     // working on matual friends like facebook i prefer this 
     public int MutualFriendsCount { get; set; }
-  
-      public bool IsPending { get; set; }
+    public string MutualFriendsDisplay =>
+     MutualFriendsCount switch
+     {
+         0 => "No mutual friends",
+         1 => "1 mutual friend",
+         _ => $"{MutualFriendsCount} mutual friends"
+     };
+
+    public bool IsPending { get; set; }
+
+
+
 
 }

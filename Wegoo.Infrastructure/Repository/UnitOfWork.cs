@@ -1,12 +1,17 @@
 ﻿using Wegoo.Application.Interfaces;
+using Wegoo.Infrastructure.Services;
 
 namespace Wegoo.Infrastructure.Repository;
 
 public class UnitOfWork : IUnitOfWork
 {
-	private readonly AppDbContext context;
+    private readonly AppDbContext _context ;
+ //   private readonly IPostRepository _postRepository;
+	////private readonly IHashtagRepository hashtagRepository;
+	////private readonly IFileService fileService;
 
-	public IPostRepository Post { get; set; }
+
+    public IPostRepository Post { get; set; }
 	public ILikeRepository Like { get; set; }
 	public ICommentRepository Comment { get; set; }
 	public IFavouriteRepository Favourite { get; set; }
@@ -17,12 +22,15 @@ public class UnitOfWork : IUnitOfWork
 	public IPostHashtagRepository PostHashtag { get; set; }
 
 
-	public UnitOfWork(AppDbContext context)
+	public UnitOfWork(AppDbContext context, IPostRepository postRepository,
+			IHashtagRepository hashtagRepository,IFileService fileService)
 	{
 
-		this.context = context;
+		_context = context;
+		//_postRepository = postRepository;
 
-		Post = new PostRepository(context);
+
+		Post = new PostRepository(context, hashtagRepository,fileService);
 		Like = new LikeRepository(context);
 		Comment = new CommentRepository(context);
 		Favourite = new FavouriteRepository(context);
@@ -36,12 +44,12 @@ public class UnitOfWork : IUnitOfWork
 
 	public async Task<int> CompleteAsync(CancellationToken cancellationToken = default)
 	{
-		return await context.SaveChangesAsync(cancellationToken);
+		return await _context.SaveChangesAsync(cancellationToken);
 	}
 
 	public void Dispose()
 	{
-		context.Dispose();
+		_context.Dispose();
 	}
 
 }

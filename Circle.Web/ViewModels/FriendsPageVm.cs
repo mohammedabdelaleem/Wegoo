@@ -1,16 +1,18 @@
-﻿namespace Wegoo.Web.ViewModels;
+﻿using Wegoo.Domain.DTOs;
+
+namespace Wegoo.Web.ViewModels;
 
 public class FriendsPageVm
 {
-    public IEnumerable<FriendCardVm> AllFriends { get; set; }
+    public IEnumerable<FriendCardDto> AllFriends { get; set; }
         = [];
 
-    public IEnumerable<SuggestedFriendVm> SuggestedFriends { get; set; }
+    public IEnumerable<SuggestedFriendDto> SuggestedFriends { get; set; }
         = [];
 
-    public IEnumerable<FriendRequestVm> RecivedFriendRequests { get; set; }
+    public IEnumerable<FriendRequestDto> RecivedFriendRequests { get; set; }
         = [];
 
-    public IEnumerable<FriendRequestVm> SentFriendRequests { get; set; }
+    public IEnumerable<FriendRequestDto> SentFriendRequests { get; set; }
         = [];
 }

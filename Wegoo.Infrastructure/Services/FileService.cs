@@ -1,4 +1,7 @@
-﻿namespace Wegoo.Mvc.Services;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+
+namespace Wegoo.Infrastructure.Services;
 
 // IWebHostEnvironment only at this project =====> [wwwrooot]
 public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService

@@ -38,6 +38,14 @@ public static class SharedData
         Settings
     }
 
+    public enum enPostActions
+    {
+        Public,
+        Private,
+        Hide,
+        Delete,
+        None,
+    }
 
     public static class CustomeClaims
     {
@@ -54,6 +62,7 @@ public static class SharedData
         public readonly static string AddComment = "AddComment"; 
         public readonly static string RemoveComment = "RemoveComment"; 
         public readonly static string UpdateComment = "UpdateComment"; 
+        public readonly static string LikeComment = "LikeComment"; 
     }
 
 

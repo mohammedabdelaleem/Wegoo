@@ -1,6 +1,10 @@
 ﻿
 
-namespace Wegoo.Mvc.Services;
+using Microsoft.Extensions.Options;
+using System.Net;
+using System.Net.Mail;
+
+namespace Wegoo.Infrastructure.Services;
 
 public class EmailService(IOptions<EmailSettings> options) : IEmailService
 {

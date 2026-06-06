@@ -1,7 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Wegoo.Domain.DTOs;
 using Wegoo.Infrastructure.Persistance;
 
-namespace Wegoo.Web.Services;
+namespace Wegoo.Infrastructure.Services;
 
 public class FollowService(AppDbContext context, IFriendshipService friendshipService):IFollowService
 {
@@ -53,7 +54,7 @@ public class FollowService(AppDbContext context, IFriendshipService friendshipSe
 
 
 
-    public async Task<IEnumerable<FollowUserVm>>
+    public async Task<IEnumerable<FollowUserDto>>
     GetFollowersAsync(
     string userId,
     List<Friendship> allFriendships,
@@ -69,7 +70,7 @@ public class FollowService(AppDbContext context, IFriendshipService friendshipSe
             .Where(x => x.FollowingId == userId)
             .ToListAsync(cancellationToken);
 
-        return followers.Select(x => new FollowUserVm
+        return followers.Select(x => new FollowUserDto
         {
             UserId = x.FollowerId,
 
@@ -85,7 +86,7 @@ public class FollowService(AppDbContext context, IFriendshipService friendshipSe
         });
     }
 
-    public async Task<IEnumerable<FollowUserVm>>
+    public async Task<IEnumerable<FollowUserDto>>
 GetFollowingAsync(
     string userId,
     List<Friendship> allFriendships,
@@ -101,7 +102,7 @@ GetFollowingAsync(
             .Where(x => x.FollowerId == userId)
             .ToListAsync(cancellationToken);
 
-        return following.Select(x => new FollowUserVm
+        return following.Select(x => new FollowUserDto
         {
             UserId = x.FollowingId,
 
