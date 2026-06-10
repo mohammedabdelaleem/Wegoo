@@ -12,6 +12,7 @@ using Wegoo.Utilities.Extensions;
 using Wegoo.Infrastructure.Hubs;
 using Wegoo.Infrastructure.Services;
 using Mapster;
+using static Wegoo.Utilities.Abstractions.Consts.SharedData;
 
 namespace Wegoo.Web.Controllers;
 
@@ -21,7 +22,6 @@ public class PostController(
       IUnitOfWork unitOfWork,
       IPostService postService,
       UserManager<ApplicationUser> userManager,
-      IFileService fileService,
       INotificationService notificationService
         ) : BaseController(userManager)
 {
@@ -29,7 +29,6 @@ public class PostController(
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly IPostService _postService = postService;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
-    //private readonly IFileService _fileService = fileService;
     private readonly INotificationService _notificationService = notificationService;
 
 
@@ -122,17 +121,25 @@ public class PostController(
     [HttpPost]
     public async Task<IActionResult> TogglePostLike(PostLikeVM postLikeVM, CancellationToken cancellationToken = default)
     {
-       // 8f6b2a34 - 0b19 - 4b27 - 91d0 - ec4f74f1a29c
-       // 019e9d81 - ce11 - 766d - ad67 - 5ea30f377902
-        var user = CurrentUser;
 
-        var result = await _postService.TogglePostLikeAsync(postLikeVM.Adapt<PostLikeDto>(), user, cancellationToken);
+        var user = CurrentUser;
+        var userCardDto = new UserCardDto { UserId=user.Id , FullName = user.FullName, ImageName=user.ImageName};
+        var result = await _postService.TogglePostLikeAsync(postLikeVM.Adapt<PostLikeDto>(), userCardDto, cancellationToken);
 
         if (result.SendNotification)
         {
             // notificationn
-            var userDto = new UserNotificationDto { UserId = user.Id, FullName = user.FullName, ImageName = user.ImageName };
-            await _notificationService.SendNotificationAsync(userDto, postLikeVM.PostId, cancellationToken);
+            var notificationDto = new NotificationDto { 
+                RecivedUserId = postLikeVM.PostUserId,
+                SenderFullName = user.FullName,
+                SenderImageName = user.ImageName,
+                CreateAt=DateTime.UtcNow,
+                Type = NotificationTypes.Like,
+                Message = _notificationService.GenerateMessage(NotificationTypes.Like),
+                PostId = postLikeVM.PostId,
+            };
+
+            await _notificationService.SendNotificationAsync(notificationDto, cancellationToken);
 
         }
 

@@ -56,13 +56,16 @@ public static class SharedData
 
     public static class NotificationTypes
     {
-        public readonly static string NewPost = "NewPost";
-        public readonly static string Like = "Like"; 
-        public readonly static string Favourite = "Favourite"; 
-        public readonly static string AddComment = "AddComment"; 
-        public readonly static string RemoveComment = "RemoveComment"; 
-        public readonly static string UpdateComment = "UpdateComment"; 
-        public readonly static string LikeComment = "LikeComment"; 
+        public const string NewPost = "NewPost";
+        public const string Like = "Like"; 
+        public const string Favourite = "Favourite"; 
+        public const string AddComment = "AddComment"; 
+        //public const string RemoveComment = "RemoveComment"; 
+        //public const string UpdateComment = "UpdateComment";
+        //public const string LikeComment = "LikeComment"; 
+        public const string FriendRequest = "FriendRequest"; 
+        public const string FriendShipRejection = "FriendShipRejection"; 
+        public const string FriendShipApproval = "FriendShipApproval"; 
     }
 
 

@@ -3,6 +3,7 @@ using Wegoo.Application.Interfaces;
 using Wegoo.Domain.DTOs;
 using Wegoo.Infrastructure.Persistance;
 using Wegoo.Infrastructure.Hubs;
+using static Wegoo.Utilities.Abstractions.Consts.SharedData;
 
 namespace Wegoo.Infrastructure.Services;
 
@@ -19,32 +20,14 @@ public class NotificationService(
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
 
-    public async Task SendNotificationAsync(UserNotificationDto userDto,int postId, CancellationToken cancellationToken=default)
+    public async Task SendNotificationAsync(NotificationDto notificationDto, CancellationToken cancellationToken=default)
     {
-        var currentpost = await _unitOfWork.Post.GetAsync(x => x.Id == postId && !x.IsDeleted, cancellationToken: cancellationToken);
-
-        var notificationDto = new NewNotificationDto
-        {
-            Message = $"{userDto.FullName} Likes Your Post: {currentpost.Content}",
-            RecieverId = currentpost.UserId,
-            SenderName = userDto.FullName,
-            SenderImageName = userDto.ImageName,
-            Type = SharedData.NotificationTypes.Like,
-        };
-
-       
-        await AddNotification(notificationDto, currentpost.UserId, cancellationToken);
-
-    }
-    public async Task AddNotification(NewNotificationDto notificationDto,string targetPostUserId, CancellationToken cancellationToken=default)
-    {
-
-      
-        var newNotification = new Notification 
+        // store notificatoan
+        var newNotification = new Notification
         {
             Message = notificationDto.Message,
-            RecieverId = notificationDto.RecieverId,
-            SenderName=notificationDto.SenderName,
+            RecieverId = notificationDto.RecivedUserId,
+            SenderFullName = notificationDto.SenderFullName,
             SenderImageName = notificationDto.SenderImageName,
             Type = notificationDto.Type,
             CreatedDate = DateTime.UtcNow,
@@ -53,20 +36,35 @@ public class NotificationService(
 
         await _context.Notifications.AddAsync(newNotification, cancellationToken);
         await _context.SaveChangesAsync(cancellationToken);
-        
 
-        notificationDto.UnReadNotificationCounter = await GetUnReadNotificationCountAsync(targetPostUserId, cancellationToken);
+        notificationDto.UnReadNotificationCount = await GetUnReadNotificationCountAsync(notificationDto.RecivedUserId, cancellationToken);
 
         // trigger notification on event
-        await _hubContext.Clients.User(targetPostUserId)
+        await _hubContext.Clients.User(notificationDto.RecivedUserId)
               .SendAsync("newNotification", notificationDto, cancellationToken: cancellationToken);
 
     }
-
+   
     public async Task<int> GetUnReadNotificationCountAsync(string userId, CancellationToken cancellationToken = default)
     {
         var unreadNotificationCount = await _context.Notifications.CountAsync(x =>x.RecieverId == userId && !x.IsRead, cancellationToken: cancellationToken);
         return unreadNotificationCount;
+    }
+
+    public string GenerateMessage(string notificationType)
+    {
+        return notificationType switch
+        {
+            NotificationTypes.NewPost => "Added New Post",
+            NotificationTypes.Like => "Liked Your Post",
+            NotificationTypes.Favourite => "Favourited Your Post",
+            NotificationTypes.AddComment => "Added New Comment",
+            NotificationTypes.FriendRequest => "Sent Friend Request",
+            NotificationTypes.FriendShipRejection => "Rejected Your Friendship",
+            NotificationTypes.FriendShipApproval => "Accepted Your Friendship",
+            _ => string.Empty
+        };
+
     }
 
     // get unread notificatoins
@@ -75,5 +73,5 @@ public class NotificationService(
     // update notification status into read
 
 
-     
+
 }

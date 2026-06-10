@@ -3,12 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace Wegoo.Domain.DTOs;
 
-public class UserNotificationDto
+// (online status) (img) [Mohammed Abdelaleem] Likes Your Post 🖤  ==> just now
+// (online status) (img) [Said Ali] Added New Post 📤              ==> 32 mins ago
+
+public class NotificationDto
 {
-    public string UserId {get;set;}
-    public string FullName { get; set; }
-    public string ImageName { get; set; }
+    public string RecivedUserId {get;set;}
+    public string SenderFullName { get; set; }
+    public string? SenderImageName { get; set; }
+    public string Type { get; set; }
+    public string Message { get; set; }
+    public int UnReadNotificationCount { get; set; }
+    public DateTime CreateAt { get; set; }
+    public int? PostId { get; set; }
 }

@@ -143,6 +143,98 @@ namespace Wegoo.Infrastructure.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b",
+                            RoleId = "01979187-c392-77be-89d1-ffe5c2623fae"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
@@ -246,6 +338,404 @@ namespace Wegoo.Infrastructure.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = "01978f6e-267c-7c96-b179-d2e08d73f69b",
+                            AccessFailedCount = 0,
+                            Bio = "Kol haga tamama… zaheran 😅",
+                            ConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "admin@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "wegoo admin",
+                            ImageName = "admin.png",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "ADMIN@WEGOO.COM",
+                            NormalizedUserName = "ADMIN@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030608090",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "35744942C16C49B9B2300A03094FAF85",
+                            TwoFactorEnabled = false,
+                            UserName = "admin@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c",
+                            AccessFailedCount = 0,
+                            Bio = "Building my path one step at a time 🚀",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd12d7",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "wegoo user",
+                            ImageName = ".jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER@WEGOO.COM",
+                            NormalizedUserName = "USER@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632200",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A7D",
+                            TwoFactorEnabled = false,
+                            UserName = "user@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001",
+                            AccessFailedCount = 0,
+                            Bio = "Just here to share moments ✨",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1001",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user1@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 1",
+                            ImageName = "1.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER1@WEGOO.COM",
+                            NormalizedUserName = "USER1@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632201",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A01",
+                            TwoFactorEnabled = false,
+                            UserName = "user1@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002",
+                            AccessFailedCount = 0,
+                            Bio = "Living, learning, growing 🌱",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1002",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user2@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 2",
+                            ImageName = "2.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER2@WEGOO.COM",
+                            NormalizedUserName = "USER2@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632202",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A02",
+                            TwoFactorEnabled = false,
+                            UserName = "user2@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003",
+                            AccessFailedCount = 0,
+                            Bio = "Simplicity is the ultimate goal",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1003",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user3@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 3",
+                            ImageName = "3.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER3@WEGOO.COM",
+                            NormalizedUserName = "USER3@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632203",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A03",
+                            TwoFactorEnabled = false,
+                            UserName = "user3@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004",
+                            AccessFailedCount = 0,
+                            Bio = "Creating my own story",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1004",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user4@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 4",
+                            ImageName = "4.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER4@WEGOO.COM",
+                            NormalizedUserName = "USER4@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632204",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A04",
+                            TwoFactorEnabled = false,
+                            UserName = "user4@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005",
+                            AccessFailedCount = 0,
+                            Bio = "Turning coffee into code ☕💻",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1005",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user5@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 5",
+                            ImageName = "5.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER5@WEGOO.COM",
+                            NormalizedUserName = "USER5@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632205",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A05",
+                            TwoFactorEnabled = false,
+                            UserName = "user5@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006",
+                            AccessFailedCount = 0,
+                            Bio = "Debugging life one bug at a time",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1006",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user6@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 6",
+                            ImageName = "6.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER6@WEGOO.COM",
+                            NormalizedUserName = "USER6@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632206",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A06",
+                            TwoFactorEnabled = false,
+                            UserName = "user6@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007",
+                            AccessFailedCount = 0,
+                            Bio = "ASP.NET dev building cool things",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1007",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user7@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 7",
+                            ImageName = "7.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER7@WEGOO.COM",
+                            NormalizedUserName = "USER7@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632207",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A07",
+                            TwoFactorEnabled = false,
+                            UserName = "user7@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008",
+                            AccessFailedCount = 0,
+                            Bio = "Code. Learn. Repeat.",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1008",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user8@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 8",
+                            ImageName = "8.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER8@WEGOO.COM",
+                            NormalizedUserName = "USER8@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632208",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A08",
+                            TwoFactorEnabled = false,
+                            UserName = "user8@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009",
+                            AccessFailedCount = 0,
+                            Bio = "Backend mind, frontend curiosity",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1009",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user9@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 9",
+                            ImageName = "9.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER9@WEGOO.COM",
+                            NormalizedUserName = "USER9@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632209",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A09",
+                            TwoFactorEnabled = false,
+                            UserName = "user9@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010",
+                            AccessFailedCount = 0,
+                            Bio = "Dreams don’t work unless you do 💪",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1010",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user10@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 10",
+                            ImageName = "10.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER10@WEGOO.COM",
+                            NormalizedUserName = "USER10@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632210",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A10",
+                            TwoFactorEnabled = false,
+                            UserName = "user10@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011",
+                            AccessFailedCount = 0,
+                            Bio = "Progress over perfection",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1011",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user11@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 11",
+                            ImageName = "11.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER11@WEGOO.COM",
+                            NormalizedUserName = "USER11@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632211",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A11",
+                            TwoFactorEnabled = false,
+                            UserName = "user11@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012",
+                            AccessFailedCount = 0,
+                            Bio = "Small steps lead to big results",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1012",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user12@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 12",
+                            ImageName = "12.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER12@WEGOO.COM",
+                            NormalizedUserName = "USER12@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632212",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A7D",
+                            TwoFactorEnabled = false,
+                            UserName = "user12@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013",
+                            AccessFailedCount = 0,
+                            Bio = "Discipline beats motivation",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1013",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user13@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 13",
+                            ImageName = "13.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER13@WEGOO.COM",
+                            NormalizedUserName = "USER13@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632213",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A13",
+                            TwoFactorEnabled = false,
+                            UserName = "user13@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a014",
+                            AccessFailedCount = 0,
+                            Bio = "Mesh 3aref ana ba3mel eh bas makamel 🤷‍♂️",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1014",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user14@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 14",
+                            ImageName = "14.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER14@WEGOO.COM",
+                            NormalizedUserName = "USER14@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632214",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A14",
+                            TwoFactorEnabled = false,
+                            UserName = "user14@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a015",
+                            AccessFailedCount = 0,
+                            Bio = "3ayesh el youm bel youm",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1015",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "user15@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "user 15",
+                            ImageName = "15.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "USER15@WEGOO.COM",
+                            NormalizedUserName = "USER15@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632215",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A15",
+                            TwoFactorEnabled = false,
+                            UserName = "user15@wegoo.com"
+                        },
+                        new
+                        {
+                            Id = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a016",
+                            AccessFailedCount = 0,
+                            Bio = "Just trying to survive in this life ya3ni 😂",
+                            ConcurrencyStamp = "b63b1db4-7a34-4c1a-93c1-83f312cd1016",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Email = "dummy@wegoo.com",
+                            EmailConfirmed = true,
+                            FullName = "dummy user",
+                            ImageName = "profile.jpg",
+                            IsDisabled = false,
+                            LockoutEnabled = false,
+                            NormalizedEmail = "DUMMY@WEGOO.COM",
+                            NormalizedUserName = "DUMMY@WEGOO.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632216",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "A92F1E67F4514B47B2A2C0D384C92A16",
+                            TwoFactorEnabled = false,
+                            UserName = "dummy@wegoo.com"
+                        });
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.Comment", b =>
@@ -599,14 +1089,13 @@ namespace Wegoo.Infrastructure.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<string>("SenderImageName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("SenderName")
+                    b.Property<string>("SenderFullName")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("SenderImageName")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -673,6 +1162,441 @@ namespace Wegoo.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Posts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Content = "Today I finally started working on my social media application using ASP.NET\r\n        Core and JavaScript, and honestly it feels amazing to see everything coming together step by step after all the\r\n        planning and learning.🌍",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "1.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Content = "My journey in web development has been full of challenges, but every bug I fix and every feature I build makes me more confident and motivated to keep improving my skills.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "2.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Content = "I spent the whole day debugging an issue in Entity Framework Core, and even though it was frustrating at first, I learned a lot about how relationships and migrations actually work behind the scenes.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "3.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Content = "Nothing beats the feeling of writing clean code, organizing your project structure properly, and seeing your application run smoothly without errors after hours of hard work.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Content = "Working on both frontend and backend at the same time is not easy, but it really helps me understand how everything connects together in a real-world application.",
+                            CreatedBy = "Admin",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Content = "Sometimes I feel overwhelmed by the amount of things I need to learn as a developer, but I remind myself that consistency and daily practice will eventually lead me to where I want to be.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            ImgName = "4.jpg",
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Content = "Today I improved the UI of my application and added some animations, and it made a huge difference in how the app feels and how users might interact with it.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Content = "I really enjoy solving complex problems in programming because it pushes me to think differently and explore new approaches that I wouldn’t normally consider.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Content = "Building a full-stack application from scratch is one of the most challenging things I have done, but it is also one of the most rewarding experiences in my learning journey.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Content = "I am trying to focus more on writing maintainable and scalable code instead of just making things work, because I know this will make a big difference in real projects.",
+                            CreatedBy = "User1",
+                            CreatedDate = new DateTime(2026, 3, 27, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a29c"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Content = "Learning Docker has completely changed how I think about deploying applications and managing development environments.",
+                            CreatedBy = "User2",
+                            CreatedDate = new DateTime(2026, 3, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Content = "Today I spent some time optimizing database queries and the performance improvement was more noticeable than I expected.",
+                            CreatedBy = "User2",
+                            CreatedDate = new DateTime(2026, 3, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Content = "Every project teaches me something new, and that is one of the reasons I enjoy software development so much.",
+                            CreatedBy = "User2",
+                            CreatedDate = new DateTime(2026, 3, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Content = "Understanding design patterns has helped me write cleaner and more maintainable code in large projects.",
+                            CreatedBy = "User2",
+                            CreatedDate = new DateTime(2026, 3, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Content = "I enjoy collaborating with other developers because it exposes me to different perspectives and solutions.",
+                            CreatedBy = "User2",
+                            CreatedDate = new DateTime(2026, 3, 28, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a001"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Content = "Small improvements every day eventually lead to significant progress over time.",
+                            CreatedBy = "User3",
+                            CreatedDate = new DateTime(2026, 3, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Content = "Today I practiced building APIs and learned several new techniques for handling errors properly.",
+                            CreatedBy = "User3",
+                            CreatedDate = new DateTime(2026, 3, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Content = "Writing automated tests gives me confidence that my application will continue working after future changes.",
+                            CreatedBy = "User3",
+                            CreatedDate = new DateTime(2026, 3, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Content = "One of my goals this year is to become better at system design and software architecture.",
+                            CreatedBy = "User3",
+                            CreatedDate = new DateTime(2026, 3, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Content = "I like reviewing old code because it helps me see how much I have improved over time.",
+                            CreatedBy = "User3",
+                            CreatedDate = new DateTime(2026, 3, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a002"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Content = "Today I learned more about authentication and authorization in web applications.",
+                            CreatedBy = "User4",
+                            CreatedDate = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Content = "The more I practice coding, the more comfortable I become with solving unfamiliar problems.",
+                            CreatedBy = "User4",
+                            CreatedDate = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Content = "Building side projects is one of the best ways to gain practical experience.",
+                            CreatedBy = "User4",
+                            CreatedDate = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Content = "I spent time refactoring code today and the project became much easier to understand.",
+                            CreatedBy = "User4",
+                            CreatedDate = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Content = "Continuous learning is one of the most important parts of being a developer.",
+                            CreatedBy = "User4",
+                            CreatedDate = new DateTime(2026, 3, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a003"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Content = "I started exploring cloud technologies and it opened up many new possibilities for deployment.",
+                            CreatedBy = "User5",
+                            CreatedDate = new DateTime(2026, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Content = "Debugging can be frustrating, but it often teaches the most valuable lessons.",
+                            CreatedBy = "User5",
+                            CreatedDate = new DateTime(2026, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Content = "Today I improved the accessibility of my application to make it more user friendly.",
+                            CreatedBy = "User5",
+                            CreatedDate = new DateTime(2026, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Content = "Good documentation can save hours of confusion for future developers.",
+                            CreatedBy = "User5",
+                            CreatedDate = new DateTime(2026, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Content = "Today I learned a useful shortcut that significantly improved my productivity.",
+                            CreatedBy = "User5",
+                            CreatedDate = new DateTime(2026, 3, 31, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a004"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Content = "Today I learned more about distributed systems and how load balancing helps improve application reliability and scalability.",
+                            CreatedBy = "User6",
+                            CreatedDate = new DateTime(2026, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a005"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Content = "I spent some time studying software architecture patterns and gained a better understanding of how large applications are structured.",
+                            CreatedBy = "User7",
+                            CreatedDate = new DateTime(2026, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a006"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Content = "Building projects from scratch continues to be the best way for me to apply concepts and improve my development skills.",
+                            CreatedBy = "User8",
+                            CreatedDate = new DateTime(2026, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a007"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Content = "Today I explored caching techniques and learned how they can significantly improve application performance.",
+                            CreatedBy = "User9",
+                            CreatedDate = new DateTime(2026, 4, 2, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a008"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Content = "One thing I enjoy about programming is that there is always something new to learn and experiment with.",
+                            CreatedBy = "User10",
+                            CreatedDate = new DateTime(2026, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a009"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Content = "I worked on improving the responsiveness of my application's user interface and the experience feels much smoother now.",
+                            CreatedBy = "User11",
+                            CreatedDate = new DateTime(2026, 4, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a010"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Content = "Reading code written by experienced developers has helped me discover better practices and coding techniques.",
+                            CreatedBy = "User12",
+                            CreatedDate = new DateTime(2026, 4, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a011"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Content = "Today I focused on writing cleaner and more maintainable code instead of rushing to complete features.",
+                            CreatedBy = "User13",
+                            CreatedDate = new DateTime(2026, 4, 4, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a012"
+                        },
+                        new
+                        {
+                            Id = 39,
+                            Content = "Consistency is one of the most important factors in learning software development, and I try to practice every day.",
+                            CreatedBy = "User14",
+                            CreatedDate = new DateTime(2026, 4, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            IsDeleted = false,
+                            IsPrivate = false,
+                            NrOfReports = 0,
+                            UserId = "8f6b2a34-0b19-4b27-91d0-ec4f74f1a013"
+                        });
                 });
 
             modelBuilder.Entity("Wegoo.Domain.Entities.PostHashtag", b =>

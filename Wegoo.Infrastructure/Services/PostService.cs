@@ -182,11 +182,11 @@ public class PostService(
 
 
 
-    public async Task<SendNotificationDto> TogglePostLikeAsync(PostLikeDto postlikeDto, ApplicationUser user, CancellationToken cancellationToken = default)
+    public async Task<SendNotificationDto> TogglePostLikeAsync(PostLikeDto postlikeDto, UserCardDto userDto, CancellationToken cancellationToken = default)
     {
         var sendNotificationDto = new SendNotificationDto { SendNotification = false };
 
-        var like = await _unitOfWork.Like.GetAsync(l => l.UserId == user.Id && l.PostId == postlikeDto.PostId, cancellationToken: cancellationToken);
+        var like = await _unitOfWork.Like.GetAsync(l => l.UserId == userDto.UserId && l.PostId == postlikeDto.PostId, cancellationToken: cancellationToken);
 
         if (like is not null)
         {
@@ -198,15 +198,15 @@ public class PostService(
             like = new Like
             {
                 PostId = postlikeDto.PostId,
-                UserId = user.Id,
-                CreatedBy = user.FullName,
+                UserId = userDto.UserId,
+                CreatedBy = userDto.FullName,
                 CreatedDate = DateTime.UtcNow,
 
             };
 
-            await _unitOfWork.Like.SaveAsync(like, user.FullName, cancellationToken);
+            await _unitOfWork.Like.SaveAsync(like, userDto.FullName, cancellationToken);
   
-            if(postlikeDto.PostUserId != user.Id) // i don't need to send notification for myself
+            if(postlikeDto.PostUserId != userDto.UserId) // i don't need to send notification for myself
             sendNotificationDto.SendNotification = true;
         }
 
