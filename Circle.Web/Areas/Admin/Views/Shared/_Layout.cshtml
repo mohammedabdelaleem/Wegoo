@@ -6,7 +6,7 @@
     //var signinUser = await _userManager.GetUserAsync(User); // this is the optimal solution now
 
     var userFullname = User.FindFirst(SharedData.CustomeClaims.FullName)?.Value;
-    var userImagename =User.FindFirst(SharedData.CustomeClaims.ImageName)?.Value;
+    var userImagename = User.FindFirst(SharedData.CustomeClaims.ImageName)?.Value ?? "profile.jpg";
 }
 
 <!DOCTYPE html>

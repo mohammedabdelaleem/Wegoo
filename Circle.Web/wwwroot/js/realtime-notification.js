@@ -55,7 +55,7 @@ connection.on("newNotification", function (notification) {
         <div class="notification-content">
 
         <div class="notification-message">
-        <strong>${notification.senderName}</strong>
+        <strong>${notification.senderFullName}</strong>
         ${notification.message}
         </div>
 

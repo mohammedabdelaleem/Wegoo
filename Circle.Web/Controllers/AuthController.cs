@@ -204,8 +204,8 @@ public class AuthController
             await _userManager.AddClaimAsync(user,
                 new Claim(SharedData.CustomeClaims.FullName, user.FullName));
 
-            await _userManager.AddClaimAsync(user, new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
-
+            await _userManager.AddClaimAsync(user,
+				new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
 
             if (await _userManager.IsInRoleAsync(user, DefaultRoles.Admin))
 				return RedirectToAction("Index", "Home", new { area = DefaultRoles.Admin });

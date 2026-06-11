@@ -21,6 +21,8 @@ public class HomeController(
 
 	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
 	{
+		//var user = User;////testing : why sometimes get image and sometimes no ??
+
 		var homeVM = new HomeAdminVM();
 		homeVM.UsersCount = await _userManager.Users.CountAsync(cancellationToken);
 		homeVM.PostsCount = await _unitOfWork.Post.CountAsync(cancellationToken: cancellationToken);
