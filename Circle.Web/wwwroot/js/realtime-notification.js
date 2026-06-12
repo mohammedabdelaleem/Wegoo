@@ -5,7 +5,7 @@ $.ajax({
     url: "/Notification/GetUnReadNotifications",
     type: "GET",
     success: function (count) {
-        console.log(count)
+        // console.log(count)
         $("#notificationCount").html(count);
 
     }
@@ -50,6 +50,7 @@ connection.on("newNotification", function (notification) {
         <div class="notification-item ${notification.isRead ? "" : "unread"}"
          data-notification-id="${notification.id}"
              data-post-id="${notification.postId}"
+             data-type="${notification.type}"
         >
 
         <img src="/Uploads/Users/${notification.senderImageName}"

@@ -36,15 +36,16 @@ $(document).on(
 
     let count =
       parseInt($("#notificationCount").text()) || 0;
-      console.log("count before : ",count)
+      // console.log("count before : ",count)
     count--;
-    console.log("count After : ", count)
+    // console.log("count After : ", count)
 
     if (count <= 0)
       $("#notificationCount").hide();
     else
       $("#notificationCount").text(count);
   });
+
 
 // go into notification target post and mark as read if unread
 $(document).on(
@@ -58,7 +59,21 @@ $(document).on(
     const postId =
       $(this).data("post-id");
 
+    const type = $(this).data("type");
+    // console.log(type)
     const item = $(this);
+
+
+    // if type send friend redirect into friend index page then return and do noting  
+    if (type === "FriendRequest") {
+      await $.post("/Notification/MarkAsRead", {
+        notificationId
+      });
+
+      window.location.href = "/Friends/Index";
+      return;
+    }
+
 
     // mark as read if unread
     if (item.hasClass("unread")) {
@@ -75,6 +90,7 @@ $(document).on(
         $("#notificationCount").text(count - 1);
     }
 
+  
     // open post
     $.get("/Post/GetPostDetails", { postId }, function (res) {
 

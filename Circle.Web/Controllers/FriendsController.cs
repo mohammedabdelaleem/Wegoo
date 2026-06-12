@@ -13,7 +13,7 @@ public class FriendsController(
     IFriendshipService friendshipService,
     INotificationService notificationService) : BaseController(userManager)
 {
-    private readonly UserManager<ApplicationUser> _userManager = userManager;
+
     private readonly IFriendshipService _friendshipService = friendshipService;
     private readonly INotificationService _notificationService = notificationService;
 
@@ -134,5 +134,4 @@ public class FriendsController(
             success = true
         });
     }
-
 }
