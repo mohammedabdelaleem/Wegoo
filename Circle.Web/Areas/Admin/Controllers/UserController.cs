@@ -11,11 +11,13 @@ namespace Wegoo.Mvc.Areas.Admin.Controllers;
 
 public class UserController(
 	UserManager<ApplicationUser> userManager,
+	SignInManager<ApplicationUser> signInManager,
 	RoleManager<ApplicationRole> roleManager,
 	IFileService fileService) : Controller
 {
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
-	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
+    private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
+    private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
 	private readonly IFileService _fileService = fileService;
 
 	public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
@@ -88,7 +90,9 @@ public class UserController(
 		}
 
 		await _userManager.UpdateAsync(user);
-		return RedirectToAction(nameof(Index));
+        await _signInManager.RefreshSignInAsync(user);
+
+        return RedirectToAction(nameof(Index));
 	}
 
 

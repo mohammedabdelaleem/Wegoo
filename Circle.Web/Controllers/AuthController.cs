@@ -8,6 +8,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Elfie.Serialization;
 using System.Security.Claims;
 using System.Security.Principal;
+using Wegoo.Utilities.Extensions;
 
 namespace Wegoo.Web.Controllers;
 
@@ -187,25 +188,29 @@ public class AuthController
 			await _userManager.SetLockoutEnabledAsync(user, true);
 		}
 
-		// adding fullname to user claims ==> logged in user has full name at his claims 
-		await _authService.UpdateUserClaimsAsync(user);	
-		
+        // adding fullname to user claims ==> logged in user has full name at his claims 
+        //await _authService.UpdateUserClaimsAsync(user);	no need for this claims are generated directly from: user.FullName
 
-		var loginResult = await _signInManager.PasswordSignInAsync(
+
+                var loginResult = await _signInManager.PasswordSignInAsync(
 				user.UserName!,
 				request.Password,
 				isPersistent: request.RememberMe,   // Keep the user logged in if and only if he want this
 				lockoutOnFailure: true // Count failed attempts toward lockout
 			);
 
-		if (loginResult.Succeeded)
+        // PasswordSignInAsync() already creates the authentication cookie.
+        // calls Identity internally ===> Identity asks: ApplicationClaimsPrincipalFactory to build the ClaimsPrincipal
+        // Your custom claims are automatically included.
+
+        if (loginResult.Succeeded)
 		{
             // adding imporatant user claims instead of loading the whole user
-            await _userManager.AddClaimAsync(user,
-                new Claim(SharedData.CustomeClaims.FullName, user.FullName));
+    //        await _userManager.AddClaimAsync(user,
+    //            new Claim(SharedData.CustomeClaims.FullName, user.FullName));
 
-            await _userManager.AddClaimAsync(user,
-				new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
+    //        await _userManager.AddClaimAsync(user,
+				//new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
 
             if (await _userManager.IsInRoleAsync(user, DefaultRoles.Admin))
 				return RedirectToAction("Index", "Home", new { area = DefaultRoles.Admin });
@@ -306,9 +311,9 @@ public class AuthController
             await _userManager.AddToRoleAsync(user, DefaultRoles.Member);
            
 			// adding imporatant user claims instead of loading the whole user
-			await _userManager.AddClaimAsync(user,
-                new Claim(SharedData.CustomeClaims.FullName, user.FullName));
-			await _userManager.AddClaimAsync(user, new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
+			//await _userManager.AddClaimAsync(user,
+   //             new Claim(SharedData.CustomeClaims.FullName, user.FullName));
+			//await _userManager.AddClaimAsync(user, new Claim(SharedData.CustomeClaims.ImageName, user.ImageName));
         }
 
 

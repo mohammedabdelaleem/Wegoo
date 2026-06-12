@@ -13,5 +13,5 @@ public static class UserExtenstions
 		user.FindFirstValue(CustomeClaims.FullName);
 
 	public static string? GetUserImageName(this ClaimsPrincipal user) =>
-		user.FindFirstValue(CustomeClaims.ImageName);
+		user.FindFirstValue(CustomeClaims.ImageName) ?? "profile.jpg"; 
 }

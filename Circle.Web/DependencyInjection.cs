@@ -10,6 +10,7 @@ using Wegoo.Infrastructure.Persistance;
 using Wegoo.Infrastructure.Repository;
 using Wegoo.Infrastructure.Services;
 using Wegoo.Utilities.Abstractions.Consts;
+using Wegoo.Utilities.Extensions;
 
 
 namespace Wegoo.Mvc;
@@ -29,14 +30,15 @@ public static class DependencyInjection
 			AddMappsterrConfig();
 
 
-		services.AddApplicationCookieConfig();
+        services.AddApplicationCookieConfig();
 
 
-		// adding external authentication like google - github - facebook
-		services.AddExternalAuthentication(configuration);
+        // adding external authentication like google - github - facebook
+        services.AddExternalAuthentication(configuration);
 
+        services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationClaimsPrincipalFactory>(); //Now every sign-in automatically includes these claims.
 
-		services.AddSignalR();
+        services.AddSignalR();
 
         services.AddOptions<EmailSettings>()
 					.BindConfiguration(nameof(EmailSettings))
@@ -60,12 +62,14 @@ public static class DependencyInjection
 
         services.AddScoped<INotificationService, NotificationService>();
 		services.AddScoped<AuthService>();
-		#endregion
+
+
+        #endregion
 
 
 
 
-		return services;
+        return services;
 	}
 
 	private static IServiceCollection AddAuthConfig(this IServiceCollection services, IConfiguration configuration)

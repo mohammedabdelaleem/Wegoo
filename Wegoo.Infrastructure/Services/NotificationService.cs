@@ -25,7 +25,7 @@ public class NotificationService(
         var notifications = await _context.Notifications
             .Where(n => n.RecieverId == userId)
             .OrderBy(x=>x.IsRead)
-            .ThenByDescending(x=>x.CreatedBy)
+            .ThenByDescending(x=>x.CreatedDate)
             .Select(n => new NotificationDto
             {
                 Id = n.Id, 
@@ -53,7 +53,7 @@ public class NotificationService(
             SenderImageName = notificationDto.SenderImageName,
             Type = notificationDto.Type,
             CreatedDate = notificationDto.CreateAt,
-            UpdatedDate = notificationDto.CreateAt,
+            UpdatedDate = DateTime.UtcNow,
             PostId = notificationDto.PostId
         };
 
@@ -85,7 +85,7 @@ public class NotificationService(
             SenderImageName = notificationDto.SenderImageName,
             Type = notificationDto.Type,
             CreatedDate = notificationDto.CreateAt,
-            UpdatedDate = notificationDto.CreateAt,
+            UpdatedDate = DateTime.UtcNow,
             PostId = notificationDto.PostId
         }).ToList(); 
 
@@ -128,7 +128,7 @@ public class NotificationService(
             };
 
             return _hubContext.Clients.User(friendId)
-                .SendAsync("newNotification", dto, cancellationToken); // problem with notification Id
+                .SendAsync("newNotification", dto, cancellationToken); 
         });
 
         await Task.WhenAll(tasks); // much faster
@@ -151,7 +151,7 @@ public class NotificationService(
             NotificationTypes.AddComment => "Added New Comment On Your Post",
             NotificationTypes.FriendRequest => "Sent Friend Request",
             NotificationTypes.FriendShipRejection => "Rejected Your Friendship",
-            NotificationTypes.FriendShipApproval => "Accepted Your Friendship",
+            NotificationTypes.FriendShipApproved => "Accepted Your Friendship",
             _ => string.Empty
         };
 
@@ -161,12 +161,12 @@ public class NotificationService(
     public async Task MarkAsReadAsync(int id, CancellationToken cancellationToken = default)
     {
         var notificationDb = await _context.Notifications
-             .Where(x => x.Id == id && !x.IsRead).SingleOrDefaultAsync();
+             .Where(x => x.Id == id && !x.IsRead).SingleOrDefaultAsync(cancellationToken);
 
         if (notificationDb is not null)
         {
             notificationDb.IsRead = !notificationDb.IsRead;
-
+            notificationDb.UpdatedDate = DateTime.UtcNow;
             await _context.SaveChangesAsync(cancellationToken);
         }
 

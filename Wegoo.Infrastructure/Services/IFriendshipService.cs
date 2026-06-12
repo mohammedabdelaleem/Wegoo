@@ -5,7 +5,7 @@ namespace Wegoo.Infrastructure.Services;
 public interface IFriendshipService
 {
     Task<bool> SendFriendRequestAsync(string senderId, string reciverId, CancellationToken cancellationToken = default);
-    public Task ManageFriendshipRequstAsync(int requestId, string newStatus, CancellationToken cancellationToken = default);
+    public Task<FriendshipRequest> ManageFriendshipRequstAsync(int requestId, string newStatus, CancellationToken cancellationToken = default);
     Task RemoveFriendshipAsync(string senderId, string reciverId, CancellationToken cancellationToken = default);
 
     Task<IEnumerable<SuggestedFriendDto>> GetSuggestedFriendsAsync(string userId, int size, List<Friendship> allFriendships, CancellationToken cancellationToken = default);

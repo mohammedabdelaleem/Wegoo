@@ -62,8 +62,7 @@ connection.on("newNotification", function (notification) {
         ${notification.message}
         </div>
 
-        <div class="notification-time">
-        Just now
+        <div class="notification-time post-time" data-time="@notification.CreateAt.ToLocalTime().ToString("o")">
         </div>
 
         </div>

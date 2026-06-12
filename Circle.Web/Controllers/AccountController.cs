@@ -15,11 +15,13 @@ namespace Wegoo.Web.Controllers;
 [Authorize]
 public class AccountController(
     UserManager<ApplicationUser> userManager,
+    SignInManager<ApplicationUser> signInManager,
     IFileService fileService,
     AppDbContext appDbContext,
     AuthService authService) : BaseController(userManager)
 {
     private readonly UserManager<ApplicationUser> _userManager = userManager;
+    private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
     private readonly IFileService _fileService = fileService;
     private readonly AppDbContext _context = appDbContext;
 	private readonly AuthService _authService = authService;
@@ -58,6 +60,7 @@ public class AccountController(
             cancellationToken: cancellationToken);
 
         var result = await _userManager.UpdateAsync(user);
+        await _signInManager.RefreshSignInAsync(user); // refresh cookies using my factory.
 
         if (!result.Succeeded)
             return BadRequest(result.Errors);
@@ -86,12 +89,12 @@ public class AccountController(
         //user.Email = updateProfile.Email;
         //user.Bio = updateProfile.Bio;
 
-
         updateProfile.Adapt(user);
 
-		await _authService.UpdateUserClaimsAsync(user);
+		//await _authService.UpdateUserClaimsAsync(user);
 
 		var result = await _userManager.UpdateAsync(user);
+        await _signInManager.RefreshSignInAsync(user); // This rebuilds the cookie using my factory.
 
         if (!result.Succeeded)
         {

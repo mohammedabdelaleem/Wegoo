@@ -2,19 +2,24 @@
 using Microsoft.AspNetCore.Mvc;
 using Wegoo.Utilities.Extensions;
 using Wegoo.Infrastructure.Services;
+using Wegoo.Domain.DTOs;
+using static Wegoo.Utilities.Abstractions.Consts.SharedData;
 
 namespace Wegoo.Web.Controllers;
 
 [Authorize]
 public class FriendsController(
     UserManager<ApplicationUser> userManager,
-    IFriendshipService friendshipService) : BaseController(userManager)
+    IFriendshipService friendshipService,
+    INotificationService notificationService) : BaseController(userManager)
 {
     private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly IFriendshipService _friendshipService = friendshipService;
+    private readonly INotificationService _notificationService = notificationService;
 
     public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
     {
+
         var userId = User.GetUserId();
         var allFriends = await _friendshipService.GetAllFriendshipsAsync(cancellationToken);
 
@@ -40,8 +45,26 @@ public class FriendsController(
     public async Task<IActionResult> SendFriendRequest(string reciverId, CancellationToken cancellationToken = default)
     {
         var userId = User.GetUserId();
+        var fullname = User.GetUserFullname()!;
+        var imageName = User.GetUserImageName()!;
 
         var isSucceed = await _friendshipService.SendFriendRequestAsync(userId, reciverId, cancellationToken);
+
+
+        if (isSucceed)
+        {
+            var notificationDto = new NotificationDto
+            {
+                Message = _notificationService.GenerateMessage(NotificationTypes.FriendRequest),
+                CreateAt = DateTime.UtcNow,
+                Type = NotificationTypes.FriendRequest,
+                RecieverId = reciverId,
+                SenderFullName = fullname,
+                SenderImageName = imageName,
+            };
+
+            await _notificationService.SendNotificationAsync(notificationDto, cancellationToken);
+        }
 
         return isSucceed ? Ok(new 
         {
@@ -64,10 +87,28 @@ public class FriendsController(
     string newStatus,
     CancellationToken cancellationToken = default)
     {
-        await _friendshipService.ManageFriendshipRequstAsync(
+        var fullname = User.GetUserFullname()!;
+        var imageName = User.GetUserImageName()!;
+
+        var request = await _friendshipService.ManageFriendshipRequstAsync(
             requestId,
             newStatus,
             cancellationToken);
+
+        if(request.Id > 0 && newStatus == FriendshipRequestStatus.Accepted)
+        {
+            var notificationDto = new NotificationDto
+            {
+                Message = _notificationService.GenerateMessage(NotificationTypes.FriendShipApproved),
+                CreateAt = DateTime.UtcNow,
+                Type = NotificationTypes.FriendRequest,
+                RecieverId = request.SenderId,
+                SenderFullName = fullname,
+                SenderImageName = imageName,
+            };
+
+            await _notificationService.SendNotificationAsync(notificationDto, cancellationToken);
+        }
 
         return Ok(new
         {

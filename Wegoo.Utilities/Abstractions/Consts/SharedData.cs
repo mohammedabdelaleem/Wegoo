@@ -65,7 +65,7 @@ public static class SharedData
         //public const string LikeComment = "LikeComment"; 
         public const string FriendRequest = "FriendRequest"; 
         public const string FriendShipRejection = "FriendShipRejection"; 
-        public const string FriendShipApproval = "FriendShipApproval"; 
+        public const string FriendShipApproved = "FriendShipApproved"; 
     }
 
 

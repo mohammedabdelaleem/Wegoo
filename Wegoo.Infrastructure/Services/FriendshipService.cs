@@ -90,7 +90,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
         return true;
     }
 
-    public async Task ManageFriendshipRequstAsync(
+    public async Task<FriendshipRequest> ManageFriendshipRequstAsync(
         int requestId,
         string newStatus,
         CancellationToken cancellationToken = default)
@@ -108,7 +108,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
                     cancellationToken);
 
             if (friendshipRequest == null)
-                return;
+                return new FriendshipRequest();
 
             // accept request
             if (newStatus == Accepted)
@@ -154,6 +154,8 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
             await _context.SaveChangesAsync(cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
+
+            return friendshipRequest;
         }
         catch
         {

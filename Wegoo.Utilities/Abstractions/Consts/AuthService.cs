@@ -6,6 +6,7 @@ using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
 using Wegoo.Domain.Entities;
+using static Wegoo.Utilities.Abstractions.Consts.SharedData;
 
 namespace Wegoo.Utilities.Abstractions.Consts;
 public class AuthService
@@ -21,18 +22,18 @@ public class AuthService
 		_signInManager = signInManager;
 	}
 
-	public async Task UpdateUserClaimsAsync(ApplicationUser user)
+	public async Task UpdateUserClaimsAsyncX(ApplicationUser user) // Not Used Will Removed
 	{
 		var existingClaims = await _userManager.GetClaimsAsync(user);
 
 		var fullNameClaim = existingClaims
-			.FirstOrDefault(x => x.Type == SharedData.CustomeClaims.FullName);
+			.FirstOrDefault(x => x.Type == CustomeClaims.FullName);
 
 		if (fullNameClaim == null)
 		{
 			await _userManager.AddClaimAsync(
 				user,
-				new Claim(SharedData.CustomeClaims.FullName, user.FullName)
+				new Claim(CustomeClaims.FullName, user.FullName)
 			);
 		}
 		else if (fullNameClaim.Value != user.FullName)
@@ -40,7 +41,7 @@ public class AuthService
 			await _userManager.ReplaceClaimAsync(
 				user,
 				fullNameClaim,
-				new Claim(SharedData.CustomeClaims.FullName, user.FullName)
+				new Claim(CustomeClaims.FullName, user.FullName)
 			);
 		}
 

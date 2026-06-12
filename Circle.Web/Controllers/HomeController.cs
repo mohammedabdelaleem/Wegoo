@@ -17,7 +17,6 @@ namespace Wegoo.Web.Controllers
 	  UserManager<ApplicationUser> userManager) : BaseController(userManager)
 	{
 		private readonly IUnitOfWork _unitOfWork = unitOfWork;
-		private readonly UserManager<ApplicationUser> _userManager = userManager;
 
 
 
@@ -69,7 +68,7 @@ namespace Wegoo.Web.Controllers
 
 		public async Task<IActionResult> Index(CancellationToken cancellationToken = default)
 		{
-			var homeVm = await FillHomeVM(cancellationToken);
+            var homeVm = await FillHomeVM(cancellationToken);
 			return View(homeVm);
 		}
 

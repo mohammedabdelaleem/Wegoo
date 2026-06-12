@@ -5,7 +5,7 @@ namespace Wegoo.Infrastructure.Services;
 
 public interface INotificationService
 {
-    Task SendNotificationAsync(NotificationDto userDto, CancellationToken cancellationToken = default);
+    Task SendNotificationAsync(NotificationDto notificationDto, CancellationToken cancellationToken = default);
 
 
     Task SendNotificationIntoFriendsAsync(string userId, NotificationDto notificationDto, CancellationToken cancellationToken = default);
