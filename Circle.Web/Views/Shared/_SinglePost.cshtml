@@ -134,7 +134,7 @@
 
 
 		<div class="action save">
-			<i class="@(Model.Favourites.Any(x => x.UserId == signinuserId) ? "fa-solid" : "fa-regular") fa-bookmark  fav-btn" id="fav-btn-@Model.Id" data-postid="@Model.Id"></i>
+			<i class="@(Model.Favourites.Any(x => x.UserId == signinuserId) ? "fa-solid" : "fa-regular") fa-bookmark  fav-btn" id="fav-btn-@Model.Id" data-postid="@Model.Id" data-postuserid="@Model.UserId"></i>
 		</div>
 
 	</div>
@@ -144,7 +144,7 @@
 		  class="comment-form d-flex align-items-center gap-2">
 
 		<partial name="_CommentAction" model="@new CommentVM {
-                            PostId = Model.Id, UserProfileImageName = signinuser.ImageName,UserId=signinuserId }" />
+                            PostId = Model.Id, UserProfileImageName = signinuser.ImageName,UserId=signinuserId , PostUserId=Model.UserId}" />
 	</form>
 
 

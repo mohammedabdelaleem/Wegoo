@@ -33,7 +33,10 @@ public interface IFriendshipService
         HashSet<string> currentUserFriendsIds,
         List<Friendship> allFriendships);
 
+    Task<List<string>> GetFriendsIds(
+        string userId,
+        CancellationToken cancellationToken = default);
 
 
- 
+
 }

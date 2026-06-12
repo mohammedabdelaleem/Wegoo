@@ -56,10 +56,10 @@ public static class SharedData
 
     public static class NotificationTypes
     {
-        public const string NewPost = "NewPost";
-        public const string Like = "Like"; 
-        public const string Favourite = "Favourite"; 
-        public const string AddComment = "AddComment"; 
+        public const string NewPost = "NewPost"; // ok
+        public const string Like = "Like"; // ok
+        public const string Favourite = "Favourite"; // ok
+        public const string AddComment = "AddComment"; // ok
         //public const string RemoveComment = "RemoveComment"; 
         //public const string UpdateComment = "UpdateComment";
         //public const string LikeComment = "LikeComment"; 

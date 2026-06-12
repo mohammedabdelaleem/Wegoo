@@ -251,15 +251,15 @@ $(document).on("click", ".fav-btn", function () {
 
     const icon = $(this);
     const postId = icon.data("postid");
+  const postUserId = icon.data("postuserid");
     const token = $('input[name="__RequestVerificationToken"]').val();
-
-    console.log("FAvvvvvvv" + postId)
 
     $.ajax({
         url: "/Post/TogglePostFavourite",
         type: "POST",
         data: {
             PostId: postId,
+            PostUserId: postUserId,
             __RequestVerificationToken: token
         },
         success: function (res) {

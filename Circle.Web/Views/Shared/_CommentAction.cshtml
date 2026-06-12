@@ -4,6 +4,7 @@
     <input type="hidden" asp-for="@Model.PostId" />
     <input type="hidden" asp-for="@Model.UserId" />
     <input type="hidden" asp-for="@Model.UserProfileImageName" />
+    <input type="hidden" asp-for="@Model.PostUserId" />
 
     <a asp-controller="User" asp-action="Details" asp-route-userId="@Model.UserId">
            <img class="header-img" src="~/Uploads/Users/@(@Model.UserProfileImageName ?? "x.png")" />

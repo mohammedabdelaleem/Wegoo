@@ -2,6 +2,7 @@
 {
     public class PostFavouriteVM
 	{
+        public string PostUserId { get; set; }
         public int PostId { get; set; }
     }
 }

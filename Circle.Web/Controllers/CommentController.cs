@@ -1,16 +1,20 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Wegoo.Application.Interfaces;
+using Wegoo.Domain.DTOs;
 using Wegoo.Utilities.Extensions;
+using static Wegoo.Utilities.Abstractions.Consts.SharedData;
 
 namespace Wegoo.Web.Controllers;
 
 [Authorize]
 public class CommentController(
       IUnitOfWork unitOfWork,
+       INotificationService notificationService,
       UserManager<ApplicationUser> userManager) : BaseController(userManager)
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
+    private readonly INotificationService _notificationService = notificationService;
     private readonly UserManager<ApplicationUser> _userManager = userManager;
 
 
@@ -35,6 +39,25 @@ public class CommentController(
 
         await _unitOfWork.Comment.SaveAsync(comment, user.FullName, cancellationToken);
         await _unitOfWork.CompleteAsync(cancellationToken);
+
+
+        if (commentVM.UserId != commentVM.PostUserId)
+        // notificationn
+        {
+            var notificationDto = new NotificationDto
+            {
+                RecieverId = commentVM.PostUserId,
+                SenderFullName = user.FullName,
+                SenderImageName = user.ImageName,
+                CreateAt = DateTime.UtcNow,
+                Type = NotificationTypes.AddComment,
+                Message = _notificationService.GenerateMessage(NotificationTypes.AddComment),
+                PostId = comment.PostId,
+            };
+
+            await _notificationService.SendNotificationAsync(notificationDto, cancellationToken);
+        }
+
 
         return PartialView("_SingleComment", comment);
     }

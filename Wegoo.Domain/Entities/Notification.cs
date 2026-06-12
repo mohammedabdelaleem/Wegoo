@@ -23,6 +23,7 @@ public class Notification : BaseEntity
 
     public bool IsRead { get; set; }
 
+    public int? PostId { get; set; }
 
     //todo: i need to distinct using {post id, user id, notification type}
 }

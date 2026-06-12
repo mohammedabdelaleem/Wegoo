@@ -75,7 +75,25 @@ public class PostController(
 
         var user = CurrentUser;
 
-        await _postService.CreatePostAsync(postdto, user, cancellationToken);
+      var result = await _postService.CreatePostAsync(postdto, user, cancellationToken);
+
+        if (result.SendNotification)
+        {
+            // notificationn
+            var notificationDto = new NotificationDto
+            {
+                //RecieverId = user.Id,
+                SenderFullName = user.FullName,
+                SenderImageName = user.ImageName,
+                CreateAt = DateTime.UtcNow,
+                Type = NotificationTypes.NewPost,
+                Message = _notificationService.GenerateMessage(NotificationTypes.NewPost),
+                PostId = Convert.ToInt32(result.Data),
+            };
+
+            await _notificationService.SendNotificationIntoFriendsAsync(user.Id,notificationDto, cancellationToken);
+
+        }
 
         return RedirectToAction(nameof(Index), "Home");
     }
@@ -130,7 +148,7 @@ public class PostController(
         {
             // notificationn
             var notificationDto = new NotificationDto { 
-                RecivedUserId = postLikeVM.PostUserId,
+                RecieverId = postLikeVM.PostUserId,
                 SenderFullName = user.FullName,
                 SenderImageName = user.ImageName,
                 CreateAt=DateTime.UtcNow,
@@ -157,6 +175,23 @@ public class PostController(
 
         bool isFavourite = await _postService.TogglePostFavouriteAsync(postFavouriteVM.PostId, user, cancellationToken);
 
+        if (isFavourite && (postFavouriteVM.PostUserId != user.Id))
+        {
+            // notificationn
+            var notificationDto = new NotificationDto
+            {
+                RecieverId = postFavouriteVM.PostUserId,
+                SenderFullName = user.FullName,
+                SenderImageName = user.ImageName,
+                CreateAt = DateTime.UtcNow,
+                Type = NotificationTypes.Favourite,
+                Message = _notificationService.GenerateMessage(NotificationTypes.Favourite),
+                PostId = postFavouriteVM.PostId,
+            };
+
+            await _notificationService.SendNotificationAsync(notificationDto, cancellationToken);
+
+        }
         return Ok(new { isFavourite });
     }
 

@@ -10,11 +10,13 @@ namespace Wegoo.Domain.DTOs;
 
 public class NotificationDto
 {
-    public string RecivedUserId {get;set;}
-    public string SenderFullName { get; set; }
-    public string? SenderImageName { get; set; }
     public string Type { get; set; }
     public string Message { get; set; }
+
+    public string RecieverId {get;set;}
+    public string SenderFullName { get; set; }
+    public string? SenderImageName { get; set; }
+
     public int UnReadNotificationCount { get; set; }
     public DateTime CreateAt { get; set; }
     public int? PostId { get; set; }

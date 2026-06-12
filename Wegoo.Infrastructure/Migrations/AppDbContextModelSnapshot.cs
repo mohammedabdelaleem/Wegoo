@@ -372,7 +372,7 @@ namespace Wegoo.Infrastructure.Migrations
                             Email = "user@wegoo.com",
                             EmailConfirmed = true,
                             FullName = "wegoo user",
-                            ImageName = ".jpg",
+                            ImageName = "user.jpg",
                             IsDisabled = false,
                             LockoutEnabled = false,
                             NormalizedEmail = "USER@WEGOO.COM",
@@ -1083,6 +1083,9 @@ namespace Wegoo.Infrastructure.Migrations
                     b.Property<string>("Message")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("PostId")
+                        .HasColumnType("int");
 
                     b.Property<string>("RecieverId")
                         .IsRequired()

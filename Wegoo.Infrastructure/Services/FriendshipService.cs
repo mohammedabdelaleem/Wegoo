@@ -66,7 +66,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
                     r.ReciverId == senderId
                 ))
                 &&
-                r.Status == Pending 
+                r.Status == Pending
                 ,
                 cancellationToken);
 
@@ -194,7 +194,7 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
                 (r.ReciverId == friendship.SenderId && r.SenderId == friendship.ReciverId))
                 .ToListAsync(cancellationToken);
 
-        if(requests.Any())
+        if (requests.Any())
             _context.RemoveRange(requests);
 
         await _context.SaveChangesAsync(cancellationToken);
@@ -428,6 +428,25 @@ public class FriendshipService(AppDbContext context) : IFriendshipService
 
             .ToList();
     }
+
+
+    public Task<List<string>> GetFriendsIds(
+        string userId,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Friendships
+            .Where(f =>
+                f.SenderId == userId ||
+                f.ReciverId == userId)
+
+            .Select(f =>
+                f.SenderId == userId
+                    ? f.ReciverId
+                    : f.SenderId)
+
+            .ToListAsync(cancellationToken);
+    }
+
 
     public int CalculateMutualFriendsCount(
         string targetUserId,

@@ -56,8 +56,9 @@ public class PostService(
         return post;
     }
 
-    public async Task CreatePostAsync(PostDto postDto, ApplicationUser user, CancellationToken cancellationToken = default)
+    public async Task<SendNotificationDto> CreatePostAsync(PostDto postDto, ApplicationUser user, CancellationToken cancellationToken = default)
     {
+        var sendNotificationDto = new SendNotificationDto();
 
         var post = new Post
         {
@@ -111,6 +112,10 @@ public class PostService(
         //  ONE SAVE ONLY
         await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
         await _unitOfWork.CompleteAsync(cancellationToken);
+
+        sendNotificationDto.SendNotification = true;
+        sendNotificationDto.Data = post.Id;
+        return sendNotificationDto;
     }
 
 
@@ -141,6 +146,7 @@ public class PostService(
                     {
                         if (hashtagDB.Count == 1)
                         {
+                            await _unitOfWork.PostHashtag.Remove(post.Id, hashtagDB.Id, cancellationToken);
                             _unitOfWork.Hashtag.Remove(hashtagDB);
                         }
                         else

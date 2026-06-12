@@ -16,7 +16,7 @@ public interface IPostService
     Task<List<PostFavouriteCreationVM>> GetAllUserPostFavouritesAsync(string userId, CancellationToken cancellationToken);
 
     Task<Post> GetPostDetailsAsync(int postId);
-    Task CreatePostAsync(PostDto postDto, ApplicationUser user, CancellationToken cancellationToken = default);
+    Task<SendNotificationDto> CreatePostAsync(PostDto postDto, ApplicationUser user, CancellationToken cancellationToken = default);
 
     Task<enPostActions> RemoveHidePostAsync(int id, ApplicationUser user, CancellationToken cancellationToken = default);
 
