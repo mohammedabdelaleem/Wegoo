@@ -21,4 +21,26 @@ public class NotificationController(
         //return Ok(count); // Api Style
 
     }
+
+    [HttpGet]
+    public async Task<IActionResult> GetNotifications(CancellationToken cancellationToken = default)
+    {
+        string userId = User.GetUserId()!;
+        var notifications = await _notificationService.GetAllAsync(userId,cancellationToken);
+
+        //return Json(notifications);
+        return PartialView("_Notifications", notifications);
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> MarkAsRead(
+    int notificationId,
+    CancellationToken cancellationToken)
+    {
+        await _notificationService
+            .MarkAsReadAsync(notificationId, cancellationToken);
+
+        return Ok();
+    }
 }

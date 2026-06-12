@@ -13,7 +13,7 @@ public interface INotificationService
     Task<int> GetUnReadNotificationCountAsync(string userId, CancellationToken cancellationToken = default);
     string GenerateMessage(string notificationType);
 
-    Task ToggleStatus(int id, CancellationToken cancellationToken = default);
+    Task MarkAsReadAsync(int id, CancellationToken cancellationToken = default);
     Task Remove(int id, CancellationToken cancellationToken = default);
 
     Task<List<NotificationDto>> GetAllAsync(string userId, CancellationToken cancellationToken = default);

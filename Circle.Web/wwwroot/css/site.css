@@ -295,6 +295,10 @@ ITEM
       background: #e4efff;
     }
 
+  .notification-item.unread {
+    background-color: #eef5ff;
+  }
+
 /*
 =================================================
 AVATAR

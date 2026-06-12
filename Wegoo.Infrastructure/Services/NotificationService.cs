@@ -19,6 +19,28 @@ public class NotificationService(
     private readonly IHubContext<NotificationsHub> _hubContext = hubContext;
     private readonly IFriendshipService _friendshipService = friendshipService;
 
+    // get all user notifications
+    public async Task<List<NotificationDto>> GetAllAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        var notifications = await _context.Notifications
+            .Where(n => n.RecieverId == userId)
+            .OrderBy(x=>x.IsRead)
+            .ThenByDescending(x=>x.CreatedBy)
+            .Select(n => new NotificationDto
+            {
+                Id = n.Id, 
+                Message = n.Message,
+                Type = n.Type,
+                RecieverId = userId,
+                SenderFullName = n.SenderFullName,
+                SenderImageName = n.SenderImageName,
+                PostId = n.PostId,
+                CreateAt = n.CreatedDate,
+                IsRead = n.IsRead 
+            }).ToListAsync(cancellationToken);
+
+        return notifications;
+    }
 
     public async Task SendNotificationAsync(NotificationDto notificationDto, CancellationToken cancellationToken = default)
     {
@@ -30,8 +52,9 @@ public class NotificationService(
             SenderFullName = notificationDto.SenderFullName,
             SenderImageName = notificationDto.SenderImageName,
             Type = notificationDto.Type,
-            CreatedDate = DateTime.UtcNow,
-            UpdatedDate = DateTime.UtcNow,
+            CreatedDate = notificationDto.CreateAt,
+            UpdatedDate = notificationDto.CreateAt,
+            PostId = notificationDto.PostId
         };
 
         await _context.Notifications.AddAsync(newNotification, cancellationToken);
@@ -62,7 +85,7 @@ public class NotificationService(
             Type = notificationDto.Type,
             CreatedDate = notificationDto.CreateAt,
             UpdatedDate = notificationDto.CreateAt,
-
+            PostId = notificationDto.PostId
         }).ToList();
 
         await _context.Notifications.AddRangeAsync(notifications, cancellationToken);
@@ -127,7 +150,7 @@ public class NotificationService(
     }
 
     // toggle notification status
-    public async Task ToggleStatus(int id, CancellationToken cancellationToken = default)
+    public async Task MarkAsReadAsync(int id, CancellationToken cancellationToken = default)
     {
         var notificationDb = await _context.Notifications
              .Where(x => x.Id == id && !x.IsRead).SingleOrDefaultAsync();
@@ -138,6 +161,8 @@ public class NotificationService(
 
             await _context.SaveChangesAsync(cancellationToken);
         }
+
+        return;
     }
 
     //delete notification 
@@ -154,23 +179,5 @@ public class NotificationService(
     }
 
  
-    // get all user notifications
-    public async Task<List<NotificationDto>> GetAllAsync(string userId, CancellationToken cancellationToken = default)
-    {
-        var notifications = await _context.Notifications
-            .Where(n => n.RecieverId == userId)
-            .Select(n => new NotificationDto
-            {
-                Message = n.Message,
-                Type = n.Type,
-                RecieverId = userId,
-                SenderFullName = n.SenderFullName,
-                SenderImageName = n.SenderImageName,
-                PostId = n.PostId,
-                CreateAt = n.CreatedDate,
-            }).ToListAsync(cancellationToken);
-
-        return notifications;
-    }
-
+ 
 }

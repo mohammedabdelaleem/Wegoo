@@ -28,7 +28,7 @@ public class PostController(
 
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
     private readonly IPostService _postService = postService;
-    private readonly UserManager<ApplicationUser> _userManager = userManager;
+    //private readonly UserManager<ApplicationUser> _userManager = userManager;
     private readonly INotificationService _notificationService = notificationService;
 
 

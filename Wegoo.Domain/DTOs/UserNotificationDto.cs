@@ -10,6 +10,7 @@ namespace Wegoo.Domain.DTOs;
 
 public class NotificationDto
 {
+    public int Id { get; set; }
     public string Type { get; set; }
     public string Message { get; set; }
 
@@ -20,4 +21,6 @@ public class NotificationDto
     public int UnReadNotificationCount { get; set; }
     public DateTime CreateAt { get; set; }
     public int? PostId { get; set; }
+
+    public bool IsRead { get; set; }
 }
