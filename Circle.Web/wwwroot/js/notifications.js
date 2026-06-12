@@ -10,7 +10,43 @@ $("#notificationMenu").on("click", function () {
 });
 
 
-// go into notification target post
+
+// mark as read
+$(document).on(
+  "click",
+  ".mark-read-btn",
+  async function (e) {
+
+    e.stopPropagation(); //Without it, clicking the icon would also trigger the parent .notification-item click event and open the post.
+
+    const item =
+      $(this).closest(".notification-item");
+
+    const notificationId =
+      item.data("notification-id");
+
+    if (!item.hasClass("unread"))
+      return;
+
+    await $.post(
+      "/Notification/MarkAsRead",
+      { notificationId });
+
+    item.removeClass("unread");
+
+    let count =
+      parseInt($("#notificationCount").text()) || 0;
+      console.log("count before : ",count)
+    count--;
+    console.log("count After : ", count)
+
+    if (count <= 0)
+      $("#notificationCount").hide();
+    else
+      $("#notificationCount").text(count);
+  });
+
+// go into notification target post and mark as read if unread
 $(document).on(
   "click",
   ".notification-item",
@@ -41,7 +77,6 @@ $(document).on(
 
     // open post
     $.get("/Post/GetPostDetails", { postId }, function (res) {
-      //console.log("RES:", res);
 
       const modal = $("#postDetailsModal");
 

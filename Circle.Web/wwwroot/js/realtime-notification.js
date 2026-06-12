@@ -47,7 +47,10 @@ connection.on("newNotification", function (notification) {
     }
 
     const html = `
-        <div class="notification-item">
+        <div class="notification-item ${notification.isRead ? "" : "unread"}"
+         data-notification-id="${notification.id}"
+             data-post-id="${notification.postId}"
+        >
 
         <img src="/Uploads/Users/${notification.senderImageName}"
         class="notification-avatar" />
