@@ -1,0 +1,69 @@
+﻿@model ReportReviewVM
+
+<div class="card">
+    <div class="card-body">
+
+        <h3>Reported Post</h3>
+
+        <hr />
+
+        <p>
+            <strong>Owner:</strong>
+            @Model.PostOwnerName
+        </p>
+
+        <p>
+            <strong>Total Reports:</strong>
+            @Model.ReportsCount
+        </p>
+
+        <hr />
+
+        <h5>Content</h5>
+
+        <p>@Model.Content</p>
+
+        @if (!string.IsNullOrEmpty(Model.ImgName))
+        {
+            <img src="~/Uploads/Posts/@Model.ImgName"
+                 class="img-fluid rounded"
+                 style="max-height:400px;" />
+        }
+
+    </div>
+</div>
+
+<br />
+
+<div class="card">
+    <div class="card-body">
+
+        <h4>Reports</h4>
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Reporter</th>
+                    <th>Reason</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var report in Model.Reports)
+                {
+                    <tr>
+                        <td>@report.ReporterName</td>
+                        <td>@report.Reason</td>
+                        <td>@report.ReportedAt</td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>

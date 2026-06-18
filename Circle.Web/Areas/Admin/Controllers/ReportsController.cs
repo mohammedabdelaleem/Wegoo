@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Wegoo.Application.Interfaces;
+using Wegoo.Web.ViewModels.Admin;
 
 namespace Wegoo.Web.Areas.Admin.Controllers;
 
@@ -33,5 +34,37 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
             .ToListAsync();
 
         return View(reports ?? []);
+    }
+
+
+    public async Task<IActionResult> Review(int postId)
+    {
+        var reports = await _unitOfWork.Report
+            .GetQueryable(include: q=>q
+                .Include(x=>x.User)
+                .Include(x=>x.Post).ThenInclude(p=>p.User))
+            .Where(x => x.PostId == postId)
+            .ToListAsync();
+
+        if (!reports.Any())
+            return NotFound();
+
+        var vm = new ReportReviewVM
+        {
+            PostId = postId,
+            Content = reports.First().Post.Content,
+            ImgName = reports.First().Post.ImgName,
+            PostOwnerName = reports.First().Post.User.FullName,
+            ReportsCount = reports.Count,
+
+            Reports = reports.Select(x => new ReportItemVM
+            {
+                ReporterName = x.User.FullName,
+                Reason = x.Reason,
+                ReportedAt = x.CreatedDate
+            }).ToList()
+        };
+
+        return View(vm);
     }
 }

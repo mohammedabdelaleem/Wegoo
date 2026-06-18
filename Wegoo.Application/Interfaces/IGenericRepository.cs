@@ -54,5 +54,5 @@ public interface IGenericRepository<T> where T : class
 		CancellationToken cancellationToken = default);
 
 
-	IQueryable<T> GetQueryable();
+	IQueryable<T> GetQueryable(Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null);
 }
