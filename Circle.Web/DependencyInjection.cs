@@ -61,6 +61,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         services.AddScoped<INotificationService, NotificationService>();
+        services.AddScoped<IAdminService, AdminService>();
 		services.AddScoped<AuthService>();
 
 

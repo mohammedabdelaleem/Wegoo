@@ -18,20 +18,15 @@ public class HomeController(
 	private readonly IUnitOfWork _unitOfWork = unitOfWork;
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 
-
 	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
 	{
-		//var user = User;////testing : why sometimes get image and sometimes no ??
-
 		var homeVM = new HomeAdminVM();
-		homeVM.UsersCount = await _userManager.Users.CountAsync(cancellationToken);
+		homeVM.UsersCount = await _userManager.Users.CountAsync(cancellationToken: cancellationToken);
 		homeVM.PostsCount = await _unitOfWork.Post.CountAsync(cancellationToken: cancellationToken);
-		homeVM.ReportsCount = await _unitOfWork.Report.CountAsync(distinctByExpression:x=> new {x.UserId, x.PostId} ,cancellationToken: cancellationToken);
+		homeVM.ReportedPostsCount = await _unitOfWork.Post.CountAsync(x=>!x.IsDeleted &&  x.NrOfReports >= SharedData.MaxNumberOfReports ,cancellationToken: cancellationToken);
+	
 		return View(homeVM);
 	}
-
-
-	//public async Task<IActionResult> FillHomeVM()
 
 	public IActionResult Error()
 	{

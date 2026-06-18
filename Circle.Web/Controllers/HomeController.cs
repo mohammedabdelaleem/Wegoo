@@ -19,10 +19,11 @@ namespace Wegoo.Web.Controllers
 		private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
 
-
 		public async Task<HomeVM> FillHomeVM(CancellationToken cancellationToken=default)
 		{
 			var userId = User.GetUserId()!;
+
+			var isAdmin = User.IsInRole(DefaultRoles.Admin);
 
 			var hiddenPostsForTheSigninUser = (await _unitOfWork.HiddenPost.GetAllAsync(
 			x => x.UserId == userId,
@@ -31,13 +32,20 @@ namespace Wegoo.Web.Controllers
 
 			var posts = await _unitOfWork.Post.GetAllAsync(
 			 predicate:
-				p => (!p.IsPrivate || p.UserId == userId)
+				p => 
+				(
+                isAdmin  
+				|| 
+                (!p.IsPrivate || p.UserId == userId)
 				 &&
 				 (!p.IsDeleted)
 				 &&
 				 (!hiddenPostsForTheSigninUser.Contains(p.Id))
 				 &&
-				 (p.NrOfReports < 5), // >= 5 hide for all users
+				 (p.NrOfReports < SharedData.MaxNumberOfReports)
+				 ) 
+				 
+				 , // >= 5 hide for all users
 
 		   include: q => q.Include(x => x.User)
 					   .Include(x => x.Likes)
@@ -49,6 +57,7 @@ namespace Wegoo.Web.Controllers
 		   orderByExpression: x => x.CreatedDate, order: SharedData.OrderBy.Descending
 			,
 		   cancellationToken: cancellationToken);
+
 
 			var activeStories = _unitOfWork.Story.GetQueryable()
 			.Where(x => x.CreatedDate >= DateTime.UtcNow.AddHours(-24))

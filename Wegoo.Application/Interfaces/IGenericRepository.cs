@@ -49,7 +49,8 @@ public interface IGenericRepository<T> where T : class
         bool RemoveRange(IEnumerable<T> entities);
 
 	Task<int> CountAsync(
-		Expression<Func<T, object>>? distinctByExpression = null,
+        Expression<Func<T, bool>>? predicate=null,
+        Expression<Func<T, object>>? distinctByExpression = null,
 		CancellationToken cancellationToken = default);
 
 

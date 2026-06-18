@@ -1,0 +1,88 @@
+﻿@model IEnumerable<ReportedPostVM>
+
+<div class="card">
+    <div class="card-body">
+
+        <h4 class="card-title">
+            Reported Posts
+        </h4>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover text-center">
+
+                <thead>
+                    <tr >
+                        <th>Post Owner</th>
+                        <th>Content</th>
+                        <th>Reports</th>
+                        <th>Last Report</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model?.Any() == true)
+                    {
+                        @foreach (var report in Model)
+                        {
+                            <tr>
+                                <td>@report.PostOwnerName</td>
+
+                                <td >
+                                        @if (!string.IsNullOrWhiteSpace(report.Content))
+                                        {
+                                            @(report.Content.Length > 20
+                                                ? report.Content[..20] + "..."
+                                                : report.Content)
+                                        }
+                                        else if (!string.IsNullOrWhiteSpace(report.ImgName))
+                                        {
+                                            <img src="~/Uploads/Posts/@report.ImgName"
+                                                 alt="Post Image"
+                                                 style="min-width:60px; min-height:60px;"
+                                                  />
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">No Content</span>
+                                        }
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-danger">
+                                        @report.ReportsCount
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @report.LastReportedAt.ToString("dd MMM yyyy HH:mm")
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-sm btn-primary">
+                                        Review
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4">
+                                <i class="mdi mdi-flag-outline fs-4"></i>
+                                <div>No reported posts found.</div>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>

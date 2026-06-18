@@ -332,62 +332,85 @@ $('#ReportModal').on('shown.bs.modal', function () {
 });
 
 // Disable button while submitting
-$("#reportForm").on("submit", function () {
-    $(this).find("button[type='submit']")
-        .prop("disabled", true)
-        .text("Reporting...");
-});
+// $("#reportForm").on("submit", function () {
+//     $(this).find("button[type='submit']")
+//         .prop("disabled", true)
+//         .text("Reporting...");
+// });
 
 ////////////////////////////////////////////////////////////////
 // hide post from this user
 $(document).on("submit", "#reportForm", function (e) {
-    e.preventDefault();
+  e.preventDefault();
 
-    var form = $(this);
-    form.find("button[type='submit']").prop("disabled", true);
+  var form = $(this);
+  const submitBtn = form.find("button[type='submit']");
 
-    var postId = form.find("input[name='PostId']").val();
-    var formData = form.serialize();
+  submitBtn
+    .prop("disabled", true)
+    .text("Reporting...");
 
-    $.ajax({
-        url: "/Report/AddPostReport",
-        type: "POST",
-        data: formData,
-        success: function (res) {
+  var postId = form.find("input[name='PostId']").val();
+  var formData = form.serialize();
 
-            if (res.alreadyReported) {
-                toastr.error(res.message, "Reported", {
-                    timeOut: 3000,
-                    closeButton: true,
-                    progressBar: true
-                });
-                return;
-            }
+  $.ajax({
+    url: "/Report/AddPostReport",
+    type: "POST",
+    data: formData,
+    success: function (res) {
 
-            if (res.success) {
+      if (res.alreadyReported) {
 
-                // Hide post smoothly
-                $("#post-" + postId).fadeOut(300, function () {
-                    $(this).remove();
-                });
+        submitBtn
+          .prop("disabled", false)
+          .text("Report");
 
-                // close modal
-                $("#ReportModal").modal("hide");
+        toastr.warning(res.message);
+        // toastr.error(res.message, "Reported", {
+        //   timeOut: 3000,
+        //   closeButton: true,
+        //   progressBar: true
+        // });
 
-                toastr.error(res.message, "Reported", {
-                    timeOut: 3000,
-                    closeButton: true,
-                    progressBar: true
-                });
-            }
-        },
-        error: function () {
-            console.log("Error reporting post");
+        return;
+      }
 
-            // 🔁 enable again if failed
-            form.find("button[type='submit']").prop("disabled", false);
-        }
-    });
+      if (res.success) {
+
+
+        // enable button after submitting
+        $(this).find("button[type='submit']")
+          .prop("disabled", false)
+          .text("Report");
+
+
+        // Hide post smoothly
+        $("#post-" + postId).fadeOut(300, function () {
+          $(this).remove();
+        });
+
+        // close modal
+        $("#ReportModal").modal("hide");
+
+        toastr.success(res.message);
+      }
+
+      submitBtn
+        .prop("disabled", false)
+        .text("Report");
+
+    },
+    error: function () {
+      console.log("Error reporting post");
+
+      submitBtn
+        .prop("disabled", false)
+        .text("Report");
+
+      toastr.error("Something went wrong.");
+
+    }
+  });
 });
 
 /////////////////////////////////////////////

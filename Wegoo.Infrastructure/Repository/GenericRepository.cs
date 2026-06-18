@@ -185,20 +185,28 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
 
 
     public virtual async Task<int> CountAsync(
+        Expression<Func<T, bool>>? predicate = null,
         Expression<Func<T, object>>? distinctByExpression = null,
         CancellationToken cancellationToken = default)
     {
+      
+        IQueryable<T> query = dbSet.AsQueryable();
+
+        // Filtering
+        if (predicate is not null)
+        {
+            query = query.Where(predicate);
+        }
+
         if (distinctByExpression is not null)
         {
-            return await dbSet
+            return await query
                 .Select(distinctByExpression)
                 .Distinct()
                 .CountAsync(cancellationToken);
         }
 
-        return await dbSet.CountAsync(cancellationToken);
-
-
+        return await query.CountAsync(cancellationToken);
     }
 
     public IQueryable<T> GetQueryable()

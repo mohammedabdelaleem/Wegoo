@@ -681,6 +681,11 @@ ANIMATION
     display: none;
 }
 
+
+.dropdown-menu-postManagement.show li {
+  cursor:pointer ;
+}
+
 .dropdown-menu-postManagement {
     inset: 14px -11px auto auto !important;
 }

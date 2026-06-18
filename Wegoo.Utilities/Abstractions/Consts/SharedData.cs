@@ -14,6 +14,8 @@ public static class SharedData
     public const string StateManagementKey = "Cart";
     public const string MainTitle = "Dashboard_X";
 
+    public const int MaxNumberOfReports = 5;
+
     public const string DefaultImageName = "x.png";
     public const string ProfileImageName = "profile.jpg";
 
