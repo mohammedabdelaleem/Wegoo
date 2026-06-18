@@ -83,6 +83,7 @@ public class PostController(
             var notificationDto = new NotificationDto
             {
                 //RecieverId = user.Id,
+                SenderId= user.Id,
                 SenderFullName = user.FullName,
                 SenderImageName = user.ImageName,
                 CreateAt = DateTime.UtcNow,
@@ -149,6 +150,7 @@ public class PostController(
             // notificationn
             var notificationDto = new NotificationDto { 
                 RecieverId = postLikeVM.PostUserId,
+                SenderId = user.Id,
                 SenderFullName = user.FullName,
                 SenderImageName = user.ImageName,
                 CreateAt=DateTime.UtcNow,
@@ -181,6 +183,7 @@ public class PostController(
             var notificationDto = new NotificationDto
             {
                 RecieverId = postFavouriteVM.PostUserId,
+                SenderId = user.Id,
                 SenderFullName = user.FullName,
                 SenderImageName = user.ImageName,
                 CreateAt = DateTime.UtcNow,

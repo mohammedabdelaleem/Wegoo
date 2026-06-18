@@ -1097,8 +1097,16 @@ namespace Wegoo.Infrastructure.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
+                    b.Property<string>("SenderId")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.Property<string>("SenderImageName")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("StoryId")
+                        .HasColumnType("int");
 
                     b.Property<string>("Type")
                         .IsRequired()

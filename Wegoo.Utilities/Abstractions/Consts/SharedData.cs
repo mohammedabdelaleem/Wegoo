@@ -59,6 +59,7 @@ public static class SharedData
         public const string NewPost = "NewPost"; // ok
         public const string Like = "Like"; // ok
         public const string Favourite = "Favourite"; // ok
+        public const string Story = "Story"; // ok
         public const string AddComment = "AddComment"; // ok
         //public const string RemoveComment = "RemoveComment"; 
         //public const string UpdateComment = "UpdateComment";

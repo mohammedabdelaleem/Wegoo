@@ -12,23 +12,35 @@ else
     {
         string icon = notification.Type switch
         {
+            "NewPost" => "fa-share",
             "Like" => "fa-heart",
-            "Comment" => "fa-comment",
+            "Favourite" => "fa-bookmark",
+            "Story" => "fa-bolt-lightning",
+            "AddComment" => "fa-comment",
             "FriendRequest" => "fa-user-plus",
+            "FriendShipApproved" => "fa-user-check",
+            "FriendShipRejection" => "fa-user-xmark",
             _ => "fa-bell"
         };
 
         string iconClass = notification.Type switch
         {
+            "NewPost" => "post",
             "Like" => "like",
-            "Comment" => "comment",
+            "Favourite" => "favourite",
+            "Story" => "story",
+            "AddComment" => "comment",
             "FriendRequest" => "friend",
+            "FriendShipApproved" => "approved",
+            "FriendShipRejection" => "rejected",
             _ => "default"
         };
 
         <div class="notification-item @(notification.IsRead ? "" : "unread")"
              data-notification-id="@notification.Id"
+             data-sender-id="@notification.SenderId"
              data-post-id="@notification.PostId"
+             data-story-id="@notification.StoryId"
              data-type="@notification.Type">
 
             <img src="~/Uploads/Users/@(notification.SenderImageName ?? "profile.jpg")"

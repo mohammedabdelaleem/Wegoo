@@ -59,6 +59,7 @@ public class FriendsController(
                 CreateAt = DateTime.UtcNow,
                 Type = NotificationTypes.FriendRequest,
                 RecieverId = reciverId,
+                SenderId=userId,
                 SenderFullName = fullname,
                 SenderImageName = imageName,
             };
@@ -87,6 +88,7 @@ public class FriendsController(
     string newStatus,
     CancellationToken cancellationToken = default)
     {
+        var userId = User.GetUserId()!;
         var fullname = User.GetUserFullname()!;
         var imageName = User.GetUserImageName()!;
 
@@ -102,6 +104,7 @@ public class FriendsController(
                 Message = _notificationService.GenerateMessage(NotificationTypes.FriendShipApproved),
                 CreateAt = DateTime.UtcNow,
                 Type = NotificationTypes.FriendRequest,
+                SenderId = userId,
                 RecieverId = request.SenderId,
                 SenderFullName = fullname,
                 SenderImageName = imageName,

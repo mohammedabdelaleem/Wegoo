@@ -47,6 +47,7 @@ public class CommentController(
             var notificationDto = new NotificationDto
             {
                 RecieverId = commentVM.PostUserId,
+                SenderId = userId,
                 SenderFullName = user.FullName,
                 SenderImageName = user.ImageName,
                 CreateAt = DateTime.UtcNow,

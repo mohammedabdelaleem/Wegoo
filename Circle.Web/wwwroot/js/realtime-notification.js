@@ -25,31 +25,61 @@ connection.start(); // negotiate between client and server and choose the best t
 // define a callback function
 // when [newmessage] event happens ==> execute this call back function
 connection.on("newNotification", function (notification) {
-    // console.log(notification)
-    let icon = "fa-bell";
+     console.log(notification)
+  let icon = "fa-bell";
+  let iconClass = "default";
 
-    switch (notification.type) {
-        case "Like":
-            icon = "fa-heart";
-            break;
+  switch (notification.type) {
 
-        case "Comment":
-            icon = "fa-comment";
-            break;
+    case "NewPost":
+      icon = "fa-share";
+      iconClass = "post";
+      break;
 
-        case "FriendRequest":
-            icon = "fa-user-plus";
-            break;
+    case "Like":
+      icon = "fa-heart";
+      iconClass = "like";
+      break;
 
-        case "AcceptFriendRequest":
-            icon = "fa-user-check";
-            break;
-    }
+    case "Favourite":
+      icon = "fa-bookmark";
+      iconClass = "favourite";
+      break;
+
+    case "AddComment":
+      icon = "fa-comment";
+      iconClass = "comment";
+      break;
+
+    case "FriendRequest":
+      icon = "fa-user-plus";
+      iconClass = "friend";
+      break;
+
+    case "FriendShipApproved":
+      icon = "fa-user-check";
+      iconClass = "approved";
+      break;
+
+    case "FriendShipRejection":
+      icon = "fa-user-xmark";
+      iconClass = "rejected";
+      break;
+
+    case "Story":
+      icon = "fa-bolt-lightning";
+      iconClass = "story";
+      break;
+  }
+
+  const createdAt = new Date(notification.createAt);
 
     const html = `
-        <div class="notification-item ${notification.isRead ? "" : "unread"}"
+        <div class="notification-item unread"
          data-notification-id="${notification.id}"
              data-post-id="${notification.postId}"
+             data-story-id="${notification.storyId}"
+             data-sender-id="${notification.senderId}" 
              data-type="${notification.type}"
         >
 
@@ -63,14 +93,15 @@ connection.on("newNotification", function (notification) {
         ${notification.message}
         </div>
 
-        <div class="notification-time post-time" data-time="@notification.CreateAt.ToLocalTime().ToString("o")">
+        <div class="notification-time post-time" data-time="${createdAt.toISOString()}">
+        just now
         </div>
 
         </div>
 
-        <div class="notification-icon">
-        <i class="fa-solid ${icon}"></i>
-        </div>
+        <div class="notification-icon ${iconClass}">
+                <i class="fa-solid ${icon}"></i>
+            </div>
 
         </div>`;
     // console.log(notification.unReadNotificationCount)

@@ -47,6 +47,7 @@ $(document).on(
   });
 
 
+
 // go into notification target post and mark as read if unread
 $(document).on(
   "click",
@@ -56,8 +57,13 @@ $(document).on(
     const notificationId =
       $(this).data("notification-id");
 
+    const senderId = $(this).data("sender-id");
+
     const postId =
       $(this).data("post-id");
+
+    const storyId =
+      $(this).data("story-id");
 
     const type = $(this).data("type");
     // console.log(type)
@@ -88,6 +94,57 @@ $(document).on(
 
       if (count > 0)
         $("#notificationCount").text(count - 1);
+    }
+
+
+    if (type === "Story") {
+
+      // =================================
+      //  Show All User Stories images
+      // =================================
+    
+      $.ajax({
+        url: "/Story/GetUserStories",
+        type: "GET",
+        data: { userId: senderId },
+
+        success: function (html) {
+
+          // inject into modal
+          $("#allStoriesModal .modal-body").html(html);
+
+          // show modal manually
+          const modal = new bootstrap.Modal(document.getElementById("allStoriesModal"));
+          modal.show();
+
+          // display user full name 
+          //const userFullName = $("#storyCarousel").data("user-fullname");
+          const userFullName = $("#storyCarousel").attr("data-user-fullname");
+          //      .attr() always reads fresh from DOM
+
+          $("#exampleModalLabel").text(userFullName)
+
+
+
+          // auto play
+          $('#storyCarousel').carousel({
+            interval: 3000
+          });
+
+          // pause on hover
+          $('#storyCarousel').hover(
+            () => $('#storyCarousel').carousel('pause'),
+            () => $('#storyCarousel').carousel('cycle')
+          );
+
+        },
+
+        error: function () {
+          console.log("Error loading stories");
+        }
+      });
+
+      return;
     }
 
   
