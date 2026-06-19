@@ -12,11 +12,10 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
 {
     private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
     {
-
-
-        var reports = await _unitOfWork.Report.GetQueryable(predicate:r=>!r.IsDeleted)
+        var reports = await _unitOfWork.Report
+            .GetQueryable(predicate: r => !r.IsDeleted)
             .GroupBy(r => new
             {
                 r.PostId,
@@ -34,9 +33,22 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
                 LastReportedAt = g.Max(x => x.CreatedDate)
             })
             .OrderByDescending(x => x.ReportsCount)
-            .ToListAsync();
+            .ToListAsync(cancellationToken);
 
-        return View(reports ?? []);
+        var vm = new ReportsDashboardVM
+        {
+            ReportedPosts = reports,
+
+            ReportedPostsCount = reports.Count,
+
+            TotalReportsCount = reports.Sum(x => x.ReportsCount),
+
+            HighestReportsCount = reports.Any()
+                ? reports.Max(x => x.ReportsCount)
+                : 0
+        };
+
+        return View(vm);
     }
 
 
