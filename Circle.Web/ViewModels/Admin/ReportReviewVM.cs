@@ -13,4 +13,5 @@ public class ReportReviewVM
     public int ReportsCount { get; set; }
 
     public List<ReportItemVM> Reports { get; set; } = [];
+    public List<ReasonSummaryVM> ReasonsSummary { get; set; } = [];
 }

@@ -19,16 +19,46 @@
 
         <hr />
 
-        <h5>Content</h5>
 
-        <p>@Model.Content</p>
+        <div class="row ">
 
-        @if (!string.IsNullOrEmpty(Model.ImgName))
-        {
-            <img src="~/Uploads/Posts/@Model.ImgName"
-                 class="img-fluid rounded"
-                 style="max-height:400px;" />
-        }
+            <div class="col-md-8 shadow-sm p-2">
+
+                <h4 class="fw-bolder">Content</h4>
+
+                <p>@Model.Content</p>
+
+                @if (!string.IsNullOrEmpty(Model.ImgName))
+                {
+                    <img src="~/Uploads/Posts/@Model.ImgName"
+                         class="img-fluid rounded"
+                         style="max-height:400px;" />
+                }
+
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5>Reports Summary</h5>
+
+                        @foreach (var item in Model.ReasonsSummary)
+                        {
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>@item.Reason</span>
+                                <span class="badge bg-danger">
+                                    @item.Count
+                                </span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+
 
     </div>
 </div>
@@ -70,16 +100,32 @@
 
 <hr />
 
-<form asp-action="DeletePost" asp-controller="Reports"
-      method="post">
+<div class="d-flex align-items-center align-content-start gap-2">
+    <form asp-action="DeletePost" asp-controller="Reports"
+          method="post">
 
-    <input type="hidden"
-           name="postId"
-           value="@Model.PostId" />
+        <input type="hidden"
+               name="postId"
+               value="@Model.PostId" />
 
-    <button type="submit"
-            class="btn btn-danger">
-        Delete Post
-    </button>
+        <button type="submit"
+                class="btn btn-danger">
+            Delete Post
+        </button>
 
-</form>
+    </form>
+
+    <form asp-action="Dismiss" asp-controller="Reports"
+          method="post">
+
+        <input type="hidden"
+               name="postId"
+               value="@Model.PostId" />
+
+        <button type="submit"
+                class="btn btn-success ">
+            Dismiss
+        </button>
+
+    </form>
+</div>

@@ -67,7 +67,16 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
                 ReporterName = x.User.FullName,
                 Reason = x.Reason,
                 ReportedAt = x.CreatedDate
-            }).ToList()
+            }).ToList(),
+            ReasonsSummary = reports
+                .GroupBy(x => x.Reason.Trim())
+                .Select(g => new ReasonSummaryVM
+                {
+                    Reason = g.Key,
+                    Count = g.Count()
+                })
+                .OrderByDescending(x => x.Count)
+                .ToList()
         };
 
         return View(vm);
@@ -95,6 +104,17 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
         cancellationToken);
 
         await _unitOfWork.CompleteAsync(cancellationToken);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Dismiss(int postId,CancellationToken cancellationToke=default)
+    {
+        await _unitOfWork.Report
+            .GetQueryable(r => r.PostId == postId)
+            .ExecuteUpdateAsync(
+                x => x.SetProperty(r => r.IsDeleted, true),cancellationToke);
 
         return RedirectToAction(nameof(Index));
     }
