@@ -28,8 +28,8 @@ public class ReportController(
             return BadRequest();
 
         // Prevent duplicate report
-        var existingReport = await _unitOfWork.Report.GetAsync(
-            x => x.UserId == userId && x.PostId == postReportVM.PostId,
+        var existingReport = await _unitOfWork.Report.GetAsync(predicate:
+            x => x.UserId == userId && x.PostId == postReportVM.PostId && !x.IsDeleted,
             cancellationToken: cancellationToken);
 
         if (existingReport is not null)
@@ -57,6 +57,7 @@ public class ReportController(
         post.NrOfReports += 1;
         await _unitOfWork.Post.SaveAsync(post, user.FullName, cancellationToken);
 
+       
 
         // Hide post for this user
         var hiddenPost = new HiddenPost

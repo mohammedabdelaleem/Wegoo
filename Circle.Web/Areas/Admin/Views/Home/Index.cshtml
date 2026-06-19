@@ -30,8 +30,12 @@
             <div class="card-body">
                 <img src="~/Admin/images/dashboard/circle.svg" class="card-img-absolute" alt="circle-image" />
                 <h4 class="font-weight-normal mb-3">
+                    <a class="nav-link text-decoration-none font-weight-bold" asp-area="Admin" asp-controller="Reports" asp-action="Index">
                     Reported Posts Count <i class="mdi mdi-diamond mdi-24px float-end"></i>
+                    </a>
                 </h4>
+
+
                 <h2 class="mb-5">@Model.ReportedPostsCount </h2>
                 @* <h6 class="card-text">Increased by 5%</h6> *@
             </div>

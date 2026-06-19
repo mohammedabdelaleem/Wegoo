@@ -209,15 +209,22 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity /
         return await query.CountAsync(cancellationToken);
     }
 
-    public IQueryable<T> GetQueryable(Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null)
+    public IQueryable<T> GetQueryable(
+        Expression<Func<T, bool>>? predicate = null ,
+        Func<IQueryable<T>, IIncludableQueryable<T, object>>? include = null)
     {
         IQueryable<T> query = dbSet.AsQueryable();
         
+        if(predicate is not null)
+        {
+            query = query.Where(predicate);
+        }
+
         if (include != null)
         {
             query = include(query);
         }
 
-        return query.AsQueryable();
+        return query;
     }
 }

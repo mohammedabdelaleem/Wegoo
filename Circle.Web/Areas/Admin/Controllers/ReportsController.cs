@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Wegoo.Application.Interfaces;
+using Wegoo.Utilities.Extensions;
 using Wegoo.Web.ViewModels.Admin;
 
 namespace Wegoo.Web.Areas.Admin.Controllers;
@@ -13,7 +14,9 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
 
     public async Task<IActionResult> Index()
     {
-        var reports = await _unitOfWork.Report.GetQueryable()
+
+
+        var reports = await _unitOfWork.Report.GetQueryable(predicate:r=>!r.IsDeleted)
             .GroupBy(r => new
             {
                 r.PostId,
@@ -40,9 +43,11 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
     public async Task<IActionResult> Review(int postId)
     {
         var reports = await _unitOfWork.Report
-            .GetQueryable(include: q=>q
-                .Include(x=>x.User)
-                .Include(x=>x.Post).ThenInclude(p=>p.User))
+            .GetQueryable(
+            predicate: (r) => !r.IsDeleted,
+            include: q => q
+                .Include(x => x.User)
+                .Include(x => x.Post).ThenInclude(p => p.User))
             .Where(x => x.PostId == postId)
             .ToListAsync();
 
@@ -66,5 +71,31 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
         };
 
         return View(vm);
+    }
+
+
+    [HttpPost]
+    public async Task<IActionResult> DeletePost(int postId, CancellationToken cancellationToken = default)
+    {
+        var post = await _unitOfWork.Post.GetAsync(x => x.Id == postId, cancellationToken: cancellationToken);
+
+        if (post is null)
+            return NotFound();
+
+        post.IsDeleted = true;
+
+        //delete all post reports : later we can save it for auditing
+        await _unitOfWork.Report
+             .GetQueryable(r => r.PostId == postId)
+             .ExecuteUpdateAsync(setters => setters.SetProperty(r => r.IsDeleted, true), cancellationToken);
+
+        await _unitOfWork.Post.SaveAsync(
+        post,
+        User.GetUserFullname()!,
+        cancellationToken);
+
+        await _unitOfWork.CompleteAsync(cancellationToken);
+
+        return RedirectToAction(nameof(Index));
     }
 }

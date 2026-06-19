@@ -34,7 +34,7 @@ namespace Wegoo.Web.Controllers
 			 predicate:
 				p => 
 				(
-                isAdmin  
+                isAdmin && !p.IsDeleted
 				|| 
                 (!p.IsPrivate || p.UserId == userId)
 				 &&

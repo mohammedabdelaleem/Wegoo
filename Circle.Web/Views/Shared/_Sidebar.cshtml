@@ -44,6 +44,16 @@
             </a>
         </li>
 
+        @if (User.IsInRole(DefaultRoles.Admin))
+        {
+            <li>
+                <a asp-area="@DefaultRoles.Admin" asp-controller="Home" asp-action="Index" class="nav-link custom-link" style="cursor:pointer !important">
+                    <i class="fa-brands fa-whmcs" style="color:#828969; font-size:22px;"></i>
+                    <span>Management</span>
+                </a>
+            </li>
+        }
+
     </ul>
 
 </div>

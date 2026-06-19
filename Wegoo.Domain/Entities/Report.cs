@@ -13,5 +13,8 @@
 
         public Post Post { get; set; }
         public ApplicationUser User { get; set; }
+
+        public bool IsDeleted { get; set; }
+
     }
 }
