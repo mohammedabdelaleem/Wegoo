@@ -21,14 +21,14 @@ public class ReportsController(IUnitOfWork unitOfWork) : Controller
                 r.PostId,
                 r.Post.Content,
                 r.Post.ImgName,
-                OwnerName = r.Post.User.FullName
+                PostOwnerName = r.Post.User.FullName
             })
             .Select(g => new ReportedPostVM
             {
                 PostId = g.Key.PostId,
                 Content = g.Key.Content,
                 ImgName = g.Key.ImgName,
-                PostOwnerName = g.Key.OwnerName,
+                PostOwnerName = g.Key.PostOwnerName,
                 ReportsCount = g.Count(),
                 LastReportedAt = g.Max(x => x.CreatedDate)
             })

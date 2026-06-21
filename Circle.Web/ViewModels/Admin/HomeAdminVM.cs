@@ -2,8 +2,11 @@
 
 public class HomeAdminVM
 {
-	public int UsersCount { get; set; }
-	public int ReportedPostsCount { get; set; }
-	public int PostsCount { get; set; }
+    public DashboardStatisticsVM Statistics { get; set; } = new();
 
+    public List<ReportedPostVM> RecentReports { get; set; } = [];
+
+    public List<UserSummaryVM> RecentUsers { get; set; } = [];
+
+    public List<TopHashtagVM> TopHashtags { get; set; } = [];
 }

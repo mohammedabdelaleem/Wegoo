@@ -186,16 +186,13 @@
                 </button>
             </div>
         </nav>
+
+
+
         <!-- partial -->
         <div class="container-fluid page-body-wrapper">
             <!-- partial:partials/_settings-panel.html -->
-            <div class="right-sidebar-toggler-wrapper">
-                <div class="sidebar-toggler" id="settings-trigger"><i class="mdi mdi-palette"></i></div>
-                <div class="sidebar-toggler" id="layout-toggler"><i class="mdi mdi-settings"></i></div>
-                <div class="sidebar-toggler" id="chat-toggler"><i class="mdi mdi-chat-processing"></i></div>
-                <div class="sidebar-toggler"><a href="https://www.bootstrapdash.com/demo/majestic-admin-pro/docs/documentation.html" target="_blank"><i class="mdi mdi-file-document-outline"></i></a></div>
-                <div class="sidebar-toggler"><a href="https://www.bootstrapdash.com/product/majestic-admin-pro/" target="_blank"><i class="mdi mdi-cart"></i></a></div>
-            </div>
+            
             <div class="theme-setting-wrapper">
                 <div id="theme-settings" class="settings-panel">
                     <i class="settings-close mdi mdi-close"></i>
@@ -444,6 +441,8 @@
                         <div class="collapse" id="page-layouts">
                             <ul class="nav flex-column sub-menu">
                                 <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="Reports" asp-action="Index">Reports</a></li>
+                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="User" asp-action="Index">Users</a></li>
+                                <li class="nav-item"> <a class="nav-link" asp-area="Admin" asp-controller="Role" asp-action="Index">Roles</a></li>
                             </ul>
                         </div>
                     </li>
