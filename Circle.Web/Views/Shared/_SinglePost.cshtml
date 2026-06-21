@@ -90,17 +90,17 @@
 {
 
 	<div class="post-clickable" data-postid="@Model.Id">
-	  <div class="post-text">
+			<div id="post-content-@Model.Id" class="post-text">
 		  @Html.Raw(Model.Content)
 	  </div>
 	
+			<div class="post-image" id="post-image-container-@Model.Id">
 	<!-- IMAGE (optional) -->
 	@if (!string.IsNullOrWhiteSpace(Model.ImgName))
 	{
-		<div class="post-image">
-			<img src="~/Uploads/Posts/@Model.ImgName" />
-		</div>
+					<img id="post-image-@Model.Id" src="~/Uploads/Posts/@Model.ImgName" />
 	}
+	 </div>
 	</div>
 }
 	else
@@ -109,13 +109,13 @@
 		  @Html.Raw(Model.Content)
 	  </div>
 	
+		<div class="post-image" id="post-image-container-@Model.Id">
 	<!-- IMAGE (optional) -->
 	@if (!string.IsNullOrWhiteSpace(Model.ImgName))
 	{
-		<div class="post-image">
-			<img src="~/Uploads/Posts/@Model.ImgName" />
-		</div>
+				<img id="post-image-@Model.Id" src="~/Uploads/Posts/@Model.ImgName" />
 	}
+		</div>
 	}
 	<!-- ACTIONS -->
 	<div class="post-actions d-flex justify-content-between align-items-center">

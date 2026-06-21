@@ -29,31 +29,156 @@ $(document).on("click", ".post-edit-btn", function () {
 
     success: function (post) {
 
-      $("#PostId").val(post.id);
+      $("#statusForm-PostId").val(post.postId);
 
       $("#statusText").val(post.content);
 
-      $("#CurrentImageName").val(post.imageName);
+      $("#statusModalTitle")
+        .text("Edit Post");
 
-      $("#statusModalTitle").text("Edit Post");
+      $("#statusSubmitBtn")
+        .text("Save Changes");
 
-      $("#statusSubmitBtn").text("Save Changes");
-
-      if (post.imageName) {
+      if (post.imgName) {
 
         $("#img-preview")
-          .attr("src", "/Uploads/Posts/" + post.imageName)
+          .attr(
+            "src",
+            "/Uploads/Posts/" + post.imgName)
+          .removeClass("d-none");
+
+        $("#image-actions")
           .removeClass("d-none");
       }
     }
   });
 });
 
+$("#remove-image-btn").on("click", function () {
+
+  $("#RemoveImage").val(true);
+
+  $("#img-preview")
+    .attr("src", "")
+    .addClass("d-none");
+
+  $("#image-actions")
+    .addClass("d-none");
+});
+
+$("#statusForm").submit(function (e) {
+
+  e.preventDefault();
+
+  const postId = $("#statusForm-PostId").val();
+
+  if (postId == 0)
+    return;
+
+  const formData = new FormData(this);
+
+  $("#statusSubmitBtn")
+    .prop("disabled", true)
+    .text("Saving...");
+
+  $.ajax({
+
+    url: "/Post/EditPost",
+
+    type: "POST",
+
+    data: formData,
+
+    processData: false,
+
+    contentType: false,
+
+    success: function (res) {
+      console.log(res)
+      //--------------------------------
+      // Content
+      //--------------------------------
+
+      $("#post-content-" + res.postId)
+        .text(res.content);
+
+      //--------------------------------
+      // Image
+      //--------------------------------
+
+      const imageElement =
+        $("#post-image-" + res.postId);
+
+      const imageContainer =
+        $("#post-image-container-" + res.postId);
+
+      if (res.imgName) {
+
+        if (imageElement.length === 0) {
+
+          imageContainer.html(`
+            <img
+                id="post-image-${res.postId}"
+                class="img-fluid rounded"
+                src="/Uploads/Posts/${res.imgName}?v=${Date.now()}"
+            />
+        `);
+        }
+        else {
+
+          imageElement
+            .attr(
+              "src",
+              "/Uploads/Posts/" +
+              res.imgName +
+              "?v=" +
+              Date.now())
+            .show();
+        }
+      }
+      else {
+
+        imageContainer.empty();
+      }
+
+      
+
+      //--------------------------------
+      // Close Modal
+      //--------------------------------
+
+      $("#createStatusModal")
+        .modal("hide");
+
+      //--------------------------------
+      // Toast
+      //--------------------------------
+
+      toastr.success(
+        "Post updated successfully");
+    },
+
+    error: function () {
+
+      toastr.error(
+        "Failed to update post");
+    },
+
+    complete: function () {
+
+      $("#statusSubmitBtn")
+        .prop("disabled", false)
+        .text("Save Changes");
+    }
+  });
+});
+
+
 $("#createStatusModal").on("hidden.bs.modal", function () {
 
   $("#PostId").val(0);
 
-  $("#CurrentImageName").val("");
+  $("#RemoveImage").val(false);
 
   $("#statusText").val("");
 
@@ -63,24 +188,14 @@ $("#createStatusModal").on("hidden.bs.modal", function () {
     .attr("src", "")
     .addClass("d-none");
 
-  $("#statusModalTitle").text("Create Status");
+  $("#image-actions")
+    .addClass("d-none");
 
-  $("#statusSubmitBtn").text("Share Status");
-});
+  $("#statusModalTitle")
+    .text("Create Status");
 
-
-$("#statusForm").submit(function (e) {
-
-  const postId = $("#PostId").val();
-
-  if (postId > 0) {
-
-    $(this).attr("action", "/Post/EditPost");
-  }
-  else {
-
-    $(this).attr("action", "/Post/CreatePost");
-  }
+  $("#statusSubmitBtn")
+    .text("Share Status");
 });
 
 

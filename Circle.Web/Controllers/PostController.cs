@@ -102,13 +102,14 @@ public class PostController(
 
     [HttpGet]
     public async Task<IActionResult> GetPostForEdit(
-    int postId,
-    CancellationToken cancellationToken = default)
+     int postId,
+     CancellationToken cancellationToken = default)
     {
         var userId = User.GetUserId();
 
         var post = await _unitOfWork.Post.GetAsync(
-            x => x.Id == postId && x.UserId == userId,
+            x => x.Id == postId &&
+                 x.UserId == userId,
             cancellationToken: cancellationToken);
 
         if (post is null)
@@ -116,28 +117,30 @@ public class PostController(
 
         return Ok(new
         {
-            id = post.Id,
+            postId = post.Id,
             content = post.Content,
-            imageName = post.ImgName
+            imgName = post.ImgName
         });
     }
 
-    /// highTODO : post id = 0 why
+
     [HttpPost]
-    public async Task<IActionResult> EditPost(EditPostDto dto, CancellationToken cancellationToken) 
+    public async Task<IActionResult> EditPost(
+    EditPostDto dto,
+    CancellationToken cancellationToken = default)
     {
         var user = CurrentUser;
 
-        var result = await _postService
-            .EditPostAsync(
-                dto,
-                user!,
-                cancellationToken);
+        var result = await _postService.EditPostAsync(
+    dto,
+    user!,
+    cancellationToken);
 
-        return Ok(new
-        {
-            success = result
-        });
+        if (!result.Success)
+            return BadRequest(result);
+
+        return Ok(result);
+
     }
 
 

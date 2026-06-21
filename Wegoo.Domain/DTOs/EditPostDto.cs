@@ -11,6 +11,5 @@ public class EditPostDto : PostDto
 {
     public int PostId { get; set; }
 
-
     public bool RemoveImage { get; set; }
 }
