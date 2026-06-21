@@ -211,9 +211,9 @@ public class PostService(
             };
 
             await _unitOfWork.Like.SaveAsync(like, userDto.FullName, cancellationToken);
-  
-            if(postlikeDto.PostUserId != userDto.UserId) // i don't need to send notification for myself
-            sendNotificationDto.SendNotification = true;
+
+            if (postlikeDto.PostUserId != userDto.UserId) // i don't need to send notification for myself
+                sendNotificationDto.SendNotification = true;
         }
 
         await _unitOfWork.CompleteAsync(cancellationToken);
@@ -268,5 +268,120 @@ public class PostService(
         return post.IsPrivate ? SharedData.enPostActions.Private : SharedData.enPostActions.Public;
     }
 
+    public async Task<bool> EditPostAsync(EditPostDto dto, ApplicationUser user, CancellationToken cancellationToken = default)
+    {
+        var post = await _unitOfWork.Post.GetAsync(
+    x => x.Id == dto.PostId,
+    include: q => q
+        .Include(x => x.PostHashtags)
+        .ThenInclude(x => x.Hashtag),
+    cancellationToken: cancellationToken);
 
+        if (post is null)
+            return false;
+
+        if (post.UserId != user.Id)
+            return false;
+
+
+        var oldHashtags = post.Content?
+    .GetHashtags()
+    .ToHashSet()
+    ?? [];
+
+
+        var newHashtags = dto.Content?
+    .GetHashtags()
+    .ToHashSet()
+    ?? [];
+
+        var removedHashtags = oldHashtags.Except(newHashtags);
+
+        var addedHashtags = newHashtags.Except(oldHashtags);
+
+        //Remove Old Hashtags
+        foreach (var hashtagTitle in removedHashtags)
+        {
+            var hashtag = await _unitOfWork.Hashtag
+                .GetAsync(
+                    x => x.Title == hashtagTitle,
+                    cancellationToken: cancellationToken);
+
+            if (hashtag is null)
+                continue;
+
+            hashtag.Count--;
+
+            if (hashtag.Count <= 0)
+            {
+                _unitOfWork.Hashtag.Remove(hashtag);
+            }
+        }
+
+        //Add New Hashtags
+        foreach (var hashtagTitle in addedHashtags)
+        {
+            var hashtag = await _unitOfWork.Hashtag
+                .GetAsync(
+                    x => x.Title == hashtagTitle,
+                    cancellationToken: cancellationToken);
+
+            if (hashtag is null)
+            {
+                hashtag = new Hashtag
+                {
+                    Title = hashtagTitle,
+                    Count = 1
+                };
+
+                await _unitOfWork.Hashtag
+                    .SaveAsync(hashtag, user.FullName, cancellationToken);
+            }
+            else
+            {
+                hashtag.Count++;
+            }
+
+            post.PostHashtags.Add(new PostHashtag
+            {
+                PostId = post.Id,
+                Hashtag = hashtag
+            });
+        }
+
+
+        post.Content = dto.Content;
+
+
+        if (dto.RemoveImage && !string.IsNullOrWhiteSpace(post.ImgName))
+        {
+            _fileService.DeleteImage("Posts", post.ImgName);
+
+            post.ImgName = null;
+        }
+
+        if (dto.Image is not null)
+        {
+            if (!string.IsNullOrWhiteSpace(post.ImgName))
+            {
+                _fileService.DeleteImage(post.ImgName, "Posts");
+            }
+
+            post.ImgName = await _fileService.UploadImageAsync(
+                dto.Image,
+                "Posts",
+                post.ImgName,
+                cancellationToken);
+        }
+
+
+        await _unitOfWork.Post.SaveAsync(
+                post,
+                user.FullName,
+                cancellationToken);
+
+        await _unitOfWork.CompleteAsync(cancellationToken);
+
+        return true;
+    }
 }

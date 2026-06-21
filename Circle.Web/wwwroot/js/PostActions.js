@@ -10,6 +10,80 @@ function refreshPostModal(postId) {
   });
 }
 
+
+
+
+
+
+/////////////////////////////////////////////
+//  Edit
+/////////////////////////////////////////////
+$(document).on("click", ".post-edit-btn", function () {
+
+  const postId = $(this).data("postid");
+
+  $.ajax({
+    url: "/Post/GetPostForEdit",
+    type: "GET",
+    data: { postId: postId },
+
+    success: function (post) {
+
+      $("#PostId").val(post.id);
+
+      $("#statusText").val(post.content);
+
+      $("#CurrentImageName").val(post.imageName);
+
+      $("#statusModalTitle").text("Edit Post");
+
+      $("#statusSubmitBtn").text("Save Changes");
+
+      if (post.imageName) {
+
+        $("#img-preview")
+          .attr("src", "/Uploads/Posts/" + post.imageName)
+          .removeClass("d-none");
+      }
+    }
+  });
+});
+
+$("#createStatusModal").on("hidden.bs.modal", function () {
+
+  $("#PostId").val(0);
+
+  $("#CurrentImageName").val("");
+
+  $("#statusText").val("");
+
+  $("#statusUpload").val("");
+
+  $("#img-preview")
+    .attr("src", "")
+    .addClass("d-none");
+
+  $("#statusModalTitle").text("Create Status");
+
+  $("#statusSubmitBtn").text("Share Status");
+});
+
+
+$("#statusForm").submit(function (e) {
+
+  const postId = $("#PostId").val();
+
+  if (postId > 0) {
+
+    $(this).attr("action", "/Post/EditPost");
+  }
+  else {
+
+    $(this).attr("action", "/Post/CreatePost");
+  }
+});
+
+
 /////////////////////////////////////////////
 //  LIKE
 /////////////////////////////////////////////

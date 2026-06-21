@@ -100,6 +100,47 @@ public class PostController(
     }
 
 
+    [HttpGet]
+    public async Task<IActionResult> GetPostForEdit(
+    int postId,
+    CancellationToken cancellationToken = default)
+    {
+        var userId = User.GetUserId();
+
+        var post = await _unitOfWork.Post.GetAsync(
+            x => x.Id == postId && x.UserId == userId,
+            cancellationToken: cancellationToken);
+
+        if (post is null)
+            return NotFound();
+
+        return Ok(new
+        {
+            id = post.Id,
+            content = post.Content,
+            imageName = post.ImgName
+        });
+    }
+
+    /// highTODO : post id = 0 why
+    [HttpPost]
+    public async Task<IActionResult> EditPost(EditPostDto dto, CancellationToken cancellationToken) 
+    {
+        var user = CurrentUser;
+
+        var result = await _postService
+            .EditPostAsync(
+                dto,
+                user!,
+                cancellationToken);
+
+        return Ok(new
+        {
+            success = result
+        });
+    }
+
+
     [HttpPost]
     public async Task<IActionResult> RemoveHidePost(int id, CancellationToken cancellationToken = default) // id not post id because of the deleteItem js ajax call
     {

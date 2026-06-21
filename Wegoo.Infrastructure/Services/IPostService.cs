@@ -27,4 +27,10 @@ public interface IPostService
 
     Task<enPostActions> TogglePostVisabilityAsync(int postId, ApplicationUser user, CancellationToken cancellationToken = default);
 
+    Task<bool> EditPostAsync(
+    EditPostDto dto,
+    ApplicationUser user,
+    CancellationToken cancellationToken = default);
+
+
 }
