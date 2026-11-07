@@ -2,12 +2,12 @@
 //  CENTRALIZED MODAL REFRESH
 /////////////////////////////////////////////
 function refreshPostModal(postId) {
-  $.get("/Post/GetPostDetails", { postId }, function (res) {
-    const modal = $("#postDetailsModal");
+    $.get("/Post/GetPostDetails", { postId }, function (res) {
+        const modal = $("#postDetailsModal");
 
-    modal.find(".modal-body").html(res.html);
-    modal.find(".modal-title").text(res.userFullName);
-  });
+        modal.find(".modal-body").html(res.html);
+        modal.find(".modal-title").text(res.userFullName);
+    });
 }
 
 
@@ -20,51 +20,53 @@ function refreshPostModal(postId) {
 /////////////////////////////////////////////
 $(document).on("click", ".post-edit-btn", function () {
 
-  const postId = $(this).data("postid");
+    const postId = $(this).data("postid");
 
-  $.ajax({
-    url: "/Post/GetPostForEdit",
-    type: "GET",
-    data: { postId: postId },
+    $.ajax({
+        url: "/Post/GetPostForEdit",
+        type: "GET",
+        data: { postId: postId },
 
-    success: function (post) {
+        success: function (post) {
 
-      $("#statusForm-PostId").val(post.postId);
+            $("#statusForm-PostId").val(post.postId);
 
-      $("#statusText").val(post.content);
+            $("#statusText").val(post.content);
 
-      $("#statusModalTitle")
-        .text("Edit Post");
+            $("#statusModalTitle")
+                .text("Edit Post");
 
-      $("#statusSubmitBtn")
-        .text("Save Changes");
+            $("#statusSubmitBtn")
+                .text("Save Changes");
 
-      if (post.imgName) {
+            if (post.imgName) {
 
-        $("#img-preview")
-          .attr(
-            "src",
-            "/Uploads/Posts/" + post.imgName)
-          .removeClass("d-none");
+                $("#img-preview")
+                    .attr(
+                        "src",
+                        "/Uploads/Posts/" + post.imgName)
+                    .removeClass("d-none");
 
-        $("#image-actions")
-          .removeClass("d-none");
-      }
-    }
-  });
+                $("#image-actions")
+                    .removeClass("d-none");
+            }
+        }
+    });
 });
 
 $("#remove-image-btn").on("click", function () {
 
-  $("#RemoveImage").val(true);
+    $("#RemoveImage").val(true);
 
-  $("#img-preview")
-    .attr("src", "")
-    .addClass("d-none");
+    $("#img-preview")
+        .attr("src", "")
+        .addClass("d-none");
 
-  $("#image-actions")
-    .addClass("d-none");
+    $("#image-actions")
+        .addClass("d-none");
 });
+
+
 
 $("#statusForm").submit(function (e) {
 
@@ -104,22 +106,30 @@ $("#statusForm").submit(function (e) {
                     .text(res.content || "")
                     .html();
 
+                const safeImageName = encodeURIComponent(res.userImageName || "x.png");
+                const safeUserId = encodeURIComponent(res.userId);
+
+                const postId = res.postId;
+                const imgName = res.imgName
+                    ? encodeURIComponent(res.imgName)
+                    : null;
+
                 const newPost = `
         <article class="post-card"
-                 data-postid="${res.postId}"
+                 data-postid="${postId}"
                  data-userfullname="${safeName}"
-                 id="post-${res.postId}">
+                 id="post-${postId}">
 
             <!-- HEADER -->
             <div class="post-header d-flex align-items-center justify-content-between">
 
-                <a href="/User/Details?userId=${encodeURIComponent(res.userId)}"
+                <a href="/User/Details?userId=${safeUserId}"
                    class="text-decoration-none">
 
                     <div class="d-flex align-items-center">
 
                         <img class="header-img"
-                             src="/Uploads/Users/${encodeURIComponent(res.userImageName || 'x.png')}" />
+                             src="/Uploads/Users/${safeImageName}" />
 
                         <div class="ms-3">
                             <div class="fw-bold text-dark">${safeName}</div>
@@ -135,7 +145,7 @@ $("#statusForm").submit(function (e) {
                 <div class="dropdown dropstart">
 
                     <button class="ellipsis dropdown-toggle"
-                            id="postManagement-${res.postId}"
+                            id="postManagement-${postId}"
                             data-bs-toggle="dropdown"
                             aria-expanded="false">
 
@@ -144,12 +154,12 @@ $("#statusForm").submit(function (e) {
                     </button>
 
                     <ul class="dropdown-menu dropdown-menu-postManagement"
-                        aria-labelledby="postManagement-${res.postId}">
+                        aria-labelledby="postManagement-${postId}">
 
                         <li>
                             <a class="dropdown-item"
                                role="button"
-                               onclick="deletePost(${res.postId})">
+                               onclick="deletePost(${postId})">
 
                                 <i class="fa-solid fa-trash-can"></i>
                                 Delete Post
@@ -159,18 +169,18 @@ $("#statusForm").submit(function (e) {
 
                         <li>
                             <a class="dropdown-item post-visable-btn"
-                               data-postid="${res.postId}"
+                               data-postid="${postId}"
                                href="#">
 
                                 <i class="fa-solid fa-lock"></i>
-                                <span>Set As Private</span>
+                                <span>Set As Public</span>
 
                             </a>
                         </li>
 
                         <li>
                             <a class="dropdown-item post-edit-btn"
-                               data-postid="${res.postId}"
+                               data-postid="${postId}"
                                data-bs-toggle="modal"
                                data-bs-target="#createStatusModal">
 
@@ -187,18 +197,18 @@ $("#statusForm").submit(function (e) {
             </div>
 
             <!-- CONTENT -->
-            <div class="post-clickable" data-postid="${res.postId}">
+            <div class="post-clickable" data-postid="${postId}">
 
-                <div id="post-content-${res.postId}" class="post-text">
+                <div id="post-content-${postId}" class="post-text">
                     ${safeContent}
                 </div>
 
                 <div class="post-image"
-                     id="post-image-container-${res.postId}">
+                     id="post-image-container-${postId}">
 
-                    ${res.imgName ? `
-                        <img id="post-image-${res.postId}"
-                             src="/Uploads/Posts/${encodeURIComponent(res.imgName)}"
+                    ${imgName ? `
+                        <img id="post-image-${postId}"
+                             src="/Uploads/Posts/${imgName}"
                              class="img-fluid rounded" />
                     ` : ""}
 
@@ -207,82 +217,127 @@ $("#statusForm").submit(function (e) {
             </div>
 
             <!-- ACTIONS -->
-          <div class="post-actions d-flex justify-content-between align-items-center">
+            <div class="post-actions d-flex justify-content-between align-items-center">
 
-    <div class="d-flex gap-4">
+                <div class="d-flex gap-4">
 
-        <div class="action like">
-            <form class="like-form" action="/Post/TogglePostLike" method="post">
-                <button type="submit" class="like-btn" data-postid="${res.postId}">
-                    <i class="fa-regular fa-thumbs-up"></i>
-                    <span>Like</span>
-                </button>
+                    <div class="action like">
+
+                        <form class="like-form"
+                              action="/Post/TogglePostLike"
+                              method="post">
+
+                            <div class="like-section"
+                                 id="like-section-${postId}"
+                                 data-postid="${postId}">
+
+                                <input type="hidden"
+                                       name="PostId"
+                                       value="${postId}" />
+
+                                <input type="hidden"
+                                       name="PostUserId"
+                                       value="${res.userId}" />
+
+                                <button type="submit" class="heart-btn">
+                                    <i class="fa-regular fa-heart"></i>
+                                </button>
+
+                                <span>0</span>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                    <div class="action comment">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <span id="comments-count-${postId}">0</span>
+                    </div>
+
+                </div>
+
+                <div class="action save">
+                    <i class="fa-regular fa-bookmark fav-btn"
+                       id="fav-btn-${postId}"
+                       data-postid="${postId}"
+                       data-postuserid="${res.userId}">
+                    </i>
+                </div>
+
+            </div>
+
+            <!-- COMMENT INPUT -->
+            <form action="/Comment/AddComment"
+                  method="post"
+                  class="comment-form d-flex align-items-center gap-2">
+
+                <input type="hidden"
+                       name="PostId"
+                       value="${postId}" />
+
+                <input type="hidden"
+                       name="UserId"
+                       value="${res.userId}" />
+
+                <input type="hidden"
+                       name="UserProfileImageName"
+                       value="${res.userImageName || "x.png"}" />
+
+                <input type="hidden"
+                       name="PostUserId"
+                       value="${res.userId}" />
+
+                <a href="/User/Details?userId=${safeUserId}">
+                    <img class="header-img"
+                         src="/Uploads/Users/${safeImageName}" />
+                </a>
+
+                <div class="flex-grow-1">
+                    <textarea name="Content"
+                              class="comment-input"
+                              placeholder="Write a comment..."
+                              rows="1"></textarea>
+                </div>
+
+                <button type="submit" class="comment-btn">Post</button>
+
             </form>
-        </div>
 
-        <div class="action comment">
-            <i class="fa-regular fa-comment-dots"></i>
-            <span id="comments-count-${res.postId}">0</span>
-        </div>
+            <!-- COMMENTS -->
+            <div class="comments-container mt-2"
+                 id="comments-container-${postId}"
+                 data-comments-container>
 
-    </div>
+                <div class="comments-header">
 
-    <div class="action save">
-        <i class="fa-regular fa-bookmark fav-btn"
-           id="fav-btn-${res.postId}"
-           data-postid="${res.postId}"
-           data-postuserid="${res.userId}">
-        </i>
-    </div>
+                    <div class="comments-count text-muted mb-1"
+                         data-count="0">
+                        0 comments
+                    </div>
 
-</div>
+                </div>
 
-<!-- COMMENT INPUT -->
-<form action="/Comment/AddComment"
-      method="post"
-      class="comment-form d-flex align-items-center gap-2">
+                <div class="comments-list">
+                    <small class="text-muted no-comments">
+                        No comments yet
+                    </small>
+                </div>
 
-    <input type="hidden" name="PostId" value="${res.postId}" />
-    <input type="hidden" name="UserId" value="${res.userId}" />
-    <input type="hidden" name="PostUserId" value="${res.userId}" />
+            </div>
 
-    <img src="/Uploads/Users/${res.userImageName || "x.png"}"
-         class="rounded-circle"
-         width="35"
-         height="35"
-         alt="Profile" />
-
-    <input type="text"
-           name="Content"
-           class="form-control"
-           placeholder="Write a comment..." />
-
-    <button type="submit" class="btn btn-primary">
-        <i class="fa-solid fa-paper-plane"></i>
-    </button>
-
-</form>
-
-<!-- COMMENTS -->
-<div class="comments-container mt-2"
-     id="comments-container-${res.postId}"
-     data-comments-container>
-</div>
-
-
-</article>
+        </article>
     `;
 
                 $("#empty-posts").remove();
 
                 $("#posts-container").prepend(newPost);
 
-                // Initialize your post-time formatting if necessary.
+                // Initialize post time formatting if necessary.
 
                 toastr.success("Post created successfully");
             }
-
-            
             else {
 
                 $("#post-content-" + res.postId)
@@ -346,26 +401,26 @@ $("#statusForm").submit(function (e) {
 
 $("#createStatusModal").on("hidden.bs.modal", function () {
 
-  $("#PostId").val(0);
+    $("#PostId").val(0);
 
-  $("#RemoveImage").val(false);
+    $("#RemoveImage").val(false);
 
-  $("#statusText").val("");
+    $("#statusText").val("");
 
-  $("#statusUpload").val("");
+    $("#statusUpload").val("");
 
-  $("#img-preview")
-    .attr("src", "")
-    .addClass("d-none");
+    $("#img-preview")
+        .attr("src", "")
+        .addClass("d-none");
 
-  $("#image-actions")
-    .addClass("d-none");
+    $("#image-actions")
+        .addClass("d-none");
 
-  $("#statusModalTitle")
-    .text("Create Status");
+    $("#statusModalTitle")
+        .text("Create Status");
 
-  $("#statusSubmitBtn")
-    .text("Share Status");
+    $("#statusSubmitBtn")
+        .text("Share Status");
 });
 
 
@@ -373,19 +428,19 @@ $("#createStatusModal").on("hidden.bs.modal", function () {
 //  LIKE
 /////////////////////////////////////////////
 $(document).on("submit", ".like-form", function (e) {
-  e.preventDefault();
+    e.preventDefault();
 
-  let form = $(this);
-  let postId = form.find("input[name='PostId']").val();
-  let postUserId = form.find("input[name='PostUserId']").val();
+    let form = $(this);
+    let postId = form.find("input[name='PostId']").val();
+    let postUserId = form.find("input[name='PostUserId']").val();
 
-  $.post("/Post/TogglePostLike", form.serialize(), function (html) {
+    $.post("/Post/TogglePostLike", form.serialize(), function (html) {
 
-    // update ALL instances (feed + modal)
-    $(`.like-section[data-postid='${postId}']`).html(html);
+        // update ALL instances (feed + modal)
+        $(`.like-section[data-postid='${postId}']`).html(html);
 
-    refreshPostModal(postId);
-  });
+        refreshPostModal(postId);
+    });
 });
 
 
@@ -549,57 +604,57 @@ $(document).on("click", ".delete-comment-btn", function (e) { /// after deleting
 
 
 
-  // alert 
-  const isDarkMode = false;
+    // alert 
+    const isDarkMode = false;
 
-  const swalTheme = {
-    background: isDarkMode ? "#1e1e2f" : "#ffffff",
-    textColor: isDarkMode ? "#dcdcdc" : "#333",
-    confirmButtonColor: isDarkMode ? "#4a90e2" : "#3085d6",
-    cancelButtonColor: isDarkMode ? "#e74c3c" : "#d33",
-  };
+    const swalTheme = {
+        background: isDarkMode ? "#1e1e2f" : "#ffffff",
+        textColor: isDarkMode ? "#dcdcdc" : "#333",
+        confirmButtonColor: isDarkMode ? "#4a90e2" : "#3085d6",
+        cancelButtonColor: isDarkMode ? "#e74c3c" : "#d33",
+    };
 
-  Swal.fire({
-    title: "Are you sure?",
-    text: "You won't be able to revert this!",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonText: "Yes, delete it!",
-    background: swalTheme.background,
-    color: swalTheme.textColor,
-    confirmButtonColor: swalTheme.confirmButtonColor,
-    cancelButtonColor: swalTheme.cancelButtonColor
-  }).then((result) => {
+    Swal.fire({
+        title: "Are you sure?",
+        text: "You won't be able to revert this!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it!",
+        background: swalTheme.background,
+        color: swalTheme.textColor,
+        confirmButtonColor: swalTheme.confirmButtonColor,
+        cancelButtonColor: swalTheme.cancelButtonColor
+    }).then((result) => {
 
 
-    if (!result.isConfirmed) return;
+        if (!result.isConfirmed) return;
 
-    $.ajax({
-        url: "/Comment/RemovePostComment",
-        type: "POST",
-        data: { commentId: commentId },
+        $.ajax({
+            url: "/Comment/RemovePostComment",
+            type: "POST",
+            data: { commentId: commentId },
 
-        success: function (data) {
+            success: function (data) {
 
-            //  Replace comments section
-            $("#comments-container-" + postId).html(data);
+                //  Replace comments section
+                $("#comments-container-" + postId).html(data);
 
-            var newCommentsCount = $("#comments-container-" + postId).find(".comments-count").data("count")
+                var newCommentsCount = $("#comments-container-" + postId).find(".comments-count").data("count")
 
-            $("#comments-count-" + postId).text(newCommentsCount);
+                $("#comments-count-" + postId).text(newCommentsCount);
 
-            // 🔥 update modal
-            if ($("#postDetailsModal").hasClass("show")) {
-                refreshPostModal(postId);
+                // 🔥 update modal
+                if ($("#postDetailsModal").hasClass("show")) {
+                    refreshPostModal(postId);
+                }
+            },
+
+            error: function () {
+                toastr.error("Something went wrong");
             }
-      },
+        });
 
-        error: function () {
-          toastr.error("Something went wrong");
-      }
     });
-
-  });
 })
 
 
@@ -610,7 +665,7 @@ $(document).on("click", ".fav-btn", function () {
 
     const icon = $(this);
     const postId = icon.data("postid");
-  const postUserId = icon.data("postuserid");
+    const postUserId = icon.data("postuserid");
     const token = $('input[name="__RequestVerificationToken"]').val();
 
     $.ajax({
@@ -644,28 +699,28 @@ $(document).on("click", ".fav-btn", function () {
 // 🔐 VISIBILITY
 /////////////////////////////////////////////
 $(document).on("click", ".post-visable-btn", function (e) {
-  e.preventDefault();
+    e.preventDefault();
 
-  const btn = $(this);
-  const postId = btn.data("postid");
-  const icon = btn.find("i");
-  const text = btn.find("span");
+    const btn = $(this);
+    const postId = btn.data("postid");
+    const icon = btn.find("i");
+    const text = btn.find("span");
 
-  btn.prop("disabled", true);
+    btn.prop("disabled", true);
 
-  $.post("/Post/TogglePostVisability", { postId }, function (res) {
+    $.post("/Post/TogglePostVisability", { postId }, function (res) {
 
-    if (res.isPrivate) {
-      icon.removeClass("fa-lock").addClass("fa-lock-open");
-      text.text("Set As Public");
-    } else {
-      icon.removeClass("fa-lock-open").addClass("fa-lock");
-      text.text("Set As Private");
-    }
+        if (res.isPrivate) {
+            icon.removeClass("fa-lock").addClass("fa-lock-open");
+            text.text("Set As Public");
+        } else {
+            icon.removeClass("fa-lock-open").addClass("fa-lock");
+            text.text("Set As Private");
+        }
 
-  }).always(() => {
-    btn.prop("disabled", false);
-  });
+    }).always(() => {
+        btn.prop("disabled", false);
+    });
 });
 
 /////////////////////////////////////////////
@@ -700,76 +755,76 @@ $('#ReportModal').on('shown.bs.modal', function () {
 ////////////////////////////////////////////////////////////////
 // hide post from this user
 $(document).on("submit", "#reportForm", function (e) {
-  e.preventDefault();
+    e.preventDefault();
 
-  var form = $(this);
-  const submitBtn = form.find("button[type='submit']");
+    var form = $(this);
+    const submitBtn = form.find("button[type='submit']");
 
-  submitBtn
-    .prop("disabled", true)
-    .text("Reporting...");
+    submitBtn
+        .prop("disabled", true)
+        .text("Reporting...");
 
-  var postId = form.find("input[name='PostId']").val();
-  var formData = form.serialize();
+    var postId = form.find("input[name='PostId']").val();
+    var formData = form.serialize();
 
-  $.ajax({
-    url: "/Report/AddPostReport",
-    type: "POST",
-    data: formData,
-    success: function (res) {
+    $.ajax({
+        url: "/Report/AddPostReport",
+        type: "POST",
+        data: formData,
+        success: function (res) {
 
-      if (res.alreadyReported) {
+            if (res.alreadyReported) {
 
-        submitBtn
-          .prop("disabled", false)
-          .text("Report");
+                submitBtn
+                    .prop("disabled", false)
+                    .text("Report");
 
-        toastr.warning(res.message);
-        // toastr.error(res.message, "Reported", {
-        //   timeOut: 3000,
-        //   closeButton: true,
-        //   progressBar: true
-        // });
+                toastr.warning(res.message);
+                // toastr.error(res.message, "Reported", {
+                //   timeOut: 3000,
+                //   closeButton: true,
+                //   progressBar: true
+                // });
 
-        return;
-      }
+                return;
+            }
 
-      if (res.success) {
-
-
-        // enable button after submitting
-        $(this).find("button[type='submit']")
-          .prop("disabled", false)
-          .text("Report");
+            if (res.success) {
 
 
-        // Hide post smoothly
-        $("#post-" + postId).fadeOut(300, function () {
-          $(this).remove();
-        });
+                // enable button after submitting
+                $(this).find("button[type='submit']")
+                    .prop("disabled", false)
+                    .text("Report");
 
-        // close modal
-        $("#ReportModal").modal("hide");
 
-        toastr.success(res.message);
-      }
+                // Hide post smoothly
+                $("#post-" + postId).fadeOut(300, function () {
+                    $(this).remove();
+                });
 
-      submitBtn
-        .prop("disabled", false)
-        .text("Report");
+                // close modal
+                $("#ReportModal").modal("hide");
 
-    },
-    error: function () {
-      console.log("Error reporting post");
+                toastr.success(res.message);
+            }
 
-      submitBtn
-        .prop("disabled", false)
-        .text("Report");
+            submitBtn
+                .prop("disabled", false)
+                .text("Report");
 
-      toastr.error("Something went wrong.");
+        },
+        error: function () {
+            console.log("Error reporting post");
 
-    }
-  });
+            submitBtn
+                .prop("disabled", false)
+                .text("Report");
+
+            toastr.error("Something went wrong.");
+
+        }
+    });
 });
 
 /////////////////////////////////////////////
@@ -777,19 +832,19 @@ $(document).on("submit", "#reportForm", function (e) {
 /////////////////////////////////////////////
 $(document).on("click", ".post-clickable", function (e) {
 
-  if ($(e.target).closest(".post-actions, .comment-form, .dropdown").length)
-    return;
+    if ($(e.target).closest(".post-actions, .comment-form, .dropdown").length)
+        return;
 
-  const postId = $(this).data("postid");
+    const postId = $(this).data("postid");
 
-  $.get("/Post/GetPostDetails", { postId }, function (res) {
-    //console.log("RES:", res);
+    $.get("/Post/GetPostDetails", { postId }, function (res) {
+        //console.log("RES:", res);
 
-    const modal = $("#postDetailsModal");
+        const modal = $("#postDetailsModal");
 
-    modal.find(".modal-body").html(res.html);
-    modal.find(".modal-title").text(res.userFullName);
+        modal.find(".modal-body").html(res.html);
+        modal.find(".modal-title").text(res.userFullName);
 
-    new bootstrap.Modal(modal[0]).show();
-  });
+        new bootstrap.Modal(modal[0]).show();
+    });
 });

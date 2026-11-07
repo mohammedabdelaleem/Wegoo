@@ -142,7 +142,8 @@
 
 
 		<div class="action save">
-			<i class="@(Model.Favourites.Any(x => x.UserId == signinuserId) ? "fa-solid" : "fa-regular") fa-bookmark  fav-btn" id="fav-btn-@Model.Id" data-postid="@Model.Id" data-postuserid="@Model.UserId"></i>
+			<i class="@(Model.Favourites.Any(x => x.UserId == signinuserId) ?
+	     "fa-solid" : "fa-regular") fa-bookmark  fav-btn" id="fav-btn-@Model.Id" data-postid="@Model.Id" data-postuserid="@Model.UserId"></i>
 		</div>
 
 	</div>
