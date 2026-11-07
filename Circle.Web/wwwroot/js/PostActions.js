@@ -68,111 +68,281 @@ $("#remove-image-btn").on("click", function () {
 
 $("#statusForm").submit(function (e) {
 
-  e.preventDefault();
+    e.preventDefault();
 
-  const postId = $("#statusForm-PostId").val();
+    let action = "EditPost";
 
-  if (postId == 0)
-    return;
+    const postId = $("#statusForm-PostId").val();
 
-  const formData = new FormData(this);
-
-  $("#statusSubmitBtn")
-    .prop("disabled", true)
-    .text("Saving...");
-
-  $.ajax({
-
-    url: "/Post/EditPost",
-
-    type: "POST",
-
-    data: formData,
-
-    processData: false,
-
-    contentType: false,
-
-    success: function (res) {
-      console.log(res)
-      //--------------------------------
-      // Content
-      //--------------------------------
-
-      $("#post-content-" + res.postId)
-        .text(res.content);
-
-      //--------------------------------
-      // Image
-      //--------------------------------
-
-      const imageElement =
-        $("#post-image-" + res.postId);
-
-      const imageContainer =
-        $("#post-image-container-" + res.postId);
-
-      if (res.imgName) {
-
-        if (imageElement.length === 0) {
-
-          imageContainer.html(`
-            <img
-                id="post-image-${res.postId}"
-                class="img-fluid rounded"
-                src="/Uploads/Posts/${res.imgName}?v=${Date.now()}"
-            />
-        `);
-        }
-        else {
-
-          imageElement
-            .attr(
-              "src",
-              "/Uploads/Posts/" +
-              res.imgName +
-              "?v=" +
-              Date.now())
-            .show();
-        }
-      }
-      else {
-
-        imageContainer.empty();
-      }
-
-      
-
-      //--------------------------------
-      // Close Modal
-      //--------------------------------
-
-      $("#createStatusModal")
-        .modal("hide");
-
-      //--------------------------------
-      // Toast
-      //--------------------------------
-
-      toastr.success(
-        "Post updated successfully");
-    },
-
-    error: function () {
-
-      toastr.error(
-        "Failed to update post");
-    },
-
-    complete: function () {
-
-      $("#statusSubmitBtn")
-        .prop("disabled", false)
-        .text("Save Changes");
+    if (postId == 0) {
+        action = "CreatePost";
     }
-  });
-});
 
+    const formData = new FormData(this);
+
+    $("#statusSubmitBtn")
+        .prop("disabled", true)
+        .text("Saving...");
+
+    $.ajax({
+        url: `/Post/${action}`,
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+
+        success: function (res) {
+
+
+            if (action === "CreatePost") {
+
+                const safeName = $("<div>")
+                    .text(res.userFullName || "")
+                    .html();
+
+                const safeContent = $("<div>")
+                    .text(res.content || "")
+                    .html();
+
+                const newPost = `
+        <article class="post-card"
+                 data-postid="${res.postId}"
+                 data-userfullname="${safeName}"
+                 id="post-${res.postId}">
+
+            <!-- HEADER -->
+            <div class="post-header d-flex align-items-center justify-content-between">
+
+                <a href="/User/Details?userId=${encodeURIComponent(res.userId)}"
+                   class="text-decoration-none">
+
+                    <div class="d-flex align-items-center">
+
+                        <img class="header-img"
+                             src="/Uploads/Users/${encodeURIComponent(res.userImageName || 'x.png')}" />
+
+                        <div class="ms-3">
+                            <div class="fw-bold text-dark">${safeName}</div>
+
+                            <small class="text-muted post-time"
+                                   data-time="${res.createdDate}"></small>
+                        </div>
+
+                    </div>
+                </a>
+
+                <!-- DROPDOWN -->
+                <div class="dropdown dropstart">
+
+                    <button class="ellipsis dropdown-toggle"
+                            id="postManagement-${res.postId}"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+
+                        <i class="fa-solid fa-ellipsis"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-postManagement"
+                        aria-labelledby="postManagement-${res.postId}">
+
+                        <li>
+                            <a class="dropdown-item"
+                               role="button"
+                               onclick="deletePost(${res.postId})">
+
+                                <i class="fa-solid fa-trash-can"></i>
+                                Delete Post
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item post-visable-btn"
+                               data-postid="${res.postId}"
+                               href="#">
+
+                                <i class="fa-solid fa-lock"></i>
+                                <span>Set As Private</span>
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item post-edit-btn"
+                               data-postid="${res.postId}"
+                               data-bs-toggle="modal"
+                               data-bs-target="#createStatusModal">
+
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                Edit
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="post-clickable" data-postid="${res.postId}">
+
+                <div id="post-content-${res.postId}" class="post-text">
+                    ${safeContent}
+                </div>
+
+                <div class="post-image"
+                     id="post-image-container-${res.postId}">
+
+                    ${res.imgName ? `
+                        <img id="post-image-${res.postId}"
+                             src="/Uploads/Posts/${encodeURIComponent(res.imgName)}"
+                             class="img-fluid rounded" />
+                    ` : ""}
+
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+          <div class="post-actions d-flex justify-content-between align-items-center">
+
+    <div class="d-flex gap-4">
+
+        <div class="action like">
+            <form class="like-form" action="/Post/TogglePostLike" method="post">
+                <button type="submit" class="like-btn" data-postid="${res.postId}">
+                    <i class="fa-regular fa-thumbs-up"></i>
+                    <span>Like</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="action comment">
+            <i class="fa-regular fa-comment-dots"></i>
+            <span id="comments-count-${res.postId}">0</span>
+        </div>
+
+    </div>
+
+    <div class="action save">
+        <i class="fa-regular fa-bookmark fav-btn"
+           id="fav-btn-${res.postId}"
+           data-postid="${res.postId}"
+           data-postuserid="${res.userId}">
+        </i>
+    </div>
+
+</div>
+
+<!-- COMMENT INPUT -->
+<form action="/Comment/AddComment"
+      method="post"
+      class="comment-form d-flex align-items-center gap-2">
+
+    <input type="hidden" name="PostId" value="${res.postId}" />
+    <input type="hidden" name="UserId" value="${res.userId}" />
+    <input type="hidden" name="PostUserId" value="${res.userId}" />
+
+    <img src="/Uploads/Users/${res.userImageName || "x.png"}"
+         class="rounded-circle"
+         width="35"
+         height="35"
+         alt="Profile" />
+
+    <input type="text"
+           name="Content"
+           class="form-control"
+           placeholder="Write a comment..." />
+
+    <button type="submit" class="btn btn-primary">
+        <i class="fa-solid fa-paper-plane"></i>
+    </button>
+
+</form>
+
+<!-- COMMENTS -->
+<div class="comments-container mt-2"
+     id="comments-container-${res.postId}"
+     data-comments-container>
+</div>
+
+
+</article>
+    `;
+
+                $("#empty-posts").remove();
+
+                $("#posts-container").prepend(newPost);
+
+                // Initialize your post-time formatting if necessary.
+
+                toastr.success("Post created successfully");
+            }
+
+            
+            else {
+
+                $("#post-content-" + res.postId)
+                    .text(res.content);
+
+                const imageElement = $("#post-image-" + res.postId);
+                const imageContainer = $("#post-image-container-" + res.postId);
+
+                if (res.imgName) {
+
+                    if (imageElement.length === 0) {
+                        imageContainer.html(`
+                            <img
+                                id="post-image-${res.postId}"
+                                class="img-fluid rounded"
+                                src="/Uploads/Posts/${res.imgName}?v=${Date.now()}"
+                            />
+                        `);
+                    } else {
+                        imageElement.attr(
+                            "src",
+                            `/Uploads/Posts/${res.imgName}?v=${Date.now()}`
+                        ).show();
+                    }
+
+                } else {
+                    imageContainer.empty();
+                }
+
+                toastr.success("Post updated successfully");
+            }
+
+            bootstrap.Modal
+                .getOrCreateInstance(
+                    document.getElementById("createStatusModal")
+                ).hide();
+
+            if (action === "CreatePost") {
+                $("#statusForm")[0].reset();
+                $("#statusForm-PostId").val(0);
+                $("#RemoveImage").val(false);
+                $("#img-preview").attr("src", "").addClass("d-none");
+                $("#image-actions").addClass("d-none");
+                $("#statusModalTitle").text("Create Status");
+            }
+        },
+
+        error: function (xhr) {
+            toastr.error(
+                xhr.responseJSON?.message || "Failed to save post"
+            );
+        },
+
+        complete: function () {
+            $("#statusSubmitBtn")
+                .prop("disabled", false)
+                .text(action === "CreatePost" ? "Share Status" : "Save Changes");
+        }
+    });
+});
 
 $("#createStatusModal").on("hidden.bs.modal", function () {
 

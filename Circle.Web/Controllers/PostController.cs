@@ -61,7 +61,7 @@ public class PostController(
     [HttpPost]
     public async Task<IActionResult> CreatePost(PostVM postVM, CancellationToken cancellationToken = default)
     {
-        if (postVM.Content is null && postVM.Image is null)
+        if (string.IsNullOrWhiteSpace(postVM.Content) && postVM.Image is null)
         {
             TempData["error"] = "At least provide Post Content 🤚";
             return RedirectToAction(nameof(Index), "Home");
@@ -96,7 +96,22 @@ public class PostController(
 
         }
 
-        return RedirectToAction(nameof(Index), "Home");
+        return Ok(new
+        {
+            success = true,
+            postId = result.Data,
+            content = postVM.Content,
+            imgName = result.ImgName,
+
+            userId = user.Id,
+            userFullName = user.FullName,
+            userImageName = user.ImageName,
+            createdDate = DateTime.UtcNow.ToString("o"),
+
+            isPrivate = false,
+            commentsCount = 0,
+            isFavourite = false
+        });
     }
 
 

@@ -10,4 +10,6 @@ public class SendNotificationDto
 {
     public bool SendNotification { get; set; }
     public object? Data { get; set; }
+
+    public string? ImgName { get; set; }
 }

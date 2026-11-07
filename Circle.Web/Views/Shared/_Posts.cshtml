@@ -6,7 +6,7 @@
 	var signinuserId = Context.Items["CurrentUserId"] as string;
 
 }
-<section class="posts">
+<section class="posts" id="posts-container">
 	@if (Model.Posts.Count == 0)
 	{
 		<!-- Empty State -->
@@ -24,7 +24,8 @@
 				Be the first to share something with your friends 🚀
 			</p>
 
-			<button class="btn btn-primary mt-2" id="openPostModalBtn" data-bs-toggle="modal" data-bs-target="#createStatusModal">
+			<button class="btn btn-primary mt-2" id="openPostModalBtn"
+				    data-bs-toggle="modal" data-bs-target="#createStatusModal">
 				Create your first post
 			</button>
 			}

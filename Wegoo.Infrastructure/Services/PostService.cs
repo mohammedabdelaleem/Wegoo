@@ -94,6 +94,7 @@ public class PostService(
 
         sendNotificationDto.SendNotification = true;
         sendNotificationDto.Data = post.Id;
+        sendNotificationDto.ImgName = post.ImgName;
 
         return sendNotificationDto;
     }

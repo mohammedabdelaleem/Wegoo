@@ -1,6 +1,7 @@
+using Microsoft.AspNetCore.StaticFiles;
 using Stripe;
-using Wegoo.Mvc;
 using Wegoo.Infrastructure.Hubs;
+using Wegoo.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,7 +20,18 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/Home/NotFound");
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+
+
+
+var provider = new FileExtensionContentTypeProvider();
+
+provider.Mappings[".avif"] = "image/avif";
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    ContentTypeProvider = provider
+});
+
 
 app.UseRouting();
 
