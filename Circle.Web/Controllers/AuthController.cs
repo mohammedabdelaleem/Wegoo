@@ -94,13 +94,28 @@ public class AuthController
 		if (result.Succeeded)
 		{
 
-			// Assign role
-			var selectedRole = !string.IsNullOrWhiteSpace(model.RegisterReq.Role)
-				? model.RegisterReq.Role
-				: DefaultRoles.Member;
+			// Assign role.
+			// SECURITY: this action is public, so the posted Role value must never be trusted.
+			// Only a signed-in Admin may choose a role, and only from roles that already exist.
+			// Everyone else (and any invalid value) always becomes a Member.
+			var selectedRole = DefaultRoles.Member;
 
-			if (!await _roleManager.RoleExistsAsync(selectedRole))
-				await _roleManager.CreateAsync(new ApplicationRole { Name = selectedRole });
+			if (User.IsInRole(DefaultRoles.Admin) &&
+				!string.IsNullOrWhiteSpace(model.RegisterReq.Role))
+			{
+				var requestedRole = await _roleManager.Roles
+					.FirstOrDefaultAsync(r =>
+						r.Name == model.RegisterReq.Role && !r.IsDeleted,
+						cancellationToken);
+
+				if (requestedRole is not null)
+					selectedRole = requestedRole.Name!;
+			}
+
+			// Only the built-in Member role is ever created on demand, never a role from user input.
+			if (selectedRole == DefaultRoles.Member &&
+				!await _roleManager.RoleExistsAsync(DefaultRoles.Member))
+				await _roleManager.CreateAsync(new ApplicationRole { Name = DefaultRoles.Member });
 
 			await _userManager.AddToRoleAsync(user, selectedRole);
 
