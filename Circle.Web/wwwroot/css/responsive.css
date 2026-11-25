@@ -1,0 +1,302 @@
+/*
+  =====================================================
+  Wegoo - responsive layer
+  Loaded LAST in _Layout so it can override site.css / main.css.
+  Breakpoints follow Bootstrap 5:  sm 576 | md 768 | lg 992 | xl 1200
+  Strategy: mobile-first fixes below lg (992px); desktop look is unchanged.
+  =====================================================
+*/
+
+/* ---------- Global safety nets ---------- */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+img, video {
+    max-width: 100%;
+}
+
+.post-text,
+.comment-text,
+.notification-message {
+    overflow-wrap: anywhere; /* long words / hashtags / urls never push the page wider */
+}
+
+/* Main content wrapper (replaces the old inline width:95vw, which overflowed phones
+   because .container-fluid already adds side padding) */
+.app-main {
+    width: 100%;
+    max-width: 95vw;
+    margin: 20px auto;
+}
+
+/* ---------- Header (all sizes) ---------- */
+header {
+    position: relative;
+    z-index: 1030;
+}
+
+/* ---------- Tablet & below (< 992px) ---------- */
+@media (max-width: 991.98px) {
+
+    /* Header: tighter spacing, search drops to its own full-width row */
+    .my-nav {
+        gap: .75rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        border-radius: 0 0 15px 15px;
+    }
+
+    .my-nav .frm-search {
+        order: 3;
+        flex: 1 1 100%;
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .my-title {
+        font-size: 1.5rem !important;
+        width: auto;
+    }
+
+    /* Profile dropdown: hover does not exist on touch, JS toggles .open instead */
+    .profile-menu.open .profile-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .profile-dropdown {
+        width: min(260px, calc(100vw - 24px));
+    }
+
+    /* Left sidebar becomes a bottom tab bar */
+    .app-main {
+        padding-bottom: 80px; /* room so content is not hidden behind the bar */
+    }
+
+    .sidebar.sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        z-index: 1040;
+        height: auto !important;
+        flex-direction: row !important;
+        border: 0 !important;
+        border-top: 1px solid #dee2e6 !important;
+        border-radius: 16px 16px 0 0;
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
+        padding-bottom: env(safe-area-inset-bottom); /* iPhone home indicator */
+    }
+
+    .sidebar > div:first-child {   /* "Wegoo" text logo: already in the header */
+        display: none;
+    }
+
+    .sidebar .nav {
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        width: 100%;
+        justify-content: space-around;
+        padding: 4px !important;
+    }
+
+    .sidebar .nav > li {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .sidebar .nav > li.mt-3 {      /* the "PAGES" divider heading */
+        display: none;
+    }
+
+    .sidebar .nav-link {
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 6px 2px;
+        font-size: 11px;
+        text-align: center;
+        line-height: 1.2;
+    }
+
+    /* Right column (suggested friends / trends) stacks under the feed, no sticky scroll box */
+    .right-sidebar {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+}
+
+/* ---------- Phones (< 768px) ---------- */
+@media (max-width: 767.98px) {
+
+    .app-main {
+        margin-top: 12px;
+    }
+
+    /* Stories: swipe natively instead of the arrow-button transform slider */
+    .stories-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .stories-viewport::-webkit-scrollbar {
+        display: none;
+    }
+
+    .stories-track {
+        transform: none !important; /* story.js sets this only from the arrow buttons */
+    }
+
+    .stories-container .nav-btn {
+        display: none;
+    }
+
+    .story {
+        width: 92px;
+        height: 150px;
+        scroll-snap-align: start;
+    }
+
+    .story-user-img {
+        width: 30px !important;
+        height: 30px !important;
+        top: 10px;
+        right: 8px;
+    }
+
+    /* Post cards */
+    .post-card {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .post-image img {
+        width: 100%;
+    }
+
+    .post-actions {
+        padding-inline: 0;
+    }
+
+    /* Friends grid: two compact columns instead of one huge card per row */
+    .friends-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+    }
+
+    .friends-grid img {
+        height: 150px !important;
+    }
+
+    /* Notifications: full-width panel under the header instead of a 420px box
+       that would run off the left edge of the screen */
+    .dropdown.position-relative {
+        position: static !important;
+    }
+
+    .notification-dropdown {
+        position: absolute !important;
+        top: 100% !important;
+        left: 8px !important;
+        right: 8px !important;
+        width: auto !important;
+        transform: none !important;
+    }
+
+    #notificationSection {
+        max-height: 60vh;
+    }
+
+    /* Profile page tabs scroll sideways rather than wrapping/overflowing */
+    .nav-tabs,
+    .settings-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar,
+    .settings-tabs::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Modals: a little breathing room, scroll inside */
+    .modal-dialog {
+        margin: .5rem;
+    }
+
+    .modal-body {
+        max-height: calc(100vh - 8rem);
+        overflow-y: auto;
+    }
+
+    /* Auth pages */
+    .left-auth {
+        border-radius: 0;
+    }
+
+    .left-auth > .w-75 {
+        width: 100% !important;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+/* ---------- Small phones (< 576px) ---------- */
+@media (max-width: 575.98px) {
+
+    .my-title {
+        display: none; /* logo alone is enough on very narrow screens */
+    }
+
+    .my-nav {
+        padding-left: .5rem !important;
+        padding-right: .5rem !important;
+    }
+
+    .profile {
+        margin-left: 4px;
+    }
+
+    .container,
+    .container-fluid {
+        --bs-gutter-x: 1rem;
+    }
+}
+
+/* ---------- Touch devices: no sticky "hover" lifts ---------- */
+@media (hover: none) {
+    .post-card:hover,
+    .story:hover,
+    .profile:hover {
+        transform: none;
+        scale: 1;
+    }
+}
+
+/* ---------- Large screens: keep line length readable ---------- */
+@media (min-width: 1800px) {
+    .app-main {
+        max-width: 1700px;
+    }
+}
+
+/* ---------- Respect reduced-motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

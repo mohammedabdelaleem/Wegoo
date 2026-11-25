@@ -38,4 +38,3 @@ setInterval(() => {
     el.textContent = timeAgo(el.dataset.time);
   });
 }, 3000);
-

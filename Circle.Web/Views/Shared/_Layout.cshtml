@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Wegoo - connect with friends, share posts and stories." />
+    <meta name="theme-color" content="#f8f9fa" />
     <title>@ViewData["Title"] - Wegoo - Social Media App</title>
-    <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link href="~/lib/bootstrap/dist/css/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
 
@@ -24,12 +25,15 @@
     <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 
     @RenderSection("Styles", false)
+
+    @* Must stay LAST so its responsive overrides win over every other stylesheet *@
+    <link rel="stylesheet" href="~/css/responsive.css" asp-append-version="true" />
 </head>
 <body>
    
   <partial name="_Header" />
     <div class="container-fluid">
-        <main role="main" style="width:95vw; margin:20px auto;">
+        <main role="main" class="app-main">
 
             <partial name="_Toaster" />
 
@@ -61,6 +65,7 @@
    @* SignalR*@
 
     <script src="~/js/notifications.js"></script>
+    <script src="~/js/responsive.js" asp-append-version="true"></script>
 
 
     @await RenderSectionAsync("Scripts", required: false)
