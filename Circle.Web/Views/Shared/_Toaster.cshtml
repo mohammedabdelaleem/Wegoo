@@ -27,20 +27,20 @@ if (TempData["success"] != null)
 
 @if (!string.IsNullOrEmpty(message))
 {
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
-
+    @* jQuery + toastr are loaded once, locally, at the bottom of _Layout.
+       Wait for the page to finish loading so they exist when we call toastr. *@
     <script type="text/javascript">
-        toastr["@(style)"]("@message");
+        document.addEventListener("DOMContentLoaded", function () {
+            toastr["@(style)"]("@message");
+        });
     </script>
 }
 
 @if (TempData["error"] != null)
 {
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
-
     <script type="text/javascript">
-        toastr["error"]("@TempData["error"]");
+        document.addEventListener("DOMContentLoaded", function () {
+            toastr["error"]("@TempData["error"]");
+        });
     </script>
 }
