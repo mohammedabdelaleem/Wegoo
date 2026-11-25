@@ -53,7 +53,7 @@ else
                     @notification.Message
                 </div>
 
-                <div class="notification-time post-time" data-time="@notification.CreateAt.ToLocalTime().ToString("o")"></div>
+                <div class="notification-time post-time" data-time="@notification.CreateAt.ToLocalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")"></div>
             </div>
 
             <div class="notification-icon mark-read-btn @iconClass">

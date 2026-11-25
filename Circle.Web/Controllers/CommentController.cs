@@ -34,7 +34,6 @@ public class CommentController(
             PostId = commentVM.PostId,
             UserId = userId,
             User = user,
-            CreatedDate = DateTime.UtcNow
         };
 
         await _unitOfWork.Comment.SaveAsync(comment, user.FullName, cancellationToken);
@@ -126,8 +125,6 @@ public class CommentController(
 
             return RedirectToAction(nameof(Index),controllerName:"Home");
         }
-
-
     }
 
 

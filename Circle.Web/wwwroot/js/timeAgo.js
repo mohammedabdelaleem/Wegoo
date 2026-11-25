@@ -38,3 +38,10 @@ setInterval(() => {
     el.textContent = timeAgo(el.dataset.time);
   });
 }, 3000);
+
+
+const date = "2026-11-25T11:40:00.000Z";
+
+console.log("UTC:", new Date(date).toISOString());
+console.log("Local:", new Date(date).toString());
+console.log("Difference:", timeAgo(date));

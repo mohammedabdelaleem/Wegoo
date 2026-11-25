@@ -1,5 +1,6 @@
 ﻿@model PostFavouriteCreationVM
 
+@* todo : on click go to the post  / open the post modal *@
 <div class="saved-post-card d-flex align-items-center gap-3 p-2">
 
     <!--  Thumbnail -->
@@ -23,7 +24,7 @@
 
         <small class="text-muted">
             Saved from <strong>@Model.Post.User.FullName</strong> • 
-            <span class="post-time" data-time="@Model.FavouriteTime.ToString("o")"></span>
+            <span class="post-time" data-time="@Model.FavouriteTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")"></span>
         </small>
 
     </div>

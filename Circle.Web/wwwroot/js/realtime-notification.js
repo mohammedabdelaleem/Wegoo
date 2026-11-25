@@ -25,7 +25,7 @@ connection.start(); // negotiate between client and server and choose the best t
 // define a callback function
 // when [newmessage] event happens ==> execute this call back function
 connection.on("newNotification", function (notification) {
-     console.log(notification)
+     // console.log(notification)
   let icon = "fa-bell";
   let iconClass = "default";
 
