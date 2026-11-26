@@ -1,0 +1,3 @@
+@* A UTC date/time. The browser converts it to the viewer's local time (see admin.js); the text is the UTC fallback. Model: DateTime (UTC) *@
+@model DateTime
+<time class="js-local" datetime="@(Model.ToString("yyyy-MM-ddTHH:mm:ss"))Z" title="@(Model.ToString("yyyy-MM-dd HH:mm")) UTC">@Model.ToString("yyyy-MM-dd HH:mm")</time>

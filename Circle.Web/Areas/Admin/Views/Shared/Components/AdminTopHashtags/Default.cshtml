@@ -1,0 +1,32 @@
+@model List<TopHashtagDto>
+@{
+    var max = Model.Count == 0 ? 1 : Math.Max(1, Model.Max(h => h.Count));
+}
+
+<div class="admin-card h-100">
+    <div class="admin-card-header">
+        <span>Top hashtags</span>
+        <a asp-controller="Hashtags" asp-action="Index" class="small text-decoration-none">View all</a>
+    </div>
+    <div class="admin-card-body">
+        @if (Model.Count == 0)
+        {
+            <partial name="_Empty" model="@("No hashtags yet.")" />
+        }
+        else
+        {
+            @foreach (var tag in Model)
+            {
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small">
+                        <span class="text-truncate">#@tag.Title.TrimStart('#')</span>
+                        <span class="text-muted">@tag.Count</span>
+                    </div>
+                    <div class="progress" style="height:6px" role="progressbar" aria-valuenow="@tag.Count" aria-valuemin="0" aria-valuemax="@max">
+                        <div class="progress-bar" style="width:@(tag.Count * 100 / max)%"></div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

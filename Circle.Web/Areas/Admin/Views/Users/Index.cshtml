@@ -1,0 +1,100 @@
+@model UsersIndexVm
+@{
+    ViewData["Title"] = "Users";
+    var f = Model.Filter;
+}
+
+<form method="get" class="admin-card p-3 mb-3">
+    <div class="row g-2 admin-toolbar">
+        <div class="col-12 col-md-5">
+            <input type="search" name="Search" value="@f.Search" class="form-control" placeholder="Search by name or email" aria-label="Search users" />
+        </div>
+        <div class="col-6 col-md-3">
+            <select name="Status" class="form-select" aria-label="Status">
+                <option value="">All statuses</option>
+                <option value="active" selected="@(f.Status == "active")">Active</option>
+                <option value="banned" selected="@(f.Status == "banned")">Banned</option>
+                <option value="unconfirmed" selected="@(f.Status == "unconfirmed")">Email not confirmed</option>
+            </select>
+        </div>
+        <div class="col-6 col-md-2">
+            <select name="Role" class="form-select" aria-label="Role">
+                <option value="">All roles</option>
+                @foreach (var role in Model.Roles)
+                {
+                    <option value="@role" selected="@(f.Role == role)">@role</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-md-2 d-grid">
+            <button class="btn btn-primary"><i class="bi bi-search me-1"></i>Filter</button>
+        </div>
+    </div>
+</form>
+
+<div class="admin-card">
+    @if (Model.Result.Items.Count == 0)
+    {
+        <partial name="_Empty" model="@("No users match these filters.")" />
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle admin-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th class="d-none d-md-table-cell">Roles</th>
+                        <th>Status</th>
+                        <th class="text-center d-none d-sm-table-cell">Posts</th>
+                        <th class="d-none d-lg-table-cell">Joined</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Result.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <img class="user-avatar" src="~/Uploads/Users/@(string.IsNullOrWhiteSpace(user.ImageName) ? "profile.jpg" : user.ImageName)" alt="" loading="lazy" />
+                                    <div class="min-w-0">
+                                        <div class="fw-semibold text-truncate">@user.FullName</div>
+                                        <div class="small text-muted text-truncate">@user.Email</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-md-table-cell">
+                                @foreach (var role in user.Roles)
+                                {
+                                    <span class="badge @(role == DefaultRoles.Admin ? "text-bg-primary" : "text-bg-light border")">@role</span>
+                                }
+                            </td>
+                            <td>
+                                @if (user.IsBanned)
+                                {
+                                    <span class="badge text-bg-danger">Banned</span>
+                                }
+                                else if (!user.EmailConfirmed)
+                                {
+                                    <span class="badge text-bg-warning">Unconfirmed</span>
+                                }
+                                else
+                                {
+                                    <span class="badge text-bg-success">Active</span>
+                                }
+                            </td>
+                            <td class="text-center d-none d-sm-table-cell">@user.PostsCount</td>
+                            <td class="d-none d-lg-table-cell small text-muted"><partial name="_Time" model="user.CreatedAt" /></td>
+                            <td class="text-end">
+                                <a asp-action="Details" asp-route-id="@user.Id" class="btn btn-sm btn-outline-primary">Manage</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<partial name="_Pager" model="@(new PagerVm { Page = Model.Result.Page, TotalPages = Model.Result.TotalPages, TotalCount = Model.Result.TotalCount, PageSize = Model.Result.PageSize })" />

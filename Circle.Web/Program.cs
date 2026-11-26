@@ -1,3 +1,4 @@
+using Wegoo.Web.Areas.Admin.Infrastructure;
 using Microsoft.AspNetCore.StaticFiles;
 using Stripe;
 using Wegoo.Infrastructure.Hubs;
@@ -41,6 +42,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.UseSession();
+
+// shows a 503 page to visitors while "Maintenance mode" is on (Admin > Settings)
+app.UseMiddleware<MaintenanceModeMiddleware>();
 
 app.MapControllerRoute(
     name: "admin",

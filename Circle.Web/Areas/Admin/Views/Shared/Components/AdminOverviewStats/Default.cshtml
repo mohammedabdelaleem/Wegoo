@@ -1,0 +1,30 @@
+@model OverviewDto
+@{
+    var tiles = new[]
+    {
+        (Icon: "bi-people",          Value: Model.TotalUsers,        Label: "Users",           Sub: $"+{Model.NewUsersLast7Days} in 7 days", Controller: "Users"),
+        (Icon: "bi-person-slash",    Value: Model.BannedUsers,       Label: "Banned users",    Sub: "currently banned",                       Controller: "Users"),
+        (Icon: "bi-card-text",       Value: Model.TotalPosts,        Label: "Posts",           Sub: $"{Model.PostsToday} today",              Controller: "Posts"),
+        (Icon: "bi-chat-left-text",  Value: Model.TotalComments,     Label: "Comments",        Sub: "all time",                               Controller: "Comments"),
+        (Icon: "bi-lightning-charge",Value: Model.ActiveStories,     Label: "Active stories",  Sub: "last 24 hours",                          Controller: "Stories"),
+        (Icon: "bi-flag",            Value: Model.OpenReportedPosts, Label: "Reported posts",  Sub: "waiting for review",                     Controller: "Reports"),
+    };
+}
+
+<div class="row g-3">
+    @foreach (var tile in tiles)
+    {
+        <div class="col-6 col-md-4 col-xl-2">
+            <a asp-controller="@tile.Controller" asp-action="Index" class="text-decoration-none text-reset">
+                <div class="admin-card stat-tile">
+                    <div class="stat-icon"><i class="bi @tile.Icon"></i></div>
+                    <div class="min-w-0">
+                        <div class="stat-value">@tile.Value.ToString("N0")</div>
+                        <div class="stat-label">@tile.Label</div>
+                        <div class="stat-sub">@tile.Sub</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>

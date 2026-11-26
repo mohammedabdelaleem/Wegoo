@@ -1,0 +1,50 @@
+@model PagedResult<AdminHashtagRowDto>
+@{
+    ViewData["Title"] = "Hashtags";
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var canDelete = await AdminPermissions.HasPermissionAsync(User, Perm.HashtagsDelete);
+}
+
+<form method="get" class="admin-card p-3 mb-3">
+    <div class="row g-2">
+        <div class="col-12 col-md-10">
+            <input type="search" name="search" value="@(ViewBag.Search as string)" class="form-control" placeholder="Search hashtags" aria-label="Search hashtags" />
+        </div>
+        <div class="col-12 col-md-2 d-grid"><button class="btn btn-primary"><i class="bi bi-search me-1"></i>Search</button></div>
+    </div>
+</form>
+
+<div class="admin-card">
+    @if (Model.Items.Count == 0)
+    {
+        <partial name="_Empty" model="@("No hashtags found.")" />
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle admin-table mb-0">
+                <thead><tr><th>Hashtag</th><th class="text-center">Uses</th><th class="d-none d-md-table-cell">Created</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var h in Model.Items)
+                    {
+                        <tr>
+                            <td class="text-break">#@h.Title</td>
+                            <td class="text-center">@h.Count</td>
+                            <td class="d-none d-md-table-cell small text-muted"><partial name="_Time" model="h.CreatedDate" /></td>
+                            <td class="text-end">
+                                @if (canDelete)
+                                {
+                                    <form method="post" asp-action="Delete" asp-route-id="@h.Id" asp-route-returnUrl="@returnUrl"
+                                          data-confirm="@($"Delete #{h.Title}?")" data-confirm-button="Delete">
+                                        <button class="btn btn-sm btn-outline-danger" aria-label="Delete hashtag"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+<partial name="_Pager" model="new PagerVm { Page = Model.Page, TotalPages = Model.TotalPages, TotalCount = Model.TotalCount, PageSize = Model.PageSize }" />

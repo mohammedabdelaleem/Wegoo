@@ -1,131 +1,78 @@
-﻿@model ReportReviewVM
+@model AdminPostDetailsDto
+@{
+    ViewData["Title"] = "Review post #" + Model.Post.Id;
+    var canResolve = ViewBag.CanResolve is true;
 
-<div class="card">
-    <div class="card-body">
+    // how many reporters gave each reason
+    var reasons = Model.Reports
+        .GroupBy(r => r.Reason.Trim())
+        .Select(g => new { Reason = g.Key, Count = g.Count() })
+        .OrderByDescending(x => x.Count)
+        .ToList();
+}
 
-        <h3>Reported Post</h3>
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to reports</a>
+</div>
 
-        <hr />
+<div class="row g-3">
+    <div class="col-12 col-lg-7">
+        <partial name="_PostCard" model="Model.Post" />
+    </div>
 
-        <p>
-            <strong>Owner:</strong>
-            @Model.PostOwnerName
-        </p>
-
-        <p>
-            <strong>Total Reports:</strong>
-            @Model.ReportsCount
-        </p>
-
-        <hr />
-
-
-        <div class="row ">
-
-            <div class="col-md-8 shadow-sm p-2">
-
-                <h4 class="fw-bolder">Content</h4>
-
-                <p>@Model.Content</p>
-
-                @if (!string.IsNullOrEmpty(Model.ImgName))
-                {
-                    <img src="~/Uploads/Posts/@Model.ImgName"
-                         class="img-fluid rounded"
-                         style="max-height:400px;" />
-                }
-
-            </div>
-
-            <div class="col-md-4">
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <h5>Reports Summary</h5>
-
-                        @foreach (var item in Model.ReasonsSummary)
-                        {
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>@item.Reason</span>
-                                <span class="badge bg-danger">
-                                    @item.Count
-                                </span>
-                            </div>
-                        }
-                    </div>
+    <div class="col-12 col-lg-5">
+        @if (canResolve)
+        {
+            <div class="admin-card mb-3">
+                <div class="admin-card-header">Decision</div>
+                <div class="admin-card-body d-grid gap-2">
+                    @if (Model.Reports.Count > 0)
+                    {
+                        <form method="post" asp-action="Dismiss" asp-route-id="@Model.Post.Id"
+                              data-confirm="The reports are closed and the post becomes visible in the feed again."
+                              data-confirm-title="Dismiss all reports?" data-confirm-button="Dismiss" data-confirm-danger="false">
+                            <button class="btn btn-success w-100"><i class="bi bi-check2-circle me-1"></i>Dismiss reports (post is fine)</button>
+                        </form>
+                    }
+                    @if (!Model.Post.IsDeleted)
+                    {
+                        <form method="post" asp-action="DeletePost" asp-route-id="@Model.Post.Id"
+                              data-confirm="The post is removed and its reports are closed." data-confirm-button="Delete post">
+                            <button class="btn btn-danger w-100"><i class="bi bi-trash me-1"></i>Delete post</button>
+                        </form>
+                    }
                 </div>
             </div>
+        }
 
+        <div class="admin-card mb-3">
+            <div class="admin-card-header">Reasons</div>
+            <div class="admin-card-body">
+                @if (reasons.Count == 0)
+                {
+                    <span class="text-muted">No open reports.</span>
+                }
+                @foreach (var reason in reasons)
+                {
+                    <div class="d-flex justify-content-between gap-2 mb-1">
+                        <span class="text-break">@reason.Reason</span>
+                        <span class="badge text-bg-danger align-self-start">@reason.Count</span>
+                    </div>
+                }
+            </div>
         </div>
 
-        
-
-
-    </div>
-</div>
-
-<br />
-
-<div class="card">
-    <div class="card-body">
-
-        <h4>Reports</h4>
-
-        <table class="table">
-
-            <thead>
-                <tr>
-                    <th>Reporter</th>
-                    <th>Reason</th>
-                    <th>Date</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
+        <div class="admin-card">
+            <div class="admin-card-header">Reporters (@Model.Reports.Count)</div>
+            <div class="list-group list-group-flush">
                 @foreach (var report in Model.Reports)
                 {
-                    <tr>
-                        <td>@report.ReporterName</td>
-                        <td>@report.Reason</td>
-                        <td>@report.ReportedAt</td>
-                    </tr>
+                    <div class="list-group-item">
+                        <div class="small"><strong>@report.ReporterName</strong> <span class="text-muted"><partial name="_Time" model="report.ReportedAt" /></span></div>
+                        <div class="text-break">@report.Reason</div>
+                    </div>
                 }
-
-            </tbody>
-
-        </table>
-
+            </div>
+        </div>
     </div>
-</div>
-
-<hr />
-
-<div class="d-flex align-items-center align-content-start gap-2">
-    <form asp-action="DeletePost" asp-controller="Reports"
-          method="post">
-
-        <input type="hidden"
-               name="postId"
-               value="@Model.PostId" />
-
-        <button type="submit"
-                class="btn btn-danger">
-            Delete Post
-        </button>
-
-    </form>
-
-    <form asp-action="Dismiss" asp-controller="Reports"
-          method="post">
-
-        <input type="hidden"
-               name="postId"
-               value="@Model.PostId" />
-
-        <button type="submit"
-                class="btn btn-success ">
-            Dismiss
-        </button>
-
-    </form>
 </div>

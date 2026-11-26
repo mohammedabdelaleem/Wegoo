@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using Wegoo.Web.Areas.Admin.Infrastructure;
+using Mapster;
 using MapsterMapper;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -39,6 +40,9 @@ public static class DependencyInjection
         services.AddScoped<IUserClaimsPrincipalFactory<ApplicationUser>, ApplicationClaimsPrincipalFactory>(); //Now every sign-in automatically includes these claims.
 
         services.AddSignalR();
+
+        // admin panel: modules, permissions, audit log, settings
+        services.AddAdminPanel();
 
         services.AddOptions<EmailSettings>()
 					.BindConfiguration(nameof(EmailSettings))

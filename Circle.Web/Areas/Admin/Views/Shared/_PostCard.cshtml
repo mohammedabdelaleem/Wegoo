@@ -1,0 +1,32 @@
+@* Read-only view of one post. Model: AdminPostRowDto *@
+@model AdminPostRowDto
+
+<div class="admin-card">
+    <div class="admin-card-header">
+        <span>
+            <a asp-controller="Users" asp-action="Details" asp-route-id="@Model.OwnerId" class="text-decoration-none">@Model.OwnerName</a>
+            <small class="text-muted fw-normal ms-2"><partial name="_Time" model="Model.CreatedDate" /></small>
+        </span>
+        <span>
+            @if (Model.IsDeleted) { <span class="badge text-bg-secondary">Deleted</span> }
+            else if (Model.IsPrivate) { <span class="badge text-bg-warning">Private</span> }
+            else { <span class="badge text-bg-success">Public</span> }
+        </span>
+    </div>
+    <div class="admin-card-body">
+        @if (!string.IsNullOrWhiteSpace(Model.Content))
+        {
+            @* @Model.Content is HTML-encoded by Razor: user text can never run as markup here *@
+            <p class="mb-3" style="white-space:pre-wrap;overflow-wrap:anywhere">@Model.Content</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.ImgName))
+        {
+            <img src="~/Uploads/Posts/@Model.ImgName" alt="Post image" class="img-fluid rounded" style="max-height:420px" />
+        }
+        <div class="small text-muted mt-3">
+            <i class="bi bi-heart"></i> @Model.LikesCount likes &nbsp;
+            <i class="bi bi-chat"></i> @Model.CommentsCount comments &nbsp;
+            <i class="bi bi-flag"></i> @Model.NrOfReports open reports
+        </div>
+    </div>
+</div>

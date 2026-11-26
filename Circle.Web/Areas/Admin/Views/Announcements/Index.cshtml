@@ -1,0 +1,56 @@
+@model AnnouncementsVm
+@{
+    ViewData["Title"] = "Announcements";
+}
+
+<div class="row g-3">
+    <div class="col-12 col-lg-5">
+        <div class="admin-card">
+            <div class="admin-card-header">New announcement</div>
+            <form class="admin-card-body" method="post" asp-action="Send"
+                  data-confirm="It is sent as a notification right away and cannot be recalled." data-confirm-title="Send announcement?"
+                  data-confirm-button="Send" data-confirm-danger="false">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control mb-1" id="message" name="message" rows="4" maxlength="300" required></textarea>
+                <div class="small text-muted mb-3"><span id="counter">0</span>/300 &middot; plain text only</div>
+
+                <label class="form-label" for="role">Send to</label>
+                <select class="form-select mb-3" id="role" name="role">
+                    <option value="">Everyone</option>
+                    @foreach (var role in Model.Roles)
+                    {
+                        <option value="@role">Members of "@role"</option>
+                    }
+                </select>
+                <button class="btn btn-primary"><i class="bi bi-megaphone me-1"></i>Send announcement</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+        <div class="admin-card">
+            <div class="admin-card-header">Sent announcements</div>
+            @if (Model.History.Items.Count == 0)
+            {
+                <partial name="_Empty" model="@("Nothing sent yet.")" />
+            }
+            <div class="list-group list-group-flush">
+                @foreach (var entry in Model.History.Items)
+                {
+                    <div class="list-group-item">
+                        <div class="small text-muted">@entry.ActorName &middot; <partial name="_Time" model="entry.CreatedAt" /></div>
+                        <div class="text-break">@entry.Details</div>
+                    </div>
+                }
+            </div>
+        </div>
+        <partial name="_Pager" model="new PagerVm { Page = Model.History.Page, TotalPages = Model.History.TotalPages, TotalCount = Model.History.TotalCount, PageSize = Model.History.PageSize }" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var box = document.getElementById("message"), counter = document.getElementById("counter");
+        box.addEventListener("input", function () { counter.textContent = box.value.length; });
+    </script>
+}

@@ -1,0 +1,56 @@
+@* Pagination that keeps every current filter (query-string value) in the links. Model: PagerVm *@
+@model PagerVm
+@{
+    if (Model.TotalPages <= 1 && Model.TotalCount <= Model.PageSize) { return; }
+
+    string LinkFor(int page)
+    {
+        var query = new Dictionary<string, string?>();
+        foreach (var item in Context.Request.Query)
+        {
+            if (!string.Equals(item.Key, "page", StringComparison.OrdinalIgnoreCase))
+                query[item.Key] = item.Value.ToString();
+        }
+        query["page"] = page.ToString();
+
+        return Context.Request.Path + Microsoft.AspNetCore.Http.QueryString.Create(query).ToUriComponent();
+    }
+
+    var first = Math.Max(1, Model.Page - 2);
+    var last = Math.Min(Model.TotalPages, Model.Page + 2);
+    var shownFrom = (Model.Page - 1) * Model.PageSize + 1;
+    var shownTo = Math.Min(Model.Page * Model.PageSize, Model.TotalCount);
+}
+
+<nav class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3" aria-label="Pagination">
+    <small class="text-muted">Showing @shownFrom&ndash;@shownTo of @Model.TotalCount</small>
+
+    <ul class="pagination pagination-sm mb-0">
+        <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+            <a class="page-link" href="@LinkFor(Model.Page - 1)" aria-label="Previous">&laquo;</a>
+        </li>
+
+        @if (first > 1)
+        {
+            <li class="page-item"><a class="page-link" href="@LinkFor(1)">1</a></li>
+            @if (first > 2) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+        }
+
+        @for (var i = first; i <= last; i++)
+        {
+            <li class="page-item @(i == Model.Page ? "active" : "")">
+                <a class="page-link" href="@LinkFor(i)">@i</a>
+            </li>
+        }
+
+        @if (last < Model.TotalPages)
+        {
+            @if (last < Model.TotalPages - 1) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+            <li class="page-item"><a class="page-link" href="@LinkFor(Model.TotalPages)">@Model.TotalPages</a></li>
+        }
+
+        <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+            <a class="page-link" href="@LinkFor(Model.Page + 1)" aria-label="Next">&raquo;</a>
+        </li>
+    </ul>
+</nav>
