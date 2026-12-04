@@ -10,17 +10,70 @@ A social networking web application built with **ASP.NET Core 9 MVC**, **Entity 
 
 ## Features
 
-**Members**
-- Posts with images, hashtags, editing, deletion and visibility control
-- Image stories shown for 24 hours
-- Likes, comments and favourites
-- Friend requests, follows and friend suggestions
-- Stored and live notifications
-- Email confirmation, password reset and Google, GitHub or Facebook sign-in
+### Accounts and profile
+- Registration with email confirmation, and password reset by email
+- Sign-in with Google, GitHub or Facebook
+- Passwords of at least 8 characters, unique emails, and a 5-minute lockout after 3 failed attempts
+- Update profile details, profile picture and password
 
-**Administrators**
-- Dashboard, user and role management
-- Review reported posts, then remove them or dismiss the reports
+### Posts and stories
+- Create, edit and delete posts, with image upload and soft delete
+- Switch a post between public and private
+- Hashtags with usage counts
+- Hide posts from your own feed and report posts
+- Image stories shown for 24 hours
+
+### Interactions and connections
+- Likes, comments and favourites, with a dedicated favourites page
+- Send and manage friend requests, and remove friends
+- Follow and unfollow members
+- Friend suggestions with mutual friend counts
+- Member profile pages
+- Stored and live notifications, with read status
+
+### Administration (`/Admin`)
+- Dashboard statistics
+- Report queue: review a post, delete it or dismiss its reports
+- User management: change roles, lock or unlock, delete
+- Role management
+
+## Pages
+
+| Page | Route | Access |
+|---|---|---|
+| Register / Login | `/Auth/Register`, `/Auth/Login` | Everyone |
+| Home feed | `/` | Signed in |
+| Friends | `/Friends` | Signed in |
+| Favourites | `/Favourite` | Signed in |
+| My account | `/Account` | Signed in |
+| Admin dashboard | `/Admin` | Admin |
+| Reports | `/Admin/Reports` | Admin |
+| Users and roles | `/Admin/User`, `/Admin/Role` | Admin |
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Backend | C#, .NET 9, ASP.NET Core MVC |
+| Data | Entity Framework Core 9, SQL Server, code-first migrations |
+| Security | ASP.NET Core Identity, roles, external OAuth providers |
+| Real time | SignalR |
+| Mapping | Mapster |
+| Frontend | Razor, HTML, CSS, Bootstrap, JavaScript, AJAX |
+
+## Architecture
+
+```text
+Circle.Web/             Controllers, Razor views, view models, Admin area (Wegoo.Web)
+Wegoo.Application/      Repository and Unit of Work interfaces
+Wegoo.Domain/           Entities and DTOs
+Wegoo.Infrastructure/   DbContext, configurations, repositories, services, SignalR hub, migrations
+Wegoo.Utilities/        Constants and extension methods
+```
+
+**Patterns used:** Repository, Unit of Work, service layer, dependency injection and Fluent API entity configurations.
+
+**Main entities:** ApplicationUser, Post, Story, Comment, Like, Favourite, Report, HiddenPost, Hashtag, PostHashtag, Friendship, FriendshipRequest, Follow and Notification.
 
 ## How notifications work
 
@@ -56,7 +109,11 @@ dotnet user-secrets set "ConnectionStrings:constr" "Server=.;Database=Wegoo;Trus
 dotnet user-secrets set "EmailSettings:From" "<sender-email>" --project Circle.Web
 dotnet user-secrets set "EmailSettings:Username" "<smtp-username>" --project Circle.Web
 dotnet user-secrets set "EmailSettings:Password" "<smtp-app-password>" --project Circle.Web
-# Repeat for GitHub and Facebook
+# SMTP server and port
+dotnet user-secrets set "EmailSettings:SmtpServer" "smtp.gmail.com" --project Circle.Web
+dotnet user-secrets set "EmailSettings:Port" "587" --project Circle.Web
+
+# Use the same pattern for Auth:GitHub and Auth:Facebook
 dotnet user-secrets set "Auth:Google:ClientId" "<client-id>" --project Circle.Web
 dotnet user-secrets set "Auth:Google:ClientSecret" "<client-secret>" --project Circle.Web
 
@@ -65,7 +122,9 @@ dotnet ef database update --project Wegoo.Infrastructure --startup-project Circl
 dotnet run --project Circle.Web
 ```
 
-Open `http://localhost:5555`.
+Open `http://localhost:5555` or `https://localhost:5566`.
+
+The migrations include sample members and posts. For external sign-in, register the callback paths `/signin-google`, `/signin-github` and `/signin-facebook` with each provider.
 
 ## Roadmap
 
