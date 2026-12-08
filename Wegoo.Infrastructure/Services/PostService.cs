@@ -69,9 +69,7 @@ public class PostService(
             UserId = user.Id,
         };
 
-        if (postDto.Image != null &&
-            postDto.Image.Length > 0 &&
-            postDto.Image.ContentType.Contains("image"))
+        if (postDto.Image != null && postDto.Image.ContentType.Contains("image"))
         {
             post.ImgName = await _fileService.UploadImageAsync(
                 postDto.Image,

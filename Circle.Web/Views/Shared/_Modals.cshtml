@@ -91,7 +91,8 @@
 						<small class="text-muted">Optional</small>
 					</label>
 
-					<input name="Image" type="file" id="statusUpload" hidden accept="image/*" />
+					<input name="Image" type="file" id="statusUpload" hidden accept=".jpg,.jpeg,.png,.avif,.heic" />
+					<div id="image-error" class="text-danger small mt-2 d-none"></div>
 
 					<!-- Preview -->
 					<img id="img-preview" class="img-fluid mt-3 d-none rounded" style="max-height:200px;" />

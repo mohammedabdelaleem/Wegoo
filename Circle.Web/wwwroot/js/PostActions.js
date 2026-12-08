@@ -1,427 +1,418 @@
-﻿/////////////////////////////////////////////
-//  CENTRALIZED MODAL REFRESH
-/////////////////////////////////////////////
-function refreshPostModal(postId) {
-    $.get("/Post/GetPostDetails", { postId }, function (res) {
-        const modal = $("#postDetailsModal");
+﻿    /////////////////////////////////////////////
+    //  CENTRALIZED MODAL REFRESH
+    /////////////////////////////////////////////
+    function refreshPostModal(postId) {
+        $.get("/Post/GetPostDetails", { postId }, function (res) {
+            const modal = $("#postDetailsModal");
 
-        modal.find(".modal-body").html(res.html);
-        modal.find(".modal-title").text(res.userFullName);
-    });
-}
-
-
-
-
-
-
-/////////////////////////////////////////////
-//  Edit
-/////////////////////////////////////////////
-$(document).on("click", ".post-edit-btn", function () {
-
-    const postId = $(this).data("postid");
-
-    $.ajax({
-        url: "/Post/GetPostForEdit",
-        type: "GET",
-        data: { postId: postId },
-
-        success: function (post) {
-
-            $("#statusForm-PostId").val(post.postId);
-
-            $("#statusText").val(post.content);
-
-            $("#statusModalTitle")
-                .text("Edit Post");
-
-            $("#statusSubmitBtn")
-                .text("Save Changes");
-
-            if (post.imgName) {
-
-                $("#img-preview")
-                    .attr(
-                        "src",
-                        "/Uploads/Posts/" + post.imgName)
-                    .removeClass("d-none");
-
-                $("#image-actions")
-                    .removeClass("d-none");
-            }
-        }
-    });
-});
-
-$("#remove-image-btn").on("click", function () {
-
-    $("#RemoveImage").val(true);
-
-    $("#img-preview")
-        .attr("src", "")
-        .addClass("d-none");
-
-    $("#image-actions")
-        .addClass("d-none");
-});
-
-
-
-$("#statusForm").submit(function (e) {
-
-    e.preventDefault();
-
-    let action = "EditPost";
-
-    const postId = $("#statusForm-PostId").val();
-
-    if (postId == 0) {
-        action = "CreatePost";
+            modal.find(".modal-body").html(res.html);
+            modal.find(".modal-title").text(res.userFullName);
+        });
     }
 
-    const formData = new FormData(this);
-
-    $("#statusSubmitBtn")
-        .prop("disabled", true)
-        .text("Saving...");
-
-    $.ajax({
-        url: `/Post/${action}`,
-        type: "POST",
-        data: formData,
-        processData: false,
-        contentType: false,
-
-        success: function (res) {
 
 
-            if (action === "CreatePost") {
 
-                const safeName = $("<div>")
-                    .text(res.userFullName || "")
-                    .html();
 
-                const safeContent = $("<div>")
-                    .text(res.content || "")
-                    .html();
 
-                const safeImageName = encodeURIComponent(res.userImageName || "x.png");
-                const safeUserId = encodeURIComponent(res.userId);
+    /////////////////////////////////////////////
+    //  Edit
+    /////////////////////////////////////////////
+    $(document).on("click", ".post-edit-btn", function () {
 
-                const postId = res.postId;
-                const imgName = res.imgName
-                    ? encodeURIComponent(res.imgName)
-                    : null;
+        const postId = $(this).data("postid");
 
-                const newPost = `
-        <article class="post-card"
-                 data-postid="${postId}"
-                 data-userfullname="${safeName}"
-                 id="post-${postId}">
+        $.ajax({
+            url: "/Post/GetPostForEdit",
+            type: "GET",
+            data: { postId: postId },
 
-            <!-- HEADER -->
-            <div class="post-header d-flex align-items-center justify-content-between">
+            success: function (post) {
 
-                <a href="/User/Details?userId=${safeUserId}"
-                   class="text-decoration-none">
+                $("#statusForm-PostId").val(post.postId);
 
-                    <div class="d-flex align-items-center">
+                $("#statusText").val(post.content);
 
-                        <img class="header-img"
-                             src="/Uploads/Users/${safeImageName}" />
+                $("#statusModalTitle")
+                    .text("Edit Post");
 
-                        <div class="ms-3">
-                            <div class="fw-bold text-dark">${safeName}</div>
+                $("#statusSubmitBtn")
+                    .text("Save Changes");
 
-                            <small class="text-muted post-time"
-                                   data-time="${res.createdDate}"></small>
+                WegooImageFilter.setExistingImage(
+                    post.imgName
+                        ? `/Uploads/Posts/${encodeURIComponent(post.imgName)}`
+                        : null
+                );
+            }
+        });
+    });
+
+
+
+    $("#statusForm").submit(function (e) {
+
+        e.preventDefault();
+
+
+        // Validate image before AJAX submission.
+        const selectedFile = $("#statusUpload")[0].files[0];
+
+        if (!WegooImageFilter.validateImage(selectedFile)) {
+            return;
+        }
+
+        WegooImageFilter.clearImageError();
+
+
+
+
+        let action = "EditPost";
+
+        const postId = $("#statusForm-PostId").val();
+
+        if (postId == 0) {
+            action = "CreatePost";
+        }
+
+        const formData = new FormData(this);
+
+        $("#statusSubmitBtn")
+            .prop("disabled", true)
+            .text("Saving...");
+
+        $.ajax({
+            url: `/Post/${action}`,
+            type: "POST",
+            data: formData,
+            processData: false,
+            contentType: false,
+
+            success: function (res) {
+
+
+                if (action === "CreatePost") {
+
+                    const safeName = $("<div>")
+                        .text(res.userFullName || "")
+                        .html();
+
+                    const safeContent = $("<div>")
+                        .text(res.content || "")
+                        .html();
+
+                    const safeImageName = encodeURIComponent(res.userImageName || "x.png");
+                    const safeUserId = encodeURIComponent(res.userId);
+
+                    const postId = res.postId;
+                    const imgName = res.imgName
+                        ? encodeURIComponent(res.imgName)
+                        : null;
+
+                    const newPost = `
+            <article class="post-card"
+                     data-postid="${postId}"
+                     data-userfullname="${safeName}"
+                     id="post-${postId}">
+
+                <!-- HEADER -->
+                <div class="post-header d-flex align-items-center justify-content-between">
+
+                    <a href="/User/Details?userId=${safeUserId}"
+                       class="text-decoration-none">
+
+                        <div class="d-flex align-items-center">
+
+                            <img class="header-img"
+                                 src="/Uploads/Users/${safeImageName}" />
+
+                            <div class="ms-3">
+                                <div class="fw-bold text-dark">${safeName}</div>
+
+                                <small class="text-muted post-time"
+                                       data-time="${res.createdDate}"></small>
+                            </div>
+
+                        </div>
+                    </a>
+
+                    <!-- DROPDOWN -->
+                    <div class="dropdown dropstart">
+
+                        <button class="ellipsis dropdown-toggle"
+                                id="postManagement-${postId}"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+
+                            <i class="fa-solid fa-ellipsis"></i>
+
+                        </button>
+
+                        <ul class="dropdown-menu dropdown-menu-postManagement"
+                            aria-labelledby="postManagement-${postId}">
+
+                            <li>
+                                <a class="dropdown-item"
+                                   role="button"
+                                   onclick="deletePost(${postId})">
+
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    Delete Post
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item post-visable-btn"
+                                   data-postid="${postId}"
+                                   href="#">
+
+                                    <i class="fa-solid fa-lock"></i>
+                                    <span>Set As Public</span>
+
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item post-edit-btn"
+                                   data-postid="${postId}"
+                                   data-bs-toggle="modal"
+                                   data-bs-target="#createStatusModal">
+
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    Edit
+
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTENT -->
+                <div class="post-clickable" data-postid="${postId}">
+
+                    <div id="post-content-${postId}" class="post-text">
+                        ${safeContent}
+                    </div>
+
+                    <div class="post-image"
+                         id="post-image-container-${postId}">
+
+                        ${imgName ? `
+                            <img id="post-image-${postId}"
+                                 src="/Uploads/Posts/${imgName}"
+                                 class="img-fluid rounded" />
+                        ` : ""}
+
+                    </div>
+
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="post-actions d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex gap-4">
+
+                        <div class="action like">
+
+                            <form class="like-form"
+                                  action="/Post/TogglePostLike"
+                                  method="post">
+
+                                <div class="like-section"
+                                     id="like-section-${postId}"
+                                     data-postid="${postId}">
+
+                                    <input type="hidden"
+                                           name="PostId"
+                                           value="${postId}" />
+
+                                    <input type="hidden"
+                                           name="PostUserId"
+                                           value="${res.userId}" />
+
+                                    <button type="submit" class="heart-btn">
+                                        <i class="fa-regular fa-heart"></i>
+                                    </button>
+
+                                    <span>0</span>
+
+                                </div>
+
+                            </form>
+
+                        </div>
+
+                        <div class="action comment">
+                            <i class="fa-regular fa-comment-dots"></i>
+                            <span id="comments-count-${postId}">0</span>
                         </div>
 
                     </div>
-                </a>
 
-                <!-- DROPDOWN -->
-                <div class="dropdown dropstart">
-
-                    <button class="ellipsis dropdown-toggle"
-                            id="postManagement-${postId}"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false">
-
-                        <i class="fa-solid fa-ellipsis"></i>
-
-                    </button>
-
-                    <ul class="dropdown-menu dropdown-menu-postManagement"
-                        aria-labelledby="postManagement-${postId}">
-
-                        <li>
-                            <a class="dropdown-item"
-                               role="button"
-                               onclick="deletePost(${postId})">
-
-                                <i class="fa-solid fa-trash-can"></i>
-                                Delete Post
-
-                            </a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item post-visable-btn"
-                               data-postid="${postId}"
-                               href="#">
-
-                                <i class="fa-solid fa-lock"></i>
-                                <span>Set As Public</span>
-
-                            </a>
-                        </li>
-
-                        <li>
-                            <a class="dropdown-item post-edit-btn"
-                               data-postid="${postId}"
-                               data-bs-toggle="modal"
-                               data-bs-target="#createStatusModal">
-
-                                <i class="fa-solid fa-pen-to-square"></i>
-                                Edit
-
-                            </a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-            </div>
-
-            <!-- CONTENT -->
-            <div class="post-clickable" data-postid="${postId}">
-
-                <div id="post-content-${postId}" class="post-text">
-                    ${safeContent}
-                </div>
-
-                <div class="post-image"
-                     id="post-image-container-${postId}">
-
-                    ${imgName ? `
-                        <img id="post-image-${postId}"
-                             src="/Uploads/Posts/${imgName}"
-                             class="img-fluid rounded" />
-                    ` : ""}
-
-                </div>
-
-            </div>
-
-            <!-- ACTIONS -->
-            <div class="post-actions d-flex justify-content-between align-items-center">
-
-                <div class="d-flex gap-4">
-
-                    <div class="action like">
-
-                        <form class="like-form"
-                              action="/Post/TogglePostLike"
-                              method="post">
-
-                            <div class="like-section"
-                                 id="like-section-${postId}"
-                                 data-postid="${postId}">
-
-                                <input type="hidden"
-                                       name="PostId"
-                                       value="${postId}" />
-
-                                <input type="hidden"
-                                       name="PostUserId"
-                                       value="${res.userId}" />
-
-                                <button type="submit" class="heart-btn">
-                                    <i class="fa-regular fa-heart"></i>
-                                </button>
-
-                                <span>0</span>
-
-                            </div>
-
-                        </form>
-
-                    </div>
-
-                    <div class="action comment">
-                        <i class="fa-regular fa-comment-dots"></i>
-                        <span id="comments-count-${postId}">0</span>
+                    <div class="action save">
+                        <i class="fa-regular fa-bookmark fav-btn"
+                           id="fav-btn-${postId}"
+                           data-postid="${postId}"
+                           data-postuserid="${res.userId}">
+                        </i>
                     </div>
 
                 </div>
 
-                <div class="action save">
-                    <i class="fa-regular fa-bookmark fav-btn"
-                       id="fav-btn-${postId}"
-                       data-postid="${postId}"
-                       data-postuserid="${res.userId}">
-                    </i>
-                </div>
+                <!-- COMMENT INPUT -->
+                <form action="/Comment/AddComment"
+                      method="post"
+                      class="comment-form d-flex align-items-center gap-2">
 
-            </div>
+                    <input type="hidden"
+                           name="PostId"
+                           value="${postId}" />
 
-            <!-- COMMENT INPUT -->
-            <form action="/Comment/AddComment"
-                  method="post"
-                  class="comment-form d-flex align-items-center gap-2">
+                    <input type="hidden"
+                           name="UserId"
+                           value="${res.userId}" />
 
-                <input type="hidden"
-                       name="PostId"
-                       value="${postId}" />
+                    <input type="hidden"
+                           name="UserProfileImageName"
+                           value="${res.userImageName || "x.png"}" />
 
-                <input type="hidden"
-                       name="UserId"
-                       value="${res.userId}" />
+                    <input type="hidden"
+                           name="PostUserId"
+                           value="${res.userId}" />
 
-                <input type="hidden"
-                       name="UserProfileImageName"
-                       value="${res.userImageName || "x.png"}" />
+                    <a href="/User/Details?userId=${safeUserId}">
+                        <img class="header-img"
+                             src="/Uploads/Users/${safeImageName}" />
+                    </a>
 
-                <input type="hidden"
-                       name="PostUserId"
-                       value="${res.userId}" />
+                    <div class="flex-grow-1">
+                        <textarea name="Content"
+                                  class="comment-input"
+                                  placeholder="Write a comment..."
+                                  rows="1"></textarea>
+                    </div>
 
-                <a href="/User/Details?userId=${safeUserId}">
-                    <img class="header-img"
-                         src="/Uploads/Users/${safeImageName}" />
-                </a>
+                    <button type="submit" class="comment-btn">Post</button>
 
-                <div class="flex-grow-1">
-                    <textarea name="Content"
-                              class="comment-input"
-                              placeholder="Write a comment..."
-                              rows="1"></textarea>
-                </div>
+                </form>
 
-                <button type="submit" class="comment-btn">Post</button>
+                <!-- COMMENTS -->
+                <div class="comments-container mt-2"
+                     id="comments-container-${postId}"
+                     data-comments-container>
 
-            </form>
+                    <div class="comments-header">
 
-            <!-- COMMENTS -->
-            <div class="comments-container mt-2"
-                 id="comments-container-${postId}"
-                 data-comments-container>
+                        <div class="comments-count text-muted mb-1"
+                             data-count="0">
+                            0 comments
+                        </div>
 
-                <div class="comments-header">
+                    </div>
 
-                    <div class="comments-count text-muted mb-1"
-                         data-count="0">
-                        0 comments
+                    <div class="comments-list">
+                        <small class="text-muted no-comments">
+                            No comments yet
+                        </small>
                     </div>
 
                 </div>
 
-                <div class="comments-list">
-                    <small class="text-muted no-comments">
-                        No comments yet
-                    </small>
-                </div>
+            </article>
+        `;
 
-            </div>
+                    $("#empty-posts").remove();
 
-        </article>
-    `;
+                    $("#posts-container").prepend(newPost);
 
-                $("#empty-posts").remove();
+                    // Initialize post time formatting if necessary.
 
-                $("#posts-container").prepend(newPost);
+                    toastr.success("Post created successfully");
+                }
+                else {
 
-                // Initialize post time formatting if necessary.
+                    $("#post-content-" + res.postId)
+                        .text(res.content);
 
-                toastr.success("Post created successfully");
-            }
-            else {
+                    const imageElement = $("#post-image-" + res.postId);
+                    const imageContainer = $("#post-image-container-" + res.postId);
 
-                $("#post-content-" + res.postId)
-                    .text(res.content);
+                    if (res.imgName) {
 
-                const imageElement = $("#post-image-" + res.postId);
-                const imageContainer = $("#post-image-container-" + res.postId);
+                        if (imageElement.length === 0) {
+                            imageContainer.html(`
+                                <img
+                                    id="post-image-${res.postId}"
+                                    class="img-fluid rounded"
+                                    src="/Uploads/Posts/${res.imgName}?v=${Date.now()}"
+                                />
+                            `);
+                        } else {
+                            imageElement.attr(
+                                "src",
+                                `/Uploads/Posts/${res.imgName}?v=${Date.now()}`
+                            ).show();
+                        }
 
-                if (res.imgName) {
-
-                    if (imageElement.length === 0) {
-                        imageContainer.html(`
-                            <img
-                                id="post-image-${res.postId}"
-                                class="img-fluid rounded"
-                                src="/Uploads/Posts/${res.imgName}?v=${Date.now()}"
-                            />
-                        `);
                     } else {
-                        imageElement.attr(
-                            "src",
-                            `/Uploads/Posts/${res.imgName}?v=${Date.now()}`
-                        ).show();
+                        imageContainer.empty();
                     }
 
-                } else {
-                    imageContainer.empty();
+                    toastr.success("Post updated successfully");
                 }
 
-                toastr.success("Post updated successfully");
+                bootstrap.Modal
+                    .getOrCreateInstance(
+                        document.getElementById("createStatusModal")
+                    ).hide();
+
+                if (action === "CreatePost") {
+
+                    $("#statusForm")[0].reset();
+
+                    $("#statusForm-PostId").val(0);
+
+                    WegooImageFilter.reset();
+
+                    $("#statusModalTitle").text("Create Status");
+                }
+            },
+
+            error: function (xhr) {
+                toastr.error(
+                    xhr.responseJSON?.message || "Failed to save post"
+                );
+            },
+
+            complete: function () {
+                $("#statusSubmitBtn")
+                    .prop("disabled", false)
+                    .text(action === "CreatePost" ? "Share Status" : "Save Changes");
             }
-
-            bootstrap.Modal
-                .getOrCreateInstance(
-                    document.getElementById("createStatusModal")
-                ).hide();
-
-            if (action === "CreatePost") {
-                $("#statusForm")[0].reset();
-                $("#statusForm-PostId").val(0);
-                $("#RemoveImage").val(false);
-                $("#img-preview").attr("src", "").addClass("d-none");
-                $("#image-actions").addClass("d-none");
-                $("#statusModalTitle").text("Create Status");
-            }
-        },
-
-        error: function (xhr) {
-            toastr.error(
-                xhr.responseJSON?.message || "Failed to save post"
-            );
-        },
-
-        complete: function () {
-            $("#statusSubmitBtn")
-                .prop("disabled", false)
-                .text(action === "CreatePost" ? "Share Status" : "Save Changes");
-        }
+        });
     });
-});
 
-$("#createStatusModal").on("hidden.bs.modal", function () {
+    $("#createStatusModal").on("hidden.bs.modal", function () {
 
-    $("#PostId").val(0);
+        // $("#PostId").val(0);
+        $("#statusForm-PostId").val(0);
 
-    $("#RemoveImage").val(false);
+        $("#RemoveImage").val(false);
 
-    $("#statusText").val("");
+        $("#statusText").val("");
 
-    $("#statusUpload").val("");
+        WegooImageFilter.reset();
 
-    $("#img-preview")
-        .attr("src", "")
-        .addClass("d-none");
+        $("#statusModalTitle")
+            .text("Create Status");
 
-    $("#image-actions")
-        .addClass("d-none");
-
-    $("#statusModalTitle")
-        .text("Create Status");
-
-    $("#statusSubmitBtn")
-        .text("Share Status");
-});
+        $("#statusSubmitBtn")
+            .text("Share Status");
+    });
 
 
 /////////////////////////////////////////////

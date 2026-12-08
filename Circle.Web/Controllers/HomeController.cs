@@ -80,9 +80,7 @@ namespace Wegoo.Web.Controllers
             var homeVm = await FillHomeVM(cancellationToken);
 			return View(homeVm);
 		}
-
-
-
+		
         public IActionResult NotFound() => View("~/Views/Shared/NotFound.cshtml");
 	}
 }
