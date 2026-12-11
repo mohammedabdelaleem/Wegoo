@@ -1,0 +1,82 @@
+@model RolePermissionsVm
+@{
+    ViewData["Title"] = "Permissions: " + Model.Role.Name;
+    var locked = Model.LockedReason is not null;
+    var isAdminRole = Model.Role.Name == DefaultRoles.Admin;
+    var editable = Model.CanManage && !locked;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to roles</a>
+</div>
+
+@if (locked)
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle me-1"></i>@Model.LockedReason</div>
+}
+else if (!Model.CanManage)
+{
+    <div class="alert alert-info"><i class="bi bi-info-circle me-1"></i>You can view this role but you don't have permission to change it.</div>
+}
+
+<form method="post" asp-action="Permissions" asp-route-id="@Model.Role.Id">
+    <div class="row g-3">
+        @for (var m = 0; m < Model.Modules.Count; m++)
+        {
+            var module = Model.Modules[m];
+
+            <div class="col-12 col-md-6 col-xxl-4">
+                <div class="admin-card h-100" data-perm-group>
+                    <div class="admin-card-header">
+                        <span><i class="bi @module.Icon me-2"></i>@module.Title</span>
+                        @if (editable)
+                        {
+                            <button type="button" class="btn btn-sm btn-link p-0" data-toggle-group>Toggle all</button>
+                        }
+                    </div>
+                    <div class="admin-card-body">
+                        @for (var p = 0; p < module.Permissions.Count; p++)
+                        {
+                            var permission = module.Permissions[p];
+                            var inputId = $"perm-{m}-{p}";
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="permissions" value="@permission.Key" id="@inputId"
+                                       checked="@(isAdminRole || Model.Granted.Contains(permission.Key))"
+                                       disabled="@(!editable)" />
+                                <label class="form-check-label" for="@inputId">
+                                    @permission.Label
+                                    @if (p == 0) { <span class="badge text-bg-light border ms-1">sees this menu</span> }
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (editable)
+    {
+        <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Save permissions</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+        <p class="small text-muted mt-3 mb-0">
+            Changes apply within a minute, without the affected users having to sign in again.
+            To see a menu entry a role needs the first permission of that module.
+        </p>
+    }
+</form>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll("[data-toggle-group]").forEach(function (button) {
+            button.addEventListener("click", function () {
+                var boxes = button.closest("[data-perm-group]").querySelectorAll("input[type=checkbox]:not(:disabled)");
+                var allOn = Array.prototype.every.call(boxes, function (b) { return b.checked; });
+                boxes.forEach(function (b) { b.checked = !allOn; });
+            });
+        });
+    </script>
+}

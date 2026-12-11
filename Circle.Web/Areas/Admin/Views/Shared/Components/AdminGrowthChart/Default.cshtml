@@ -1,0 +1,52 @@
+@model Wegoo.Web.Areas.Admin.ViewComponents.GrowthChartVm
+@{
+    var chartId = "growthChart";
+}
+
+<div class="admin-card h-100">
+    <div class="admin-card-header">
+        <span>Activity - last 30 days</span>
+        <small class="text-muted fw-normal">per day</small>
+    </div>
+    <div class="admin-card-body">
+        <div class="chart-box"><canvas id="@chartId" role="img" aria-label="Daily new users, posts, comments and likes for the last 30 days"></canvas></div>
+    </div>
+</div>
+
+<script src="~/lib/chartjs/chart.min.js"></script>
+<script>
+    (function () {
+        var labels = @Json.Serialize(Model.Labels);
+        var series = @Json.Serialize(Model.Series);
+        var colors = ["#4f46e5", "#10b981", "#f59e0b", "#ef4444"];
+
+        new Chart(document.getElementById("@chartId"), {
+            type: "line",
+            data: {
+                labels: labels,
+                datasets: series.map(function (s, i) {
+                    return {
+                        label: s.name,
+                        data: s.data,
+                        borderColor: colors[i % colors.length],
+                        backgroundColor: colors[i % colors.length],
+                        fill: false,
+                        lineTension: 0.3,
+                        pointRadius: 0,
+                        pointHitRadius: 8,
+                        borderWidth: 2
+                    };
+                })
+            },
+            options: {
+                maintainAspectRatio: false,
+                legend: { position: "bottom", labels: { usePointStyle: true } },
+                tooltips: { mode: "index", intersect: false },
+                scales: {
+                    yAxes: [{ ticks: { beginAtZero: true, precision: 0 } }],
+                    xAxes: [{ ticks: { maxTicksLimit: 8, maxRotation: 0 } }]
+                }
+            }
+        });
+    })();
+</script>

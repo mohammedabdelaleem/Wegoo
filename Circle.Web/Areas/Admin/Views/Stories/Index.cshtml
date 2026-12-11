@@ -1,0 +1,52 @@
+@model PagedResult<AdminStoryRowDto>
+@{
+    ViewData["Title"] = "Stories";
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    var canDelete = await AdminPermissions.HasPermissionAsync(User, Perm.StoriesDelete);
+    var includeExpired = ViewBag.IncludeExpired is true;
+}
+
+<form method="get" class="admin-card p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <div class="form-check form-switch mb-0">
+        <input class="form-check-input" type="checkbox" role="switch" id="includeExpired" name="includeExpired" value="true" checked="@includeExpired" onchange="this.form.submit()" />
+        <label class="form-check-label" for="includeExpired">Include expired stories (older than 24h)</label>
+    </div>
+</form>
+
+<div class="admin-card">
+    @if (Model.Items.Count == 0)
+    {
+        <partial name="_Empty" model="@("No stories found.")" />
+    }
+    else
+    {
+        <div class="row g-3 p-3">
+            @foreach (var s in Model.Items)
+            {
+                <div class="col-6 col-md-4 col-xl-3">
+                    <div class="border rounded overflow-hidden h-100">
+                        @if (!string.IsNullOrEmpty(s.ImgName))
+                        {
+                            <img src="~/Uploads/Stories/@s.ImgName" alt="Story by @s.UserName" class="w-100" style="height:180px;object-fit:cover" loading="lazy" />
+                        }
+                        <div class="p-2 small">
+                            <a asp-controller="Users" asp-action="Details" asp-route-id="@s.UserId" class="fw-semibold text-decoration-none text-break">@s.UserName</a>
+                            <div class="text-muted"><partial name="_Time" model="s.CreatedDate" /></div>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                @if (s.IsExpired) { <span class="badge text-bg-secondary">Expired</span> } else { <span class="badge text-bg-success">Live</span> }
+                                @if (canDelete)
+                                {
+                                    <form method="post" asp-action="Delete" asp-route-id="@s.Id" asp-route-returnUrl="@returnUrl"
+                                          data-confirm="Delete this story?" data-confirm-button="Delete">
+                                        <button class="btn btn-sm btn-outline-danger" aria-label="Delete story"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+<partial name="_Pager" model="new PagerVm { Page = Model.Page, TotalPages = Model.TotalPages, TotalCount = Model.TotalCount, PageSize = Model.PageSize }" />

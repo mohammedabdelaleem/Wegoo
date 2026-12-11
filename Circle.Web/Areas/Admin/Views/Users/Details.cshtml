@@ -1,0 +1,177 @@
+@model UserDetailsVm
+@{
+    var u = Model.User;
+    ViewData["Title"] = u.FullName;
+
+    var stats = new (string Label, int Value)[]
+    {
+        ("Posts", u.PostsCount), ("Comments", u.CommentsCount), ("Likes given", u.LikesCount),
+        ("Stories", u.StoriesCount), ("Friends", u.FriendsCount), ("Followers", u.FollowersCount),
+        ("Following", u.FollowingCount), ("Reports made", u.ReportsMade), ("Reports against", u.ReportsAgainst)
+    };
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to users</a>
+</div>
+
+<div class="row g-3">
+
+    @* ===== Profile ===== *@
+    <div class="col-12 col-lg-4">
+        <div class="admin-card text-center p-4 h-100">
+            <img class="user-avatar-lg mb-3" src="~/Uploads/Users/@(string.IsNullOrWhiteSpace(u.ImageName) ? "profile.jpg" : u.ImageName)" alt="" />
+            <h2 class="h5 mb-1">@u.FullName</h2>
+            <div class="text-muted small text-break">@u.Email</div>
+            @if (!string.IsNullOrWhiteSpace(u.PhoneNumber))
+            {
+                <div class="text-muted small">@u.PhoneNumber</div>
+            }
+
+            <div class="mt-3">
+                @foreach (var role in u.Roles)
+                {
+                    <span class="badge @(role == DefaultRoles.Admin ? "text-bg-primary" : "text-bg-light border")">@role</span>
+                }
+            </div>
+
+            <div class="mt-3">
+                @if (u.IsBanned)
+                {
+                    <span class="badge text-bg-danger">Banned @(u.BannedUntil is { } until && until.Year < 9000 ? "until " + until.UtcDateTime.ToString("yyyy-MM-dd HH:mm") + " UTC" : "permanently")</span>
+                }
+                else
+                {
+                    <span class="badge text-bg-success">Active</span>
+                }
+
+                @if (!u.EmailConfirmed)
+                {
+                    <span class="badge text-bg-warning">Email not confirmed</span>
+                }
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(u.Bio))
+            {
+                <p class="mt-3 mb-0 text-muted small text-break">@u.Bio</p>
+            }
+
+            <div class="small text-muted mt-3">Joined <partial name="_Time" model="u.CreatedAt" /></div>
+        </div>
+    </div>
+
+    @* ===== Numbers ===== *@
+    <div class="col-12 col-lg-8">
+        <div class="admin-card h-100">
+            <div class="admin-card-header">Activity</div>
+            <div class="admin-card-body">
+                <div class="row g-3 text-center">
+                    @foreach (var stat in stats)
+                    {
+                        <div class="col-4 col-md-3">
+                            <div class="stat-value">@stat.Value</div>
+                            <div class="stat-label">@stat.Label</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.IsSelf)
+    {
+        <div class="col-12">
+            <div class="alert alert-info mb-0"><i class="bi bi-info-circle me-1"></i>This is your own account. You can't ban, delete or change the roles of yourself from here.</div>
+        </div>
+    }
+    else if (Model.IsAdminAccount && !User.IsInRole(DefaultRoles.Admin))
+    {
+        <div class="col-12">
+            <div class="alert alert-info mb-0"><i class="bi bi-info-circle me-1"></i>This is an administrator. Only another Admin can manage this account.</div>
+        </div>
+    }
+
+    @* ===== Roles ===== *@
+    @if (Model.CanChangeRoles)
+    {
+        <div class="col-12 col-lg-6">
+            <div class="admin-card h-100">
+                <div class="admin-card-header">Roles</div>
+                <form class="admin-card-body" method="post" asp-action="SetRoles" asp-route-id="@u.Id">
+                    @for (var i = 0; i < Model.AssignableRoles.Count; i++)
+                    {
+                        var role = Model.AssignableRoles[i];
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="roles" value="@role" id="@($"role-{i}")" checked="@u.Roles.Contains(role)" />
+                            <label class="form-check-label" for="@($"role-{i}")">@role</label>
+                        </div>
+                    }
+                    <p class="small text-muted">Every user keeps at least the Member role.</p>
+                    <button class="btn btn-primary">Save roles</button>
+                </form>
+            </div>
+        </div>
+    }
+
+    @* ===== Ban ===== *@
+    @if (Model.CanBan)
+    {
+        <div class="col-12 col-lg-6">
+            <div class="admin-card h-100">
+                <div class="admin-card-header">Account status</div>
+                <div class="admin-card-body">
+                    @if (u.IsBanned)
+                    {
+                        <form method="post" asp-action="Unban" asp-route-id="@u.Id" class="mb-3">
+                            <button class="btn btn-success"><i class="bi bi-unlock me-1"></i>Lift the ban</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form method="post" asp-action="Ban" asp-route-id="@u.Id" data-confirm="@($"{u.FullName} will be signed out and won't be able to sign in until the ban ends.")" data-confirm-title="Ban this user?" data-confirm-button="Ban user">
+                            <label class="form-label" for="duration">Ban for</label>
+                            <select class="form-select mb-2" name="duration" id="duration">
+                                <option value="1d">1 day</option>
+                                <option value="7d">7 days</option>
+                                <option value="30d">30 days</option>
+                                <option value="perm">Permanently</option>
+                            </select>
+                            <label class="form-label" for="reason">Reason (kept in the audit log)</label>
+                            <input class="form-control mb-3" name="reason" id="reason" maxlength="300" />
+                            <button class="btn btn-warning"><i class="bi bi-slash-circle me-1"></i>Ban user</button>
+                        </form>
+                    }
+
+                    @if (!u.EmailConfirmed)
+                    {
+                        <hr />
+                        <form method="post" asp-action="ConfirmEmail" asp-route-id="@u.Id">
+                            <button class="btn btn-outline-secondary btn-sm">Mark email as confirmed</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    @* ===== Delete ===== *@
+    @if (Model.CanDelete)
+    {
+        <div class="col-12">
+            <div class="admin-card border-danger-subtle">
+                <div class="admin-card-header text-danger">Danger zone</div>
+                <div class="admin-card-body d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                    <div class="small text-muted">
+                        Deletes the account and everything it owns: posts, comments, likes, stories, friendships and notifications.
+                        This cannot be undone. To keep the content, ban the user instead.
+                    </div>
+                    <form method="post" asp-action="Delete" asp-route-id="@u.Id"
+                          data-confirm="@($"{u.FullName} and ALL of their content will be permanently deleted.")"
+                          data-confirm-title="Delete this account?" data-confirm-button="Delete permanently">
+                        <button class="btn btn-danger"><i class="bi bi-trash me-1"></i>Delete account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

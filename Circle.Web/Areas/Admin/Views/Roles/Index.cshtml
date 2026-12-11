@@ -1,0 +1,73 @@
+@model RolesIndexVm
+@{
+    ViewData["Title"] = "Roles & permissions";
+}
+
+<div class="row g-3">
+    <div class="@(Model.CanManage ? "col-12 col-xl-8" : "col-12")">
+        <div class="admin-card">
+            @if (Model.Roles.Count == 0)
+            {
+                <partial name="_Empty" model="@("No roles yet.")" />
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle admin-table">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th class="text-center">Users</th>
+                                <th class="text-center">Permissions</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var role in Model.Roles)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="fw-semibold">@role.Name</span>
+                                        @if (role.IsDefault) { <span class="badge text-bg-light border ms-1">built-in</span> }
+                                    </td>
+                                    <td class="text-center">
+                                        <a asp-controller="Users" asp-action="Index" asp-route-Role="@role.Name" class="text-decoration-none">@role.UsersCount</a>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (role.Name == DefaultRoles.Admin) { <span class="text-muted">all</span> }
+                                        else { @role.PermissionsCount }
+                                    </td>
+                                    <td class="text-end text-nowrap">
+                                        <a asp-action="Permissions" asp-route-id="@role.Id" class="btn btn-sm btn-outline-primary">Permissions</a>
+                                        @if (Model.CanManage && !role.IsDefault)
+                                        {
+                                            <form method="post" asp-action="Delete" asp-route-id="@role.Id" class="d-inline"
+                                                  data-confirm="@($"Delete the role \"{role.Name}\"?")" data-confirm-button="Delete role">
+                                                <button class="btn btn-sm btn-outline-danger" aria-label="Delete role @role.Name"><i class="bi bi-trash"></i></button>
+                                            </form>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (Model.CanManage)
+    {
+        <div class="col-12 col-xl-4">
+            <div class="admin-card">
+                <div class="admin-card-header">New role</div>
+                <form class="admin-card-body" method="post" asp-action="Create">
+                    <label class="form-label" for="roleName">Name</label>
+                    <input class="form-control mb-2" id="roleName" name="name" maxlength="50" required placeholder="e.g. Moderator" />
+                    <p class="small text-muted">After creating it, choose what the role can do. A role with at least one permission can sign in to this admin panel.</p>
+                    <button class="btn btn-primary">Create role</button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

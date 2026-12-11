@@ -1,32 +1,28 @@
-﻿using Mapster;
-using Microsoft.AspNetCore.Authorization;
-using System.Threading.Tasks;
-using Wegoo.Application.Interfaces;
-using Wegoo.Utilities.Extensions;
-using Wegoo.Web.ViewModels.Admin;
+using Wegoo.Web.Areas.Admin.Infrastructure;
 
+namespace Wegoo.Web.Areas.Admin.Controllers;
 
-
-namespace Wegoo.Mvc.Areas.Admin.Controllers;
-
-[Area(DefaultRoles.Admin)]
-[Authorize(Roles = DefaultRoles.Admin)]
 public class HomeController(
-	IAdminDashboardService dashboardService) : Controller
+    IAdminModuleRegistry registry,
+    IAdminPermissionService permissionService) : AdminControllerBase
 {
-    private readonly IAdminDashboardService _dashboardService = dashboardService;
+    private readonly IAdminModuleRegistry _registry = registry;
+    private readonly IAdminPermissionService _permissionService = permissionService;
 
-	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
-	{
-        var dto = await _dashboardService
-            .GetDashboardAsync(cancellationToken);
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
+    {
+        // staff without the dashboard permission land on the first page they are allowed to use
+        if (!await _permissionService.HasPermissionAsync(User, Perm.DashboardView, cancellationToken))
+        {
+            var menu = await _registry.GetMenuAsync(User, cancellationToken);
+            var first = menu.SelectMany(s => s.Entries).FirstOrDefault();
 
-        return View(dto.Adapt<HomeAdminVM>());
+            return first is null
+                ? Forbid()
+                : RedirectToAction("Index", first.Controller);
+        }
+
+        var widgets = await _registry.GetWidgetsAsync(User, cancellationToken);
+        return View(widgets);
     }
-
-	public IActionResult Error()
-	{
-		return View();
-	}
-
 }

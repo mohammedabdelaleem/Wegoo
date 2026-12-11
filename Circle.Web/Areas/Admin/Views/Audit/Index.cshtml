@@ -1,0 +1,54 @@
+@model AuditIndexVm
+@{
+    ViewData["Title"] = "Audit log";
+    var f = Model.Filter;
+}
+
+<form method="get" class="admin-card p-3 mb-3">
+    <div class="row g-2">
+        <div class="col-6 col-md-3">
+            <select name="Module" class="form-select" aria-label="Module">
+                <option value="">All modules</option>
+                @foreach (var m in Model.Modules)
+                {
+                    <option value="@m" selected="@(f.Module == m)">@m</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-3"><input name="Actor" value="@f.Actor" class="form-control" placeholder="Admin name" aria-label="Admin name" /></div>
+        <div class="col-6 col-md-2"><input type="date" name="From" value="@(f.From?.ToString("yyyy-MM-dd"))" class="form-control" aria-label="From date" /></div>
+        <div class="col-6 col-md-2"><input type="date" name="To" value="@(f.To?.ToString("yyyy-MM-dd"))" class="form-control" aria-label="To date" /></div>
+        <div class="col-12 col-md-2 d-grid"><button class="btn btn-primary">Filter</button></div>
+    </div>
+</form>
+
+<div class="admin-card">
+    @if (Model.Result.Items.Count == 0)
+    {
+        <partial name="_Empty" model="@("No entries.")" />
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle admin-table mb-0">
+                <thead>
+                    <tr><th>When</th><th>Admin</th><th>Module</th><th>Action</th><th class="d-none d-lg-table-cell">Details</th><th class="d-none d-xl-table-cell">IP</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var e in Model.Result.Items)
+                    {
+                        <tr>
+                            <td class="text-nowrap small"><partial name="_Time" model="e.CreatedAt" /></td>
+                            <td>@e.ActorName</td>
+                            <td><span class="badge text-bg-light border">@e.Module</span></td>
+                            <td>@e.Action@(string.IsNullOrEmpty(e.EntityId) ? "" : " #" + e.EntityId)</td>
+                            <td class="d-none d-lg-table-cell small text-break">@e.Details</td>
+                            <td class="d-none d-xl-table-cell small text-muted">@e.IpAddress</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+<partial name="_Pager" model="new PagerVm { Page = Model.Result.Page, TotalPages = Model.Result.TotalPages, TotalCount = Model.Result.TotalCount, PageSize = Model.Result.PageSize }" />

@@ -1,0 +1,83 @@
+@model AdminPostDetailsDto
+@{
+    ViewData["Title"] = "Post #" + Model.Post.Id;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to posts</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-7">
+        <partial name="_PostCard" model="Model.Post" />
+
+        <div class="admin-card mt-3">
+            <div class="admin-card-header">Comments (@Model.Post.CommentsCount)</div>
+            @if (Model.Comments.Count == 0)
+            {
+                <partial name="_Empty" model="@("No comments.")" />
+            }
+            <div class="list-group list-group-flush">
+                @foreach (var comment in Model.Comments)
+                {
+                    <div class="list-group-item d-flex justify-content-between gap-3">
+                        <div class="min-w-0">
+                            <div class="small"><strong>@comment.UserName</strong> <span class="text-muted"><partial name="_Time" model="comment.CreatedDate" /></span></div>
+                            <div class="text-break">@comment.Content</div>
+                        </div>
+                        <form method="post" asp-controller="Comments" asp-action="Delete" asp-route-id="@comment.Id" asp-route-returnUrl="@returnUrl"
+                              data-confirm="Delete this comment?" data-confirm-button="Delete">
+                            <button class="btn btn-sm btn-outline-danger" aria-label="Delete comment"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <div class="admin-card">
+            <div class="admin-card-header">Moderation</div>
+            <div class="admin-card-body d-grid gap-2">
+                @if (Model.Post.IsDeleted)
+                {
+                    <form method="post" asp-action="Restore" asp-route-id="@Model.Post.Id">
+                        <button class="btn btn-success w-100"><i class="bi bi-arrow-counterclockwise me-1"></i>Restore post</button>
+                    </form>
+                }
+                else
+                {
+                    <form method="post" asp-action="Delete" asp-route-id="@Model.Post.Id"
+                          data-confirm="The post disappears from the site. You can restore it later." data-confirm-button="Delete post">
+                        <button class="btn btn-danger w-100"><i class="bi bi-trash me-1"></i>Delete post</button>
+                    </form>
+
+                    <form method="post" asp-action="SetPrivate" asp-route-id="@Model.Post.Id">
+                        <input type="hidden" name="isPrivate" value="@((!Model.Post.IsPrivate).ToString().ToLowerInvariant())" />
+                        <button class="btn btn-outline-warning w-100">
+                            <i class="bi @(Model.Post.IsPrivate ? "bi-unlock" : "bi-lock") me-1"></i>@(Model.Post.IsPrivate ? "Make public" : "Make private")
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        <div class="admin-card mt-3">
+            <div class="admin-card-header">Open reports (@Model.Reports.Count)</div>
+            @if (Model.Reports.Count == 0)
+            {
+                <partial name="_Empty" model="@("No open reports.")" />
+            }
+            <div class="list-group list-group-flush">
+                @foreach (var report in Model.Reports)
+                {
+                    <div class="list-group-item">
+                        <div class="small"><strong>@report.ReporterName</strong> <span class="text-muted"><partial name="_Time" model="report.ReportedAt" /></span></div>
+                        <div class="text-break">@report.Reason</div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

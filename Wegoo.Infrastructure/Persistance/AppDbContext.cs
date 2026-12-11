@@ -23,6 +23,10 @@ namespace Wegoo.Infrastructure.Persistance
 
         public DbSet<ApplicationUser> Users { get; set; }
         public DbSet<Follow> Follows { get; set; }
+
+        // admin panel
+        public DbSet<AuditLog> AuditLogs { get; set; }
+        public DbSet<SiteSetting> SiteSettings { get; set; }
         public DbSet<Notification> Notifications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)

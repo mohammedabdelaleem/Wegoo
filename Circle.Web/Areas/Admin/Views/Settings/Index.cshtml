@@ -1,0 +1,67 @@
+@model SettingsVm
+@{
+    ViewData["Title"] = "Settings";
+    var disabled = !Model.CanManage;
+    string ValueOf(AdminSettingDefinition d) =>
+        Model.Values.TryGetValue(d.Key, out var v) && v is not null ? v : d.DefaultValue;
+    var n = 0;
+}
+
+@if (Model.Groups.Count == 0)
+{
+    <div class="admin-card"><partial name="_Empty" model="@("No settings are declared yet. Modules can add their own.")" /></div>
+}
+else
+{
+    <form method="post">
+        @foreach (var group in Model.Groups)
+        {
+            <div class="admin-card mb-3">
+                <div class="admin-card-header">@group.Title</div>
+                <div class="admin-card-body">
+                    @foreach (var d in group.Items)
+                    {
+                        var id = $"setting-{n++}";
+                        var name = "setting:" + d.Key;
+                        var value = ValueOf(d);
+
+                        <div class="mb-3">
+                            @if (d.Kind == SettingKind.Toggle)
+                            {
+                                <input type="hidden" name="@name" value="false" />
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="@id" name="@name" value="true"
+                                           checked="@(value == "true")" disabled="@disabled" />
+                                    <label class="form-check-label" for="@id">@d.Label</label>
+                                </div>
+                            }
+                            else
+                            {
+                                <label class="form-label" for="@id">@d.Label</label>
+                                @if (d.Kind == SettingKind.TextArea)
+                                {
+                                    <textarea class="form-control" id="@id" name="@name" rows="3" disabled="@disabled">@value</textarea>
+                                }
+                                else
+                                {
+                                    <input class="form-control" id="@id" name="@name" value="@value" disabled="@disabled"
+                                           type="@(d.Kind == SettingKind.Number ? "number" : "text")" />
+                                }
+                            }
+                            @if (!string.IsNullOrEmpty(d.Help)) { <div class="form-text">@d.Help</div> }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.CanManage)
+        {
+            <button class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Save settings</button>
+        }
+        else
+        {
+            <div class="alert alert-info mb-0">You can view settings but not change them.</div>
+        }
+    </form>
+}
