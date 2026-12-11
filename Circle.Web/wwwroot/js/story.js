@@ -42,118 +42,159 @@ if (track && next && prev) {
 }
 
 
-
 // ==========================
-//  IMAGE PREVIEW
+// IMAGE PREVIEW
 // ==========================
 
 $("#storyUpload").on("change", function () {
 
-  const file = this.files[0];
+    const file = this.files[0];
 
-  if (!file) return;
+    if (!file) return;
 
-  if (!file.type.startsWith("image")) {
-    alert("Only images are allowed");
-    $(this).val('');
-    return;
-  }
+    if (!file.type.startsWith("image")) {
+        alert("Only images are allowed");
+        $(this).val('');
+        return;
+    }
 
-  const reader = new FileReader();
+    const reader = new FileReader();
 
-  reader.onload = function (e) {
-    $("#preview")
-      .attr("src", e.target.result)
-      .removeClass("d-none");
-  };
+    reader.onload = function (e) {
+        $("#preview")
+            .attr("src", e.target.result)
+            .removeClass("d-none");
+    };
 
-  reader.readAsDataURL(file);
+    reader.readAsDataURL(file);
+});
+
+// ========================================
+// STORY SUBMIT BUTTON VISIBILITY
+// ========================================
+
+function toggleStorySubmitButton() {
+
+    const hasImage = $("#storyUpload")[0].files.length > 0;
+
+    $("#storySubmitBtn").toggleClass(
+        "d-none",
+        !hasImage
+    );
+}
+
+
+// Listen only to Story image changes
+document.addEventListener("imageChanged", function (e) {
+
+    if (e.detail.inputId === "storyUpload") {
+        toggleStorySubmitButton();
+    }
+
 });
 
 
-
-// ==========================
-//  CREATE STORY (AJAX)
-// ==========================
-
-
-//$("#story-form").on("submit", ...)
-//If form is rendered AFTER JS loads → handler fails silently.
+// ========================================
+// CREATE STORY (AJAX)
+// ========================================
 
 $(document).on("submit", "#story-form", function (e) {
 
-  //console.log("SUBMIT FIRED");
+    e.preventDefault();
 
-  e.preventDefault();
+    const form = this;
+    const formData = new FormData(form);
 
-  const form = $(this);
-  const formData = new FormData(this);
-  const btn = form.find("button[type='submit']");
+    const btn = $("#storySubmitBtn");
 
-  formData.append(
-    "__RequestVerificationToken",
-    $('input[name="__RequestVerificationToken"]').val()
-  );
+    // Validate selected image
+    const selectedFile = $("#storyUpload")[0].files[0];
 
-  btn.prop("disabled", true).text("Uploading...");
-
-  $.ajax({
-    url: "/Story/CreateStory",
-    type: "POST",
-    data: formData,
-    processData: false,
-    contentType: false,
-
-    success: function (newStory) {
-
-      //console.log("SUCCESS RESPONSE:", newStory);
-
-      const $newStory = $(newStory).filter(".story");
-      //console.log("$newStory = ", $newStory);
-      // filter check the html comming is the outer wrapper has the class named story , if not it will be empty.
-      // find is super , it search for the outer wrapper and inside it untill the last child
-
-
-      const addStory = $(".add-story");
-
-      //$newStory.hide();
-      //addStory.after($newStory);
-      //$html.fadeIn(300);
-
-
-      const userId = $newStory.data("userid");
-
-      let existing = $(`.story[data-userid='${userId}']`);
-
-      if (existing.length > 0) {
-        // user already has story → replace
-        existing.replaceWith($newStory);
-      } else {
-
-        //display: none → opacity: 0 → opacity: 1
-        $newStory.hide().insertAfter(addStory).fadeIn(300);
-      }
-
-      btn.prop("disabled", false).text("Share Story");
-
-
-      // Reset form
-      $("#storyUpload").val('');
-      $("#preview").attr("src", "").addClass("d-none");
-
-      btn.prop("disabled", false).text("Share Story");
-
-      const modalEl = document.getElementById('createStoryModal');
-      let modal = bootstrap.Modal.getInstance(modalEl);
-      if (!modal) modal = new bootstrap.Modal(modalEl);
-      modal.hide();
-    },
-
-    error: function (err) {
-      console.log("ERROR:", err);
-      btn.prop("disabled", false).text("Share Story");
+    if (!WegooImageFilter.story.validateImage(selectedFile)) {
+        return;
     }
-  });
+
+    // Story requires an image
+    if (!selectedFile) {
+        return;
+    }
+
+    // Append antiforgery token only if not already included
+    const token = $('input[name="__RequestVerificationToken"]').first().val();
+
+    if (token && !formData.has("__RequestVerificationToken")) {
+        formData.append("__RequestVerificationToken", token);
+    }
+
+    btn.prop("disabled", true).text("Uploading...");
+
+    $.ajax({
+        url: "/Story/CreateStory",
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+
+        success: function (newStory) {
+
+            const $newStory = $(newStory).filter(".story");
+
+            const addStory = $(".add-story");
+
+            const userId = $newStory.data("userid");
+
+            let existing = $(`.story[data-userid='${userId}']`);
+
+            if (existing.length > 0) {
+
+                // User already has a story -> replace it
+                existing.replaceWith($newStory);
+
+            } else {
+
+                // Add new story
+                $newStory.hide()
+                    .insertAfter(addStory)
+                    .fadeIn(300);
+            }
+
+            toastr.success("Story created successfully");
+
+            // Reset form and image filter
+            form.reset();
+
+            WegooImageFilter.story.reset();
+
+            toggleStorySubmitButton();
+
+            // Close modal
+            const modalEl = document.getElementById("createStoryModal");
+
+            const modal = bootstrap.Modal.getInstance(modalEl);
+
+            if (modal) {
+                modal.hide();
+            }
+        },
+
+        error: function (xhr) {
+
+            console.error("Story upload error:", xhr);
+
+            toastr.error(
+                xhr.responseJSON?.message || "Failed to upload story."
+            );
+        },
+
+        complete: function () {
+
+            btn.prop("disabled", false)
+                .text("Share Story");
+
+            toggleStorySubmitButton();
+        }
+    });
+
 });
 
 
@@ -212,6 +253,23 @@ $(document).on("click", ".user-story", function (e) {
 
 });
 
+// ========================================
+// RESET STORY MODAL
+// ========================================
+
+$("#createStoryModal").on("hidden.bs.modal", function () {
+
+    $("#story-form")[0].reset();
+
+    WegooImageFilter.story.reset();
+
+    $("#storySubmitBtn")
+        .prop("disabled", false)
+        .text("Share Story");
+
+    toggleStorySubmitButton();
+
+});
 /*
   offsetWidth : Visible width of the element (including padding + border)
           “What I can SEE on the screen”

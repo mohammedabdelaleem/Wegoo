@@ -6,9 +6,9 @@
     <meta name="description" content="Wegoo - connect with friends, share posts and stories." />
     <meta name="theme-color" content="#f8f9fa" />
     <title>@ViewData["Title"] - Wegoo - Social Media App</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link href="~/lib/bootstrap/dist/css/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-
+    
+   <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
 
     @* fontawsome *@
     <link rel="stylesheet" href="~/css/externalfiles/fontawesome.all.min.css">
@@ -44,8 +44,7 @@
 
 
    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script> 
-
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @* <script type="importmap"></script> *@
@@ -69,6 +68,8 @@
         
     <script src="~/js/imageFilter.js"></script>
     <script src="~/js/PostActions.js"></script>
+    <script src="~/js/story.js" asp-append-version="true"></script>
+    <script src="~/js/post.js"></script>
 
 
     @await RenderSectionAsync("Scripts", required: false)

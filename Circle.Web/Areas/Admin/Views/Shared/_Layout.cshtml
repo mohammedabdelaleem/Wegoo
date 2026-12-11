@@ -18,9 +18,16 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>@title - Wegoo Admin</title>
 
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap-icons/bootstrap-icons.min.css" />
-    <link rel="stylesheet" href="~/css/externalfiles/sweetalert2.css" />
+
+<link rel="stylesheet"
+      href="~/lib/bootstrap/css/bootstrap.min.css"
+      asp-append-version="true" />
+
+<link rel="stylesheet"
+      href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css"
+      asp-append-version="true" />
+
+          <link rel="stylesheet" href="~/css/externalfiles/sweetalert2.css" />
     <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -111,8 +118,9 @@
         </div>
     </div>
 
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/externalfiles/sweetalert2.all.min.js"></script>
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/externalfiles/sweetalert2.all.min.js"></script>
     <script src="~/js/admin.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

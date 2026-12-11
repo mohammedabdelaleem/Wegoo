@@ -1,59 +1,82 @@
-﻿
+﻿<!-- Create Story Modal -->
 <div class="modal fade" id="createStoryModal" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered">
-		<div class="modal-content p-2">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content p-2">
 
-			<div class="modal-header border-0">
-				<h5 class="modal-title fw-bold">Create Story</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-			</div>
+            <div class="modal-header border-0">
+                <h5 class="modal-title fw-bold">Create Story</h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
 
-			<form id="story-form" enctype="multipart/form-data">
-				<div class="modal-body text-center">
+            <form id="story-form" enctype="multipart/form-data">
 
-					<!-- Upload Area -->
-					<label for="storyUpload" class="upload-box border border-2 bor mb-1">
-						<i class="fa-solid fa-cloud-arrow-up fs-2 mb-2"></i>
-						<strong class="mb-0">Click to upload</strong>
-						<small class="text-muted">Image only</small>
-					</label>
+                <div class="modal-body text-center">
 
-					<div style="text-align:left;padding-left:5px ">
-						<p class="text-muted "> <i style="color:#538D69;font-size:18px !important" class="fa-regular fa-clock"></i> Story Will Be Available Up To 24 hours</p>
-					</div>
+                    <!-- Upload Area -->
+                    <label for="storyUpload"
+                           class="upload-box border border-2 rounded p-2">
+                        <i class="fa-solid fa-cloud-arrow-up fs-2 mb-2"></i>
+                        <strong class="mb-0">Click to upload</strong>
+                        <small class="text-muted">Image only</small>
+                    </label>
 
-					<input type="file" name="Image" id="storyUpload" hidden />
+                    <div style="text-align:left;padding-left:5px">
+                        <p class="text-muted">
+                            <i style="color:#538D69;font-size:18px !important"
+                               class="fa-regular fa-clock"></i>
+                            Story Will Be Available Up To 24 hours
+                        </p>
+                    </div>
 
-					<!-- Preview -->
-					<img id="preview" class="img-fluid mt-3 d-none rounded" />
+                    <input type="file"
+                           name="Image"
+                           id="storyUpload"
+                           hidden
+                           accept=".jpg,.jpeg,.png,.avif,.heic" />
 
-				</div>
+                    <!-- Image Error -->
+                    <div id="story-image-error"
+                         class="text-danger small mt-2 d-none">
+                    </div>
 
-				<!-- Footer -->
-				<div class="modal-footer border-0">
-					<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-					<button type="submit" class="btn btn-primary">Share Story</button>
-				</div>
-			</form>
-		</div>
-	</div>
-</div>
+                    <!-- Preview -->
+                    <img id="story-preview"
+                         class="img-fluid mt-3 d-none rounded"
+                         style="max-height:300px;" />
 
+                    <!-- Remove Image -->
+                    <div id="story-image-actions" class="mt-2 d-none">
+                        <button type="button"
+                                id="remove-story-image"
+                                class="btn btn-sm btn-outline-danger">
+                            Remove Image
+                        </button>
+                    </div>
 
+                </div>
 
-<!-- All Stories Modal -->
-<div class="modal fade" id="allStoriesModal" tabindex="-1">
-	<div class="modal-dialog modal-dialog-centered">
-		<div class="modal-content">
-			<div class="modal-header">
-				<h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-			</div>
-			<div class="modal-body">
-				  
+                <!-- Footer -->
+                <div class="modal-footer border-0">
 
-			</div>
-			
-		</div>
-	</div>
+                    <button type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            id="storySubmitBtn"
+                            class="btn btn-primary d-none">
+                        Share Story
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
 </div>

@@ -39,7 +39,7 @@
                 $("#statusSubmitBtn")
                     .text("Save Changes");
 
-                WegooImageFilter.setExistingImage(
+                WegooImageFilter.post.setExistingImage(
                     post.imgName
                         ? `/Uploads/Posts/${encodeURIComponent(post.imgName)}`
                         : null
@@ -47,6 +47,44 @@
             }
         });
     });
+
+
+
+/// hide share status till content or image entered
+$(document).ready(function () {
+
+    const $statusText = $("#statusText");
+    const $statusUpload = $("#statusUpload");
+    const $submitBtn = $("#statusSubmitBtn");
+
+    function toggleSubmitButton() {
+
+        const hasContent = $statusText.val().trim().length > 0;
+        const hasImage = $statusUpload[0].files.length > 0;
+
+        $submitBtn.toggleClass(
+            "d-none",
+            !hasContent && !hasImage
+        );
+    }
+
+    // Text changes
+    $statusText.on("input", toggleSubmitButton);
+
+    // Image selection
+    $statusUpload.on("change", toggleSubmitButton);
+
+    // Image removal
+    $(document).on("imageChanged", toggleSubmitButton);
+
+    // Initial state
+    toggleSubmitButton();
+
+    document.addEventListener("imageChanged", toggleSubmitButton);
+
+});
+
+////////
 
 
 
@@ -58,11 +96,11 @@
         // Validate image before AJAX submission.
         const selectedFile = $("#statusUpload")[0].files[0];
 
-        if (!WegooImageFilter.validateImage(selectedFile)) {
+        if (!WegooImageFilter.post.validateImage(selectedFile)) {
             return;
-        }
+        }   
 
-        WegooImageFilter.clearImageError();
+        WegooImageFilter.clearImageError();//////////////
 
 
 
@@ -376,7 +414,7 @@
 
                     $("#statusForm-PostId").val(0);
 
-                    WegooImageFilter.reset();
+                    WegooImageFilter.post.reset();
 
                     $("#statusModalTitle").text("Create Status");
                 }
@@ -405,7 +443,7 @@
 
         $("#statusText").val("");
 
-        WegooImageFilter.reset();
+        WegooImageFilter.post.reset();
 
         $("#statusModalTitle")
             .text("Create Status");

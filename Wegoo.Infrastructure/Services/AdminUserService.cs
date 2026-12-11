@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using Wegoo.Domain.DTOs.Admin;
+using Wegoo.Utilities.Extensions;
 
 namespace Wegoo.Infrastructure.Services;
 
