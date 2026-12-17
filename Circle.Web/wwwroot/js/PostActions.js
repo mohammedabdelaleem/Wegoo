@@ -100,8 +100,6 @@ $(document).ready(function () {
             return;
         }   
 
-        WegooImageFilter.clearImageError();//////////////
-
 
 
 
