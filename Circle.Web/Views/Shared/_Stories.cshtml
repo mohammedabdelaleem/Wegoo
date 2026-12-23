@@ -1,6 +1,15 @@
 ﻿@model List<UserStoriesVM>
 
-@foreach (var vm in Model)
+@{
+    // The signed-in user's story always comes first (right after "Add Story").
+    // OrderBy is stable, so the other users keep their existing relative order.
+    var currentUserId = User.GetUserId();
+    var orderedStories = Model
+        .OrderBy(vm => vm.UserId == currentUserId ? 0 : 1)
+        .ToList();
+}
+
+@foreach (var vm in orderedStories)
 {
     var latestStory = vm.Stories
         .OrderByDescending(s => s.CreatedDate)

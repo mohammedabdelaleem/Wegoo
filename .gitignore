@@ -361,3 +361,91 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# =============================================================================
+# Wegoo project rules
+# The Visual Studio template above is kept unchanged. It already covers bin/,
+# obj/, .vs/, *.user, *.suo, *.userosscache, *.sln.docstates, *.[Cc]ache,
+# TestResults, BenchmarkDotNet.Artifacts/, publish/, node_modules/, *.log,
+# [Ll]ogs/, *.tmp and *.pfx. The rules below add what it does not cover.
+# =============================================================================
+
+# --- IDE / editor (Rider, VS Code, Claude Code local settings) ---------------
+.idea/
+*.sln.iml
+.vscode/
+.claude/settings.local.json
+
+# --- Operating system files -------------------------------------------------
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- Node / frontend tooling (generated, reproducible output only) ----------
+# Not a global "dist/" rule: wwwroot/lib/**/dist and wwwroot/Admin/vendors/**/dist
+# are vendored client libraries the application serves at runtime.
+/dist/
+coverage/
+.npm/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Runtime uploads (user and demo content written by FileService) ---------
+# FileService creates these folders on first upload, so no .gitkeep is needed.
+# Files that were already tracked stay tracked until removed from the index.
+Circle.Web/wwwroot/Uploads/Posts/**
+!Circle.Web/wwwroot/Uploads/Posts/.gitkeep
+Circle.Web/wwwroot/Uploads/Stories/**
+!Circle.Web/wwwroot/Uploads/Stories/.gitkeep
+# Registration preview images (AuthController -> "Temp")
+Circle.Web/wwwroot/Uploads/Temp/**
+!Circle.Web/wwwroot/Uploads/Temp/.gitkeep
+# Uploaded profile pictures use GUID file names. Named defaults such as
+# profile.jpg, x.png, admin.png and 1.jpg-15.jpg stay visible to Git.
+Circle.Web/wwwroot/Uploads/Users/????????-????-????-????-????????????.*
+# Uploads/Website, Uploads/auth and Uploads/images are static site assets: not ignored.
+
+# --- Environment files and secrets -----------------------------------------
+.env
+.env.*
+*.env
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+appsettings.Development.local.json
+secrets.json
+*.pem
+*.key
+*.p12
+# appsettings.json / appsettings.Development.json stay tracked: they hold no
+# secrets. Put real values in user secrets or environment variables.
+
+# --- Logs, temporary files and local diagnostics ----------------------------
+*.bak
+*.old
+*.orig
+*.swp
+*.dmp
+*.nettrace
+*.gcdump
+*.diagsession
+
+# --- Internal documentation (kept local, not published) ---------------------
+# Internal security review and session handover notes
+docs/architecture/SECURITY_REVIEW.md
+docs/session-reports/
+# Reports that contain internal defect notes
+docs/testing/Wegoo_Environment_Analysis.md
+docs/testing/Wegoo_Feature_Verification_Report.md
+# Raw test manifest (internal probe results)
+docs/testing/demo-data-manifest.json
+# Unsanitized test screenshots (public, sanitized copies live in docs/screenshots/)
+docs/testing/screenshots/
+# Local test tooling: machine-specific paths, run logs and a browser profile
+# that contains session cookies
+docs/testing/scripts/

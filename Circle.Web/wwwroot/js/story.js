@@ -143,20 +143,14 @@ $(document).on("submit", "#story-form", function (e) {
 
             const userId = $newStory.data("userid");
 
-            let existing = $(`.story[data-userid='${userId}']`);
+            // Remove the user's previous card (wherever it was) so the
+            // updated story is never duplicated and always sits right
+            // after "Add Story".
+            $(`.user-story[data-userid='${userId}']`).remove();
 
-            if (existing.length > 0) {
-
-                // User already has a story -> replace it
-                existing.replaceWith($newStory);
-
-            } else {
-
-                // Add new story
-                $newStory.hide()
-                    .insertAfter(addStory)
-                    .fadeIn(300);
-            }
+            $newStory.hide()
+                .insertAfter(addStory)
+                .fadeIn(300);
 
             toastr.success("Story created successfully");
 
