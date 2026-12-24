@@ -16,6 +16,11 @@
 
         <partial name="_FavouritePosts" model="@Model" />
 
+        @* post details / report / edit modals used by PostActions.js and notifications.js *@
+        <partial name="_Modals" />
+
+        @Html.AntiForgeryToken()
+
     </div>
 
 
@@ -41,6 +46,7 @@
     @* <script src="~/js/PostActions.js"></script> *@
 
     <script src="~/js/deleteItem.js"></script>
-
+    <script src="~/js/friendship.js"></script>
+    <script src="~/js/favourites.js" asp-append-version="true"></script>
 
 }

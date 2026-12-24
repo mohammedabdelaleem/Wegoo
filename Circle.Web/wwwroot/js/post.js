@@ -3,6 +3,9 @@
   const input = document.getElementById("statusUpload");
   const preview = document.getElementById("img-preview");
 
+  // pages without the create-post modal (Friends, Settings, ...)
+  if (!input || !preview) return;
+
   let lastFile = null;
   let currentUrl = null;
 

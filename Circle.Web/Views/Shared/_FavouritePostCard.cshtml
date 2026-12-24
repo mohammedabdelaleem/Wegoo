@@ -1,32 +1,72 @@
 ﻿@model PostFavouriteCreationVM
 
-@* todo : on click go to the post  / open the post modal *@
-<div class="saved-post-card d-flex align-items-center gap-3 p-2">
+@{
+    var post = Model.Post;
+    var hasImage = !string.IsNullOrWhiteSpace(post.ImgName);
+    const string isoFormat = "yyyy-MM-ddTHH:mm:ss.fffZ";
+}
 
-    <!--  Thumbnail -->
-    <div class="thumb">
-        <img src="~/Uploads/Posts/@Model.Post.ImgName"
-             onerror="this.src='/Uploads/Users/@(Model.Post.User.ImageName)'"
-             alt="post image" />
+@* The id is favourite-{id}, not post-{id}: the details modal renders its own #post-{id} *@
+<article class="fav-card" id="favourite-@post.Id" data-favourite-postid="@post.Id">
+
+    <!-- HEADER : author + remove -->
+    <div class="fav-card-header">
+
+        <a asp-controller="User" asp-action="Details" asp-route-userId="@post.UserId" class="fav-card-author">
+            <img src="~/Uploads/Users/@(post.User.ImageName ?? "x.png")" alt="" />
+            <span class="fav-card-author-text">
+                <span class="fav-card-name">@post.User.FullName</span>
+                <small class="post-time" data-time="@post.CreatedDate.ToString(isoFormat)"></small>
+            </span>
+        </a>
+
+        @* PostActions.js toggles every .fav-btn, favourites.js forwards the button click to the icon *@
+        <button type="button" class="fav-card-remove"
+                title="Remove from favourites"
+                aria-label="Remove @post.User.FullName's post from favourites">
+            <i class="fa-solid fa-bookmark fav-btn" data-postid="@post.Id" data-postuserid="@post.UserId"></i>
+        </button>
     </div>
 
-    <!--  Content -->
-    <div class="content flex-grow-1">
+    <!-- BODY : opens the post -->
+    <div class="fav-card-body post-clickable" data-postid="@post.Id">
 
-        @if (!string.IsNullOrEmpty(Model.Post.Content))
+        @if (!string.IsNullOrWhiteSpace(post.Content))
         {
-            <p class="post-text mb-1">
-                @(Model.Post.Content.Length > 40
-                            ? Model.Post.Content.Substring(0, 40) + "..."
-                            : Model.Post.Content)
-            </p>
+            <p class="fav-card-text" dir="auto">@post.Content</p>
+        }
+        else if (!hasImage)
+        {
+            <p class="fav-card-text text-muted">This post has no content.</p>
         }
 
-        <small class="text-muted">
-            Saved from <strong>@Model.Post.User.FullName</strong> • 
-            <span class="post-time" data-time="@Model.FavouriteTime.ToString("yyyy-MM-ddTHH:mm:ss.fffZ")"></span>
-        </small>
-
+        @if (hasImage)
+        {
+            <div class="fav-card-media">
+                <img src="~/Uploads/Posts/@post.ImgName" alt="Photo shared by @post.User.FullName" loading="lazy"
+                     onerror="this.parentNode.classList.add('is-missing')" />
+            </div>
+        }
     </div>
 
-</div>
+    <!-- FOOTER : engagement + open -->
+    <footer class="fav-card-footer">
+
+        <div class="fav-card-stats">
+            <span title="Likes">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                @Model.LikesCount<span class="visually-hidden"> likes</span>
+            </span>
+            <span title="Comments">
+                <i class="fa-regular fa-comment-dots" aria-hidden="true"></i>
+                @Model.CommentsCount<span class="visually-hidden"> comments</span>
+            </span>
+            <span class="fav-card-saved">
+                Saved <span class="post-time" data-time="@Model.FavouriteTime.ToString(isoFormat)"></span>
+            </span>
+        </div>
+
+        <button type="button" class="fav-card-open post-clickable" data-postid="@post.Id">View post</button>
+    </footer>
+
+</article>

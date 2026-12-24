@@ -57,6 +57,9 @@ $(document).ready(function () {
     const $statusUpload = $("#statusUpload");
     const $submitBtn = $("#statusSubmitBtn");
 
+    // pages without the create-post modal (Friends, Settings, ...)
+    if (!$statusText.length || !$statusUpload.length) return;
+
     function toggleSubmitButton() {
 
         const hasContent = $statusText.val().trim().length > 0;

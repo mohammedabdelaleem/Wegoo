@@ -185,6 +185,26 @@ header {
         padding-inline: 0;
     }
 
+    /* Favourite cards: the photo goes full width under the text */
+    .fav-card {
+        padding: 14px;
+    }
+
+    .fav-card-body {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .fav-card-text {
+        width: 100%;
+        flex: none;
+    }
+
+    .fav-card-media {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
     /* Friends grid: two compact columns instead of one huge card per row */
     .friends-grid {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

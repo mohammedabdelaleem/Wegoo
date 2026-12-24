@@ -25,11 +25,18 @@ public class PostService(
     {
         var userFavourites = await _context.Favourites
                 .AsNoTracking()
-                .Where(x => x.UserId == userId && !x.Post.IsDeleted && x.Post.NrOfReports < 5)
+                .Where(x => x.UserId == userId && !x.Post.IsDeleted && x.Post.NrOfReports < 5
+                            && (!x.Post.IsPrivate || x.Post.UserId == userId)) // same rule as the feed: private posts are for their owner only
                 .Include(x => x.Post)
                 .ThenInclude(x => x.User)
                 .OrderByDescending(x => x.CreatedDate)
-                .Select(x => new PostFavouriteCreationVM { Post = x.Post, FavouriteTime = x.CreatedDate })
+                .Select(x => new PostFavouriteCreationVM
+                {
+                    Post = x.Post,
+                    FavouriteTime = x.CreatedDate,
+                    LikesCount = x.Post.Likes.Count,
+                    CommentsCount = x.Post.Comments.Count
+                })
                 .ToListAsync(cancellationToken) ?? [];
 
         return userFavourites;

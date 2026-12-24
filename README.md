@@ -89,8 +89,19 @@ These screenshots come from the local demo environment that was seeded and teste
 
 ### Posts, favourites and profiles
 
-![Favourites page](docs/screenshots/favourites.png)
-*Saved posts on the favourites page.*
+![Favourites page](docs/screenshots/favorites/favorites-desktop.png)
+*Favourites, redesigned: author, preview, photo, activity and saved date, with* View post *and one-click removal. Details are in [the redesign notes](docs/Favorites-UI-Redesign.md).*
+
+<details>
+<summary>Favourites on mobile, and the empty state</summary>
+
+<img src="docs/screenshots/favorites/favorites-mobile.png" alt="Favourites on a 390 px wide screen" width="320">
+
+![Favourites empty state](docs/screenshots/favorites/favorites-empty-state.png)
+</details>
+
+![Post with comments](docs/screenshots/public/post-with-comments.png)
+*A post with likes and comments.*
 
 ![User profile with posts, friends and followers](docs/screenshots/user-profile.png)
 *A profile page: post, follower and following counts, the user's posts, friends and followers.*
@@ -100,17 +111,20 @@ These screenshots come from the local demo environment that was seeded and teste
 ![Friends page](docs/screenshots/friends.png)
 *Friends page with tabs for all friends, suggestions, received and sent requests.*
 
+![Notification menu](docs/screenshots/public/notifications.png)
+*The notification menu, unread first.*
+
 ### Admin dashboard
 
-![Admin dashboard](docs/screenshots/admin-dashboard.png)
+![Admin dashboard](docs/screenshots/admin/dashboard.png)
 *Dashboard: user, post, comment, active-story and reported-post counters, a 30-day activity chart, top hashtags, new members and recent admin activity.*
 
 ### Reports and moderation
 
-![Reported posts queue](docs/screenshots/admin-reports-queue.png)
+![Reported posts queue](docs/screenshots/admin/reports-queue.png)
 *The report queue, most-reported first.*
 
-![Reviewing a reported post](docs/screenshots/admin-report-review.png)
+![Reviewing a reported post](docs/screenshots/admin/report-review.png)
 *Reviewing one post: reasons, reporters, and the two decisions (dismiss the reports or delete the post).*
 
 <details>
@@ -125,8 +139,8 @@ These screenshots come from the local demo environment that was seeded and teste
 ![Admin stories](docs/screenshots/admin-stories.png)
 *Active stories, with an option to include expired ones.*
 
-![Audit log](docs/screenshots/admin-audit-log.png)
-*Audit log of role changes, permission updates, dismissals, deletions, restores and privacy changes.*
+![Audit log](docs/screenshots/admin/audit-log.png)
+*Audit log: bans, settings, announcements, report decisions and account confirmations.*
 </details>
 
 ### Roles and permissions
@@ -140,7 +154,7 @@ These screenshots come from the local demo environment that was seeded and teste
 ![Users with their roles](docs/screenshots/admin-users-roles.png)
 *Users and their roles (Admin, Member, Moderator).*
 
-![Moderator view of the admin panel](docs/screenshots/moderator-dashboard.png)
+![Moderator view of the admin panel](docs/screenshots/moderator/dashboard.png)
 *The same panel seen by a Moderator: only Dashboard, Posts, Reports, Comments and Stories are available.*
 
 > No screenshots exist yet of the sign-in pages or the open notification menu, so those areas are described in text only.
@@ -167,6 +181,7 @@ These screenshots come from the local demo environment that was seeded and teste
 - **Public or private**: a private post is visible to its owner, and also to Admin-role members in the feed.
 - **Hashtags**: `#tags` are extracted from the text, stored in lower case with a usage count, and shown under "Trends for you" and in the admin panel.
 - **Likes and favourites**: toggles, one per user per post, enforced by composite primary keys.
+- **Favourites page**: saved posts with author, preview, photo, like and comment counts and saved date. Open a post in a dialog, or remove it in place.
 - **Comments**: add, list and remove comments.
 - **Reports**: one open report per user per post, with a free-text reason. Reporting also hides the post for the reporter.
 
@@ -458,7 +473,7 @@ flowchart TD
 ```
 
 - A member cannot file a second *open* report on the same post. Reporting hides the post for the reporter only.
-- The 5-report threshold comes from `SharedData.MaxNumberOfReports`. During the demo, posts were kept below it, so the auto-hide path was not triggered at runtime.
+- The 5-report threshold comes from `SharedData.MaxNumberOfReports`. A demo post with 5 reports is hidden from the feed and stays in the review queue.
 - Admins can also make a post private or public from Admin > Posts. That action is audited too.
 
 ---
@@ -632,7 +647,7 @@ Wegoo/
 │   └── Hubs/NotificationsHub.cs
 ├── Wegoo.Utilities/                # Constants (roles, notification types, regex), extensions
 ├── ADMIN_PANEL.md                  # How to extend the admin panel
-└── docs/
+└── docs/                           # Favourites, database, testing and video demo guides
     ├── architecture/               # Architecture, database and notification docs
     ├── screenshots/                # Images used in this README
     └── testing/                    # Demo environment reports, manifest, seeding scripts
@@ -703,11 +718,11 @@ Members are redirected to `/` after sign-in, and members of the Admin role to `/
 
 ## Testing and demo results
 
-There is **no automated test project** in the solution. The results below come from a scripted manual verification against the running development application on 22 December 2026. All data was created through the application's own endpoints (real sign-in form, antiforgery tokens), and SQL was used only for read-only checks. The full reports are in [`docs/testing/`](docs/testing/).
+There is **no automated test project** in the solution. The results below come from scripted checks against the running development application on 22 and 23 December 2026. Demo data was created through the application's own endpoints (real sign-in form, antiforgery tokens). In the second round, SQL was also used to spread the dates of the new rows over several days. The latest results are in the [testing report](docs/Testing-Report.md); earlier reports are in [`docs/testing/`](docs/testing/).
 
 ### Seeded demo data
 
-These counts are only what was added for the demo. The pre-existing data (20 users, 15 original posts and 1 existing report) was preserved and is **not** included.
+The first round added the rows below. The pre-existing data (20 users, 15 original posts and 1 existing report) was preserved and is **not** included.
 
 | Item | Count | Notes |
 |---|---:|---|
@@ -726,7 +741,15 @@ These counts are only what was added for the demo. The pre-existing data (20 use
 | Notifications generated | 592 | Created by the application as a side effect |
 | Audit log entries | 12 | Role changes, permission update, dismiss, delete, restore, privacy changes |
 
-Images were chosen from a prepared folder. Files the application rejects (`.webp`, over 3 MB), duplicates, watermarked images, photos of real public figures and personal photos of identifiable private people were excluded.
+A second round on 23 December added 8 members, 28 posts, 50 comments, 220 likes, 42 favourites, 20 friend requests, 10 reports and 24 stories. Current totals:
+
+| Users | Posts | Comments | Likes | Favourites | Friendships | Reports | Stories | Notifications |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 28 | 203 | 195 | 614 | 75 | 37 | 19 | 49 | 1257 |
+
+The [database population report](docs/Database-Population-Report.md) covers all 23 tables, before and after. The demo data and its scripts exist only on the development machine: a fresh clone starts with the accounts and posts from the migrations.
+
+First-round images were chosen from a prepared folder. Files the application rejects (`.webp`, over 3 MB), duplicates, watermarked images, photos of real public figures and personal photos of identifiable private people were excluded.
 
 ### Verification matrix
 
@@ -743,10 +766,12 @@ Images were chosen from a prepared folder. Files the application rejects (`.webp
 | Permission matrix (Admin, Moderator, Member) | Tested successfully | Moderator allowed on Dashboard, Reports, Posts, Comments, Stories; denied on Users, Roles, Audit, Settings, Announcements, Hashtags; Member denied the whole area |
 | Dismiss reports, delete post, restore post, audit entries | Tested successfully | See the moderation table in the seeding report |
 | Mobile layout (390 px) | Tested successfully | No horizontal overflow |
-| Live SignalR delivery to a second open browser | **Not tested** | Persistence and the badge were verified |
-| E-mail confirmation, password reset, external sign-in | **Not tested** | No SMTP or OAuth credentials configured |
-| Edit post, remove friend, delete comment, delete story, ban, settings, announcements | **Not executed** | Implemented; left alone to protect demo data (authorization was tested) |
-| 5-report auto-hide | **Not triggered** | Logic present; demo posts kept below the threshold |
+| Favourites: open, remove, save again, empty state, mobile | Tested successfully | Browser checks compared with the database |
+| Live SignalR delivery to an open browser | Tested successfully | Badge went up without a reload when another member commented |
+| Ban and unban, delete own comment, settings message, announcement | Tested successfully | A banned member could not sign in; admin actions were audited |
+| E-mail confirmation, password reset, external sign-in | **Not tested** | Outgoing mail was turned off during testing |
+| 5-report auto-hide | Tested successfully | A post with 5 reports is not in the feed |
+| Edit post, remove friend, delete story, maintenance mode | **Not executed** | Implemented; left alone to protect demo data |
 
 ---
 
@@ -757,8 +782,9 @@ Wegoo is a portfolio and learning project and **has not had a formal security au
 Known issues found during testing:
 
 - **Report counter after restore**: restoring a deleted post keeps its previous report count, so later reports can reach the auto-hide threshold sooner than expected.
-- **JavaScript console errors**: older errors appear in `post.js` and `PostActions.js` on pages where some elements are missing. Text-only posts on the favourites page request a missing image.
-- **Right-to-left text**: Arabic posts are not rendered with RTL direction, so punctuation can appear on the wrong side.
+- **Search**: the search box in the header is not implemented.
+- **Login page**: it requests notifications while signed out, which logs a harmless 401 in the browser console.
+- **Right-to-left text**: outside the favourites page, Arabic posts are not rendered with RTL direction, so punctuation can appear on the wrong side.
 - **Story badge**: the "multiple stories" badge disappears after uploading a story, until the page is reloaded.
 - **No story captions**: stories are image-only.
 - **Login landing page**: users who only have a custom staff role (such as Moderator) land on the member home page after sign-in, and open the panel at `/Admin`.
@@ -777,7 +803,8 @@ These are planned or suggested changes, not current features:
 - **Feed pagination** and query optimisation (the feed currently loads every visible post with its relations).
 - **SignalR reconnection** (`withAutomaticReconnect`) and connection-state feedback.
 - **RTL support** (`dir="auto"` on user-generated text).
-- **JavaScript clean-up** of the known console errors, and story badge consistency after upload.
+- **Search** for posts and people.
+- **Story badge** consistency after upload.
 - **Story captions** and a cleanup job for expired stories.
 - **Migrations**: commit the admin-panel migration so a fresh clone builds the full schema.
 - **Logging and monitoring**, health checks and deployment configuration (no production deployment exists today).
@@ -792,7 +819,11 @@ These are planned or suggested changes, not current features:
 | [`docs/architecture/DATABASE_DESIGN.md`](docs/architecture/DATABASE_DESIGN.md) | Entity catalogue, four ER diagrams, delete behaviour, indexes, transactions, migrations |
 | [`docs/architecture/NOTIFICATION_FLOW.md`](docs/architecture/NOTIFICATION_FLOW.md) | SignalR hub, event types, lifecycle and sequence diagrams |
 | [`ADMIN_PANEL.md`](ADMIN_PANEL.md) | How to add an admin module and its permissions |
-| [`docs/testing/`](docs/testing/) | Environment analysis, Stories fix report, seeding report, feature verification report, demo guide |
+| [`docs/Favorites-UI-Redesign.md`](docs/Favorites-UI-Redesign.md) | Favourites page: problems, changes, files, screenshots |
+| [`docs/Database-Population-Report.md`](docs/Database-Population-Report.md) | All 23 tables, before and after, and how the data was added |
+| [`docs/Testing-Report.md`](docs/Testing-Report.md) | Latest build and workflow results, known issues |
+| [`docs/Video-Demo-Guide.md`](docs/Video-Demo-Guide.md) | Accounts, steps and records for recording a demo |
+| [`docs/testing/`](docs/testing/) | Earlier reports: Stories fix, seeding, demo guide |
 
 ---
 
